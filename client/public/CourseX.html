@@ -1,35 +1,98 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>Project Group 4</title>
-  
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
 
-   <!-- Custom CSS -->
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+
+  <!-- Custom CSS -->
   <link rel="stylesheet" type="text/css" href="main.css" />
 </head>
 
 <body>
 
-  <nav>Welcome to Project Group 4</nav>
+  <nav class="navbar bg-body-tertiary ">
+    <div class="container-fluid">
+      <a href="index.html" class="navbar-brand">Project Group 4</a>
+        <form class="d-flex" role="search">
+          <input class="form-control" type="search" placeholder="Search" aria-label="Search" />
+          <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+        <p class="d-flex">login</p>
+  </nav>
 
-  <nav>Side Nav</nav>
 
-  <div>
-    <h1>
-      Course x
-    </h1>
-    <p> 
-        texttexttexttexttexttext
-        texttexttexttexttext
-    </p>
+  <div class="container-fluid ">
+    <div class="row">
+      <div class="col bg-light d-md-block min-vh-100 sidebar-col">
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="#">Active</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Link</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="col">
+        <div class="container-flex">
+           <!--MAIN PAGE HERE -->
+           <h2 class="m-4">Machine-Oriented Programming</h1>
+            <div>
+              <h4>Rating: 6/10</h4>
+            </div>
+
+        </div>
+      </div>
+      <div class="col">
+        <div class="container-flex box ">
+           <!--MAIN PAGE HERE -->
+           <h4 class="m-4">REVIEWS</h1>
+            <div>
+              <div class="container card m-1">
+              <p class="m-2">3/10 🗑️</p>
+              <p> I think this course is dog shit, would not take again</p>
+              </div>
+               <div class="container card m-1">
+              <p class="m-2">6/10 🗑️</p>
+              <p> I think this course is dog okej i guess, would not take again</p>
+              </div>
+              <div class="container card m-1">
+              <p class="m-2">2/10 🗑️</p>
+              <p> I think this course is dog okej i guess, would not take again</p>
+              </div>
+              <div class="container card m-1">
+              <p class="m-2">6/10 🗑️</p>
+              <p> I think this course is dog okej i guess, would not take again</p>
+              </div>
+              <div class="container card m-1">  
+              <p class="m-2">8/10 🗑️</p>
+              <p> I think this course is dog okej i guess, would not take again</p>
+              </div>
+            </div>
+
+        </div>
+      </div>
+
+
+    </div>
   </div>
-  
+
+
+
+
+
   <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
 </body>
+
 </html>
