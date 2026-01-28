@@ -1,6 +1,24 @@
 import express, { Request, Response } from "express";
 import { UsersService } from "../service/users.service";
+import { Message, RegisterBody } from "../model/users.interface";
 
-const usersService = new UsersService();
 
-export const courseRouter = express.Router();
+
+const usersService = UsersService.getInstance();
+export const userRouter = express.Router();
+
+
+userRouter.post("/register", async (
+    req: Request<{}, {}, RegisterBody>,
+    res: Response<Message>
+) => {
+    try {
+       
+        const user = await usersService.registerUser(req.body);
+        res.status(200).send({ content: "succ" });
+    } catch (e: any) {
+        res.status(500).send({ content: e.message });
+    }
+}
+
+)
