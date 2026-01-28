@@ -38,8 +38,6 @@ export class UsersService {
     loginUser(userBody: UserBody) {
         const { email, password, } = userBody
         if (this.emailVerifier(email) && this.passwordVerifier(password)) {
-
-
             if(this.checkLogin(email, password)){
                 return
             }

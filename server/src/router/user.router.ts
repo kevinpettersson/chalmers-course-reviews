@@ -28,7 +28,7 @@ userRouter.post("/login", async (
 ) => {
     try {
         const user = await usersService.loginUser(req.body);
-        res.status(200).send({ content: "succ" });
+        res.status(200).send({ content: Math.random().toString()});
     } catch (e: any) {
         res.status(500).send({ content: e.message });
     }
