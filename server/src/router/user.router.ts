@@ -1,7 +1,8 @@
 import express, { Request, Response } from "express";
 import { UsersService } from "../service/users.service";
 import { Message, RegisterBody, UserBody } from "../model/users.interface";
-
+import { generateToken } from "../service/auth.service";
+import { authenticateToken } from "../service/auth.service";
 
 
 const usersService = UsersService.getInstance();
@@ -27,11 +28,13 @@ userRouter.post("/login", async (
     res: Response<Message>
 ) => {
     try {
-        const user = await usersService.loginUser(req.body);
-        res.status(200).send({ content: Math.random().toString()});
+        const token = await usersService.loginUser(req.body);
+        res.status(200).send({content:token});
+
     } catch (e: any) {
-        res.status(500).send({ content: e.message });
+        res.status(401).send({ content: e.message });
     }
 }
 )
+
 

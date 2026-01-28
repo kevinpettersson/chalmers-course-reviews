@@ -1,8 +1,10 @@
 import { RegisterBody, UserBody } from "../model/users.interface";
+import { generateToken } from "./auth.service";
 
 
 export class UsersService {
-    private users: RegisterBody[];
+   
+    private readonly users: RegisterBody[];
     private static instance: UsersService;
 
     private constructor() {
@@ -18,7 +20,7 @@ export class UsersService {
         return UsersService.instance;
     }
 
-    registerUser(registerBody: RegisterBody) {
+    public registerUser(registerBody: RegisterBody) {
         const { email, password, name } = registerBody
         if (this.emailVerifier(email) && this.passwordVerifier(password) && this.nameVerifier(name)) {
 
@@ -35,11 +37,14 @@ export class UsersService {
         }
     }
 
-    loginUser(userBody: UserBody) {
+    public loginUser(userBody: UserBody) {
         const { email, password, } = userBody
         if (this.emailVerifier(email) && this.passwordVerifier(password)) {
             if(this.checkLogin(email, password)){
-                return
+               
+                const token = generateToken({ email: email });
+
+                return token;
             }
             else{
                 throw new Error("Incorrect password or username");
@@ -51,8 +56,12 @@ export class UsersService {
         }
     }
 
+    public logOut(body: UserBody) {
+        throw new Error("Method not implemented.");
+    }
 
-    checkLogin(email:string, password:string):boolean{
+
+    private checkLogin(email:string, password:string):boolean{
         for (let i = 0; i < this.users.length; i++) {
             //we exit if we found an old user wit the correct password
             if (this.users[i].email = email) {
@@ -69,7 +78,7 @@ export class UsersService {
     }
 
 
-    emailVerifier(email: string): boolean {
+    private emailVerifier(email: string): boolean {
         if (email.length < 6) {
             return false
         }
@@ -81,7 +90,7 @@ export class UsersService {
     }
 
 
-    passwordVerifier(password: string): boolean {
+    private passwordVerifier(password: string): boolean {
         if (password.length < 8) {
             return false;
         }
@@ -97,7 +106,7 @@ export class UsersService {
         return true
     }
 
-    nameVerifier(name: string): boolean {
+    private nameVerifier(name: string): boolean {
         if (name.length < 2) {
             return false
         }
@@ -107,7 +116,7 @@ export class UsersService {
 
 
 
-    addUser(email: string, password: string, name: string): boolean {
+    private addUser(email: string, password: string, name: string): boolean {
         for (let i = 0; i < this.users.length; i++) {
             //we exit if we found an old user
             if (this.users[i].email = email) {
