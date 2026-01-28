@@ -1,8 +1,7 @@
-import { RegisterBody, User } from "../model/users.interface";
+import { RegisterBody, UserBody } from "../model/users.interface";
 
 
 export class UsersService {
-
     private users: RegisterBody[];
     private static instance: UsersService;
 
@@ -19,9 +18,6 @@ export class UsersService {
         return UsersService.instance;
     }
 
-
-
-
     registerUser(registerBody: RegisterBody) {
         const { email, password, name } = registerBody
         if (this.emailVerifier(email) && this.passwordVerifier(password) && this.nameVerifier(name)) {
@@ -37,23 +33,59 @@ export class UsersService {
         else {
             throw new Error("Bad Input parameters");
         }
+    }
+
+    loginUser(userBody: UserBody) {
+        const { email, password, } = userBody
+        if (this.emailVerifier(email) && this.passwordVerifier(password)) {
+
+
+        } else {
+            throw new Error("Bad Input parameters");
+        }
 
 
     }
-    emailVerifier(email: string): Boolean {
-        throw new Error("Function not implemented.");
+
+
+
+    emailVerifier(email: string): boolean {
+        if (email.length < 6) {
+            return false
+        }
+        if (!email.includes("@") || !email.includes(".")) {
+            return false
+        }
+
+        return true
     }
 
 
-    passwordVerifier(password: string): Boolean {
-        throw new Error("Function not implemented.");
+    passwordVerifier(password: string): boolean {
+        if (password.length < 8) {
+            return false;
+        }
+
+        const hasUppercase = !/[A-Z]/.test(password);
+        const hasLowercase = !/[a-z]/.test(password);
+        const hasNumber = !/[0-9]/.test(password);
+
+        if(hasUppercase || hasLowercase || hasNumber){
+            return false 
+        }
+
+        return true
     }
 
-    nameVerifier(name: string): Boolean {
-        throw new Error("Function not implemented.");
+    nameVerifier(name: string): boolean {
+        if (name.length < 2) {
+            return false
+        }
+
+        return true
     }
 
-    addUser(email: string, password: string, name: string): Boolean {
+    addUser(email: string, password: string, name: string): boolean {
         for (let i = 0; i < this.users.length; i++) {
             //we exit if we found an old user
             if (this.users[i].email = email) {

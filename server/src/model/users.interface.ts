@@ -7,8 +7,8 @@ export interface RegisterBody {
  }
 
 
-export interface User {
-    email : number;
+export interface UserBody {
+    email : string;
     password: string; 
 }
 
