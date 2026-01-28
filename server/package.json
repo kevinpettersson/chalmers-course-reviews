@@ -8,10 +8,13 @@
   "main": "index.js",
   "scripts": {
     "test": "vitest",
-    "dev":"tsx watch src/index.ts"
+    "dev": "tsx watch src/index.ts"
   },
   "dependencies": {
-    "express": "5.2"
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.2.3",
+    "express": "5.2",
+    "jsonwebtoken": "^9.0.3"
   },
   "devDependencies": {
     "@types/express": "5.0",

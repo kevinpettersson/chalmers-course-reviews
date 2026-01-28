@@ -9,4 +9,4 @@ app.use("/task", taskRouter);
 
 
 //Entry to User router and authentication 
-app.use("/task", userRouter);
+app.use("/auth", userRouter);
