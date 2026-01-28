@@ -40,13 +40,35 @@ export class UsersService {
         if (this.emailVerifier(email) && this.passwordVerifier(password)) {
 
 
+            if(this.checkLogin(email, password)){
+                return
+            }
+            else{
+                throw new Error("Incorrect password or username");
+            }
+
+
         } else {
             throw new Error("Bad Input parameters");
         }
-
-
     }
 
+
+    checkLogin(email:string, password:string):boolean{
+        for (let i = 0; i < this.users.length; i++) {
+            //we exit if we found an old user wit the correct password
+            if (this.users[i].email = email) {
+                if(this.users[i].password === password){
+                    return true
+                }
+                else{
+                    return false
+                }
+            }
+        }
+        return false
+
+    }
 
 
     emailVerifier(email: string): boolean {
@@ -56,8 +78,8 @@ export class UsersService {
         if (!email.includes("@") || !email.includes(".")) {
             return false
         }
-
-        return true
+        const emailRegex = /^[^@]+@[^@]+\.[^@]+$/.test(email);
+        return emailRegex
     }
 
 
@@ -85,7 +107,7 @@ export class UsersService {
         return true
     }
 
-    
+
 
     addUser(email: string, password: string, name: string): boolean {
         for (let i = 0; i < this.users.length; i++) {
