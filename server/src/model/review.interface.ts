@@ -1,6 +1,5 @@
 export interface Review {
-    reviewId : number;
-    userId : number;
+    user : string;
     courseCode : string;
     rating : number;
     text : string;
