@@ -1,0 +1,12 @@
+.course {
+    border-color: black;
+    border-radius: 50%;
+}
+
+.min-width {
+  min-width: 4rem; 
+}
+.sidebar-col {
+  flex: 0 0 250px;
+  max-width: 10rem;
+}
