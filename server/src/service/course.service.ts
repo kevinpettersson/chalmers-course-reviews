@@ -33,19 +33,37 @@ export class CourseService {
 			throw new Error("Failed to submit review, course code not valid.");
 		}
 
-		for (let i = 0; i < course.reviews.length; i++) {
-			if (course.reviews[i].user == review.user){
-				throw new Error("User has already submitted a review.");
+		const index = course.reviews.findIndex(r => r.user === review.user);
 
-			}
+		if ( index !== -1){
+			throw new Error("User has already submitted a review for this course.");
 		}
 
 		course.reviews.push(review)
 		console.log(course?.reviews);
 	}
+
+	public editReview(review : Review): void {
+		const course = this.courses.get(review.courseCode);
+
+		if (!course) {
+			throw new Error("Failed to edit review, course not found.");
+		}
+
+		const index = course.reviews.findIndex(r => r.user === review.user);
+
+		if ( index === -1) {
+			throw new Error("No original review found for this course");
+		}
+
+		course.reviews[index] = review;
+    	console.log(course.reviews);
+	}
+
 	public getAllCourses(): Course[] {
 		return Array.from(this.courses.values());
 	}
+
 	private addSpecificCourse(courseCode: string): void { //ADDs the course to the list
 		fetch(`https://stats.ftek.se/courses?search=${courseCode}`)
 			.then(response => response.json())
@@ -65,11 +83,12 @@ export class CourseService {
 				}
 			});
 	}
+	
 	private getCoursesFromExternalAPI(): void {
 		fetch(`https://stats.ftek.se/courses?page=1&items=${this.numberOfCourses}`)
 			.then(response => response.json())
 			.then(data => {
-				(data.courses || []).forEach(element => {
+				(data.courses || []).forEach((element: { courseCode: string; courseName: any; passRate: any; averageGrade: any; }) => {
 					const existing = this.courses.get(element.courseCode);
 					const course: CourseWithReviews = {
 						courseCode: element.courseCode,

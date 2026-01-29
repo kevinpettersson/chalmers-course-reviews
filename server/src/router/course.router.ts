@@ -15,20 +15,17 @@ courseRouter.post("/addReview", async (
     req: Request<{}, {}, Review>,
     res: Response<Message>
 ) => {
-
     try {
         const user = (req as any).user
-        if (!user){
-            return res.status(401).send({content: "Unauthorized"})
-        }
 
-        const {courseCode, rating, text} = req.body as Partial<Review>;
+        const { courseCode, rating, text } = req.body;
+
         if( !courseCode || rating == null || !text){
             return res.status(400).send({content: "Missing required fields"});
         }
 
         const review: Review = { 
-            user: (user as any).email, 
+            user: user.email, 
             courseCode, 
             rating, 
             text 
@@ -41,6 +38,35 @@ courseRouter.post("/addReview", async (
         return res.status(400).send(e.message);
     }
 });
+
+courseRouter.put("/editReview", async (
+    req: Request<{}, {}, Review>,
+    res: Response<Message>
+) => {
+    try {
+        const user = (req as any).user
+
+        const { courseCode, rating, text } = req.body;
+
+        if( !courseCode || rating == null || !text){
+            return res.status(400).send({content: "Missing required fields"});
+        }
+
+        const review: Review = { 
+            user: user.email, 
+            courseCode, 
+            rating, 
+            text 
+        };
+
+        courseService.editReview(review);
+        
+        return res.status(200).send({content: "Successfully updated review"});
+    } catch (e: any) {
+        return res.status(400).send({content: e.message});
+    }
+});
+
 courseRouter.get("/getall" , async (req: Request, res: Response) => {
     try {
         const courses = await courseService.getAvailableCourses();
@@ -49,6 +75,7 @@ courseRouter.get("/getall" , async (req: Request, res: Response) => {
         return res.status(400).send(e.message);
     }
 });
+
 courseRouter.get("/:code", async (req: Request, res: Response) => {
     const courseCode = req.params.code;
 

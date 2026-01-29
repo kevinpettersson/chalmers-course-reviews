@@ -119,7 +119,7 @@ export class UsersService {
     private addUser(email: string, password: string, name: string): boolean {
         for (let i = 0; i < this.users.length; i++) {
             //we exit if we found an old user
-            if (this.users[i].email = email) {
+            if (this.users[i].email === email) {
                 return false;
             }
         }
