@@ -22,12 +22,19 @@ export class CourseService {
 	public addReview(review : Review): void {
 		const course = this.courses.get(review.courseCode);
 
-		if(course){
-				course.reviews.push(review)
-		} else {
+		if (!course) {
 			throw new Error("Failed to submit review, course code not valid.");
-			
 		}
+
+		for (let i = 0; i < course.reviews.length; i++) {
+			if (course.reviews[i].user == review.user){
+				throw new Error("User has already submitted a review.");
+
+			}
+		}
+
+		course.reviews.push(review)
+		console.log(course?.reviews);
 	}
 
 }
