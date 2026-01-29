@@ -8,7 +8,7 @@ import { Message } from "../model/users.interface";
 const courseService = CourseService.getInstance();
 
 export const courseRouter = express.Router();
-//courseRouter.use(authenticateToken); // run authenticateToken before every router call
+courseRouter.use(authenticateToken); // run authenticateToken before every router call
 
 
 courseRouter.post("/addReview", async (
