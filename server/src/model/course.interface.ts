@@ -2,6 +2,11 @@ import { Review } from "./review.interface";
 
 export interface Course {
     courseCode : string;
-    reviews    : Review[];
-    avgRating  : number;
+    courseName : string;
+    passRate   : number;
+    averageGrade: number;
+}
+export interface CourseWithReviews extends Course {
+    reviews: Review[];
+    avgRating: number;
 }

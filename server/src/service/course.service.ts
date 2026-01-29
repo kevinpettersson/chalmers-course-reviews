@@ -1,16 +1,23 @@
-import { Course } from "../model/course.interface";
+import { Course, CourseWithReviews } from "../model/course.interface";
 import { Review } from "../model/review.interface";
 
 export class CourseService {
-	private courses: Map<string, Course> = new Map();
+	private courses: Map<string, CourseWithReviews> = new Map();
 	private static instance: CourseService;
+	private numberOfCourses: number = 100; // cant be over 3897
 
 	private constructor() {
     	// Added some dummy courses so we can test with postman for now
-    	this.courses.set("DIT152", { courseCode: "DIT152", reviews: [], avgRating: 0 });
-    	this.courses.set("CS101", { courseCode: "CS101", reviews: [], avgRating: 0 });
+    	//this.courses.set("DIT152", { courseCode: "DIT152", reviews: [], avgRating: 0 });
+    	//this.courses.set("CS101", { courseCode: "CS101", reviews: [], avgRating: 0 });
+		this.getCoursesFromExternalAPI();
 	}
-
+	public getCourseByCode(courseCode: string): CourseWithReviews | null {
+		return this.courses.get(courseCode) || null;
+	}
+	public getAvailableCourses(): CourseWithReviews[] {
+		return Array.from(this.courses.values());
+	}
 
 	public static getInstance(): CourseService {
 		if (!CourseService.instance) {
@@ -35,6 +42,49 @@ export class CourseService {
 
 		course.reviews.push(review)
 		console.log(course?.reviews);
+	}
+	public getAllCourses(): Course[] {
+		return Array.from(this.courses.values());
+	}
+	private addSpecificCourse(courseCode: string): void { //ADDs the course to the list
+		fetch(`https://stats.ftek.se/courses?search=${courseCode}`)
+			.then(response => response.json())
+			.then(data => {
+				const element = data.array[0];
+				if (element) {
+					const existing = this.courses.get(element.courseCode);
+					const course: CourseWithReviews = {
+						courseCode: element.courseCode,
+						courseName: element.courseName,
+						passRate: element.passRate,
+						averageGrade: element.averageGrade,
+						reviews: existing?.reviews || [],
+						avgRating: existing?.avgRating || 0
+					};
+					this.courses.set(course.courseCode, course); // replaces existing course but keeps reviews
+				}
+			});
+	}
+	private getCoursesFromExternalAPI(): void {
+		fetch(`https://stats.ftek.se/courses?page=1&items=${this.numberOfCourses}`)
+			.then(response => response.json())
+			.then(data => {
+				(data.courses || []).forEach(element => {
+					const existing = this.courses.get(element.courseCode);
+					const course: CourseWithReviews = {
+						courseCode: element.courseCode,
+						courseName: element.courseName,
+						passRate: element.passRate,
+						averageGrade: element.averageGrade,
+						reviews: existing?.reviews || [],
+                        avgRating: existing?.avgRating || 0
+					};
+					this.courses.set(course.courseCode, course);
+				});
+			})
+			.catch(error => {
+				console.error("Error fetching courses:", error);
+			});
 	}
 
 }
