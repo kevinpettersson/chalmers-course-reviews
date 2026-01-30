@@ -4,7 +4,8 @@ import { Request, Response, NextFunction } from 'express';
 import dotenv from 'dotenv';
 dotenv.config();
 
-
+// resource behind the implemenation of the security layer. 
+// https://www.digitalocean.com/community/tutorials/nodejs-jwt-expressjs#access-tokens-vs-refresh-tokens
 const secret = process.env.JWT_SECRET as string;
 
 if (!secret) {
