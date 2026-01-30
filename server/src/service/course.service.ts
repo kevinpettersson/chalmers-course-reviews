@@ -7,9 +7,6 @@ export class CourseService {
 	private numberOfCourses: number = 100; // cant be over 3897
 
 	private constructor() {
-    	// Added some dummy courses so we can test with postman for now
-    	//this.courses.set("DIT152", { courseCode: "DIT152", reviews: [], avgRating: 0 });
-    	//this.courses.set("CS101", { courseCode: "CS101", reviews: [], avgRating: 0 });
 		this.getCoursesFromExternalAPI();
 	}
 	public getCourseByCode(courseCode: string): CourseWithReviews | null {
@@ -40,7 +37,6 @@ export class CourseService {
 		}
 
 		course.reviews.push(review)
-		console.log(course?.reviews);
 	}
 
 	public editReview(review : Review): void {
@@ -57,7 +53,6 @@ export class CourseService {
 		}
 
 		course.reviews[index] = review;
-    	console.log(course.reviews);
 	}
 
 	public getAllCourses(): Course[] {
