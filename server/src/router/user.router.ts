@@ -17,7 +17,7 @@ userRouter.post("/register", async (
         const user = await usersService.registerUser(req.body);
         res.status(200).send({ content: "succ" });
     } catch (e: any) {
-        res.status(500).send({ content: e.message });
+        res.status(401).send({ content: e.message });
     }
 }
 )
