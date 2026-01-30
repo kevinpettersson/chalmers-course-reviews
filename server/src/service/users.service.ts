@@ -9,6 +9,9 @@ export class UsersService {
 
     private constructor() {
         this.users = []
+
+        //added a demo user in order to simplifier the test of the security layer 
+        this.addUser("user@email.com", "ABCd1234","user1")
     }
 
 
