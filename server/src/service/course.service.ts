@@ -54,10 +54,7 @@ export class CourseService {
 
 		course.reviews[index] = review;
 	}
-	public getReviewFromCourse(courseCode: string): Review[] | null {
-		const course = this.courses.get(courseCode);
-		return course ? course.reviews : null;
-	}
+
 
 	public getAllCourses(): Course[] {
 		return Array.from(this.courses.values());
