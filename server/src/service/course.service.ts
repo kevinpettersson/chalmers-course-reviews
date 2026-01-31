@@ -54,7 +54,13 @@ export class CourseService {
 
 		course.reviews[index] = review;
 	}
-
+	public getCoursesByProgram(program: string): CourseWithReviews[] {
+		return Array.from(this.courses.values()).filter(course => course.program.toLowerCase().includes(program.toLowerCase()));
+	}
+	public getCoursesByName(name: string): CourseWithReviews[] {
+		return Array.from(this.courses.values()).filter(course => course.courseName.toLowerCase().includes(name.toLowerCase()));
+	}
+	
 
 	public getAllCourses(): Course[] {
 		return Array.from(this.courses.values());
