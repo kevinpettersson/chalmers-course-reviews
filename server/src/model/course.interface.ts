@@ -3,6 +3,7 @@ import { Review } from "./review.interface";
 export interface Course {
     courseCode : string;
     courseName : string;
+    program    : string;
     passRate   : number;
     averageGrade: number;
 }

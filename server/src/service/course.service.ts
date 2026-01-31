@@ -69,6 +69,7 @@ export class CourseService {
 					const course: CourseWithReviews = {
 						courseCode: element.courseCode,
 						courseName: element.courseName,
+						program: element.programLong,
 						passRate: element.passRate,
 						averageGrade: element.averageGrade,
 						reviews: existing?.reviews || [],
@@ -83,11 +84,12 @@ export class CourseService {
 		fetch(`https://stats.ftek.se/courses?page=1&items=${this.numberOfCourses}`)
 			.then(response => response.json())
 			.then(data => {
-				(data.courses || []).forEach((element: { courseCode: string; courseName: any; passRate: any; averageGrade: any; }) => {
+				(data.courses || []).forEach((element: { courseCode: string; courseName: any; programLong: any; passRate: any; averageGrade: any; }) => {
 					const existing = this.courses.get(element.courseCode);
 					const course: CourseWithReviews = {
 						courseCode: element.courseCode,
 						courseName: element.courseName,
+						program: element.programLong,
 						passRate: element.passRate,
 						averageGrade: element.averageGrade,
 						reviews: existing?.reviews || [],
