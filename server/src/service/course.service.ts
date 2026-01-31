@@ -60,10 +60,13 @@ export class CourseService {
 	public getCoursesByName(name: string): CourseWithReviews[] {
 		return Array.from(this.courses.values()).filter(course => course.courseName.toLowerCase().includes(name.toLowerCase()));
 	}
-	
+
 
 	public getAllCourses(): Course[] {
 		return Array.from(this.courses.values());
+	}
+	public addCustomCourse(course: Course): void {
+		this.courses.set(course.courseCode, { ...course, reviews: [], avgRating: 0 });
 	}
 
 	private addSpecificCourse(courseCode: string): void { //ADDs the course to the list
