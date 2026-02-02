@@ -22,7 +22,8 @@ export class CourseService {
 		}
 		return CourseService.instance;
 	}
-
+	
+	
 	public addReview(review : Review): void {
 		const course = this.courses.get(review.courseCode);
 
@@ -61,6 +62,22 @@ export class CourseService {
 		return Array.from(this.courses.values()).filter(course => course.courseName.toLowerCase().includes(name.toLowerCase()));
 	}
 
+
+
+	public deleteReview(review : Review): void {
+		const course = this.courses.get(review.courseCode);
+
+		if(!course) {
+			throw new Error("Failed to delete course, course not found")
+		}
+		
+		const index = course.reviews.findIndex(r => r.user == review.user)
+		if(index == -1) {
+			throw new Error("No original review found for this course")
+		}
+
+		course.reviews.splice(index, 1)
+	}
 
 	public getAllCourses(): Course[] {
 		return Array.from(this.courses.values());
@@ -112,5 +129,5 @@ export class CourseService {
 				console.error("Error fetching courses:", error);
 			});
 	}
-
 }
+

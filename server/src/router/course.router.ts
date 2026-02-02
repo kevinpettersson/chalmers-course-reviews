@@ -9,21 +9,21 @@ const courseService = CourseService.getInstance();
 
 export const courseRouter = express.Router();
 
-courseRouter.post("/addReview", authenticateToken, async (
+courseRouter.post("/addReview", authenticateToken,async (
     req: Request<{}, {}, Review>,
     res: Response<Message>
 ) => {
     try {
-        const user = (req as any).user
-
-        const { courseCode, rating, text } = req.body;
+       const user = (req as any).user
+        
+        const {courseCode, rating, text } = req.body;
 
         if( !courseCode || rating == null || !text){
             return res.status(400).send({content: "Missing required fields"});
         }
 
         const review: Review = { 
-            user: user.email, 
+            user,// user.email, 
             courseCode, 
             rating, 
             text 
@@ -64,6 +64,33 @@ courseRouter.put("/editReview", authenticateToken, async (
         return res.status(400).send({content: e.message});
     }
 });
+
+courseRouter.delete("/deleteReview", authenticateToken, async(
+    req: Request <{},{}, Review>,
+    res: Response <Message>
+) => {
+    try {
+        const user = (req as any).user;
+        const {courseCode, rating, text} = req.body;
+
+        if(!courseCode) {
+            return res.status(400).send({content: "Course not found"});
+        }
+
+        const review: Review = {
+            user: user.email,
+            courseCode,
+            rating,
+            text
+        };
+
+        courseService.deleteReview(review)
+        return res.status(200).send({content: "Sucessfully deleted a review"})
+    } catch (e : any) {
+        return res.status(400).send(e.message);
+    }
+});
+
 
 courseRouter.get("/getall" , async (req: Request, res: Response) => {
     try {
