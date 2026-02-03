@@ -1,4 +1,4 @@
-import { describe, expect, it, test, beforeEach } from "vitest";
+import {expect, test } from "vitest";
 import { app } from "../../src/start.ts";
 import request from "supertest";
 import { RegisterBody, UserBody } from "../../src/model/users.interface";

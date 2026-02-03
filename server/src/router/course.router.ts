@@ -1,6 +1,5 @@
 import express, { Request, Response } from "express";
 import { CourseService } from "../service/course.service";
-import { Course } from "../model/course.interface";
 import { Review } from "../model/review.interface";
 import { authenticateToken } from "../service/auth.service";
 import { Message } from "../model/users.interface";
