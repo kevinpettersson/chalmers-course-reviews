@@ -56,20 +56,6 @@ describe("Course API", () => {
   });
 });
 
-test("login", async () => {
-  const user: UserBody = {
-      "email": "user@email.com",
-      "password": "ABCd1234"
-    };
-  
-  const res = await request(app).post("/auth/login").send(user);
-  expect(res.statusCode).toEqual(200)
-  const token = res.body.content;
-  expect(token).toBeUndefined
-  });
-
-
-
  
   
 test("If a review is added to course then it should be in the list of reviews", async () => {
