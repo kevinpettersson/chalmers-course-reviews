@@ -79,3 +79,11 @@ if(courseService){
     .send(review)
   expect(res.statusCode).toBe(200);
 });
+
+ test("Submitting a valid review for a course that dosen't exist", async () => {
+  const res = await request(app)
+    .post("/course/saveReview")
+    .set("Authorization", `Bearer ${token}`)
+    .send(review)
+  expect(res.statusCode).toBe(401);
+});
