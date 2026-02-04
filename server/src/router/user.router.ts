@@ -13,7 +13,6 @@ userRouter.post("/register", async (
 ) => {
     try {
         const servicRegisterResponse = await usersService.registerUser(req.body);
-          
         //400 Bad Request: The server cannot or will not process the request due to something that is perceived to be a client error
         if (servicRegisterResponse === REGISTER_USER_RESULT.INVALID_EMAIL) {
             res.status(400).send({ content: "bad email" })
@@ -22,13 +21,14 @@ userRouter.post("/register", async (
             res.status(400).send({ content: "bad password" })
         }
         if (servicRegisterResponse === REGISTER_USER_RESULT.INVALID_NAME) {
-            res.status(404).send({ content: "bad email" })
+            res.status(400).send({ content: "bad email" })
         }
+        //409 Conflict
         if (servicRegisterResponse === REGISTER_USER_RESULT.USER_ALREADY_EXITS) {
-            res.status(404).send({ content: "email is taken" })
+            res.status(409).send({ content: "email is taken" })
         }
         if (typeof servicRegisterResponse === "string") {
-            res.status(200).send({ content: servicRegisterResponse })
+            res.status(201).send({ content: servicRegisterResponse })
         }
 
     } catch (e: any) {
@@ -46,14 +46,14 @@ userRouter.post("/login", async (
         const servicLoginResponse = await usersService.loginUser(req.body);
         //400 Bad Request: The server cannot or will not process the request due to something that is perceived to be a client error
         if (servicLoginResponse === LOGIN_USER_RESULT.INVALID_EMAIL) {
-            res.status(400).send({ content: "bad email" })
+            res.status(403).send({ content: "bad email" })
         }
         if (servicLoginResponse === LOGIN_USER_RESULT.INVALID_PASSWORD) {
-            res.status(400).send({ content: "bad password" })
+            res.status(403).send({ content: "bad password" })
         }
         // 404 Not Found In an API, this can also mean that the endpoint is valid but the resource itself does not exist. 
         if (servicLoginResponse === LOGIN_USER_RESULT.NO_SUCH_USER) {
-            res.status(404).send({ content: "Try again" })
+            res.status(401).send({ content: "Try again" })
         }
         if (typeof servicLoginResponse === "string") {
             res.status(200).send({ content: servicLoginResponse })

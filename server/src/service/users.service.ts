@@ -34,7 +34,9 @@ export class UsersService {
         return UsersService.instance;
     }
 
-    /** */
+    /**
+     * 
+     */
     public async registerUser(registerBody: RegisterBody): Promise<REGISTER_USER_RESULT | string> {
         const { email, password, name } = registerBody
         if(!this.emailVerifier(email)){
