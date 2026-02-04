@@ -17,20 +17,18 @@ export class CourseService {
 	public getCourseByCode(courseCode: string): CourseWithReviews | COURSERESPONSE.COURSE_NOT_FOUND {
 		return this.courses.get(courseCode) || COURSERESPONSE.COURSE_NOT_FOUND;
 	}
-	public getAvailableCourses(): CourseWithReviews[] {
-		return Array.from(this.courses.values());
+	public getAvailableCourses(): Course[] {
+		return Array.from(this.courses.values()).map(c => this.stripCourse(c));
 	}
 
-	public static getInstance(): CourseService | COURSERESPONSE {
+	public static getInstance(): CourseService  {
 		if (!CourseService.instance) {
 				CourseService.instance = new CourseService();
 		}
-
-
-		if (CourseService.instance.resp !== COURSERESPONSE.COURSE_LOAD_SUCCESS) {
-			return CourseService.instance.resp;
-		}
 		return CourseService.instance;
+	}
+	public getExternalError(): COURSERESPONSE{
+		return this.resp;
 	}
 	
 	
@@ -46,17 +44,7 @@ export class CourseService {
 		} else {
 			course.reviews.push(review)			// create new entry
 		}
-
 	}
-
-	public getCoursesByProgram(program: string): CourseWithReviews[] {
-		return Array.from(this.courses.values()).filter(course => course.program.toLowerCase().includes(program.toLowerCase()));
-	}
-	public getCoursesByName(name: string): CourseWithReviews[] {
-		return Array.from(this.courses.values()).filter(course => course.courseName.toLowerCase().includes(name.toLowerCase()));
-	}
-
-
 
 	public async deleteReview(review : Review): Promise<COURSERESPONSE | void> {
 		const course = this.courses.get(review.courseCode);
@@ -75,11 +63,19 @@ export class CourseService {
 	public getAllCourses(): Course[] {
 		return Array.from(this.courses.values());
 	}
+	private stripCourse(c: CourseWithReviews): Course {
+		const { courseCode, courseName, program, passRate, averageGrade } = c;
+		return { courseCode, courseName, program, passRate, averageGrade };
+	}
 	public addCustomCourse(course: Course): void {
 		this.courses.set(course.courseCode, { ...course, reviews: [], avgRating: 0 });
 	}
-
-
+	public getCoursesByProgram(program: string): CourseWithReviews[] {
+		return Array.from(this.courses.values()).filter(course => course.program.toLowerCase().includes(program.toLowerCase()));
+	}
+	public getCoursesByName(name: string): CourseWithReviews[] {
+		return Array.from(this.courses.values()).filter(course => course.courseName.toLowerCase().includes(name.toLowerCase()));
+	}
 
 	private getCoursesFromExternalAPI(): COURSERESPONSE{
 		fetch(`https://stats.ftek.se/courses?page=1&items=${this.numberOfCourses}`)
@@ -97,7 +93,6 @@ export class CourseService {
                         avgRating: existing?.avgRating || 0
 					};
 					this.courses.set(course.courseCode, course);
-					
 				});
 			})
 			.catch(error => {
