@@ -21,16 +21,14 @@ export class CourseService {
 		return Array.from(this.courses.values());
 	}
 
-	public static getInstance(): CourseService | COURSERESPONSE {
+	public static getInstance(): CourseService  {
 		if (!CourseService.instance) {
 				CourseService.instance = new CourseService();
 		}
-
-
-		if (CourseService.instance.resp !== COURSERESPONSE.COURSE_LOAD_SUCCESS) {
-			return CourseService.instance.resp;
-		}
 		return CourseService.instance;
+	}
+	public getExternalError(): COURSERESPONSE{
+		return this.resp;
 	}
 	
 	
@@ -97,7 +95,6 @@ export class CourseService {
                         avgRating: existing?.avgRating || 0
 					};
 					this.courses.set(course.courseCode, course);
-					
 				});
 			})
 			.catch(error => {
