@@ -37,7 +37,7 @@ courseRouter.post("/saveReview", authenticateToken, async (
 ) => {
     try {
         const externalError = courseService.getExternalError();
-    checkERROR(externalError, res);
+        checkERROR(externalError, res);
 
         const user = (req as any).user
         
@@ -54,43 +54,16 @@ courseRouter.post("/saveReview", authenticateToken, async (
             text 
         };
 
+        const status = await courseService.saveReview(review);
+        if(status === COURSERESPONSE.COURSE_NOT_FOUND){
+            return res.status(404).send({content: "Course not found."})
+        } 
 
-        courseService.saveReview(review);
         return res.status(200).send({content: "Successfully submitted review"});
 
        
     } catch (e: any) {
         return res.status(400).send(e.message);
-    }
-});
-
-courseRouter.put("/editReview", authenticateToken, async (
-    req: Request<{}, {}, Review>,
-    res: Response<Message>
-) => {
-    try {
-        const externalError = courseService.getExternalError();
-    checkERROR(externalError, res);
-        const user = (req as any).user
-
-        const { courseCode, rating, text } = req.body;
-
-        if( !courseCode || rating == null || !text){
-            return res.status(400).send({content: "Missing required fields"});
-        }
-
-        const review: Review = { 
-            user: user.email, 
-            courseCode, 
-            rating, 
-            text 
-        };
-      
-        return res.status(200).send({content: "Successfully updated review"});
-        
-
-    } catch (e: any) {
-        return res.status(400).send({content: e.message});
     }
 });
 
@@ -100,7 +73,8 @@ courseRouter.delete("/deleteReview", authenticateToken, async(
 ) => {
     try {
         const externalError = courseService.getExternalError();
-    checkERROR(externalError, res);
+        checkERROR(externalError, res);
+
         const user = (req as any).user;
         const {courseCode, rating, text} = req.body;
 
@@ -111,13 +85,18 @@ courseRouter.delete("/deleteReview", authenticateToken, async(
             text
         };
         const status = await courseService.deleteReview(review);
+        if(status === COURSERESPONSE.COURSE_NOT_FOUND){
+            return res.status(404).send({content: "Course not found."})
+        } else if (status === COURSERESPONSE.REVIEW_NOT_FOUND){
+            return res.status(404).send({content: "No exisitng review found for this user."})
+        }
+
         return res.status(200).send({content: "Sucessfully deleted review"})
        
     } catch (e : any) {
         return res.status(500).send(e.message);
     }
 });
-
 
 courseRouter.get("/all" , async (req: Request, res: Response) => {
     try {
