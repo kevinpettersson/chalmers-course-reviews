@@ -15,28 +15,45 @@ userRouter.post("/register", async (
         const servicRegisterResponse = await usersService.registerUser(req.body);
         //400 Bad Request: The server cannot or will not process the request due to something that is perceived to be a client error
         if (servicRegisterResponse === REGISTER_USER_RESULT.INVALID_EMAIL) {
-            res.status(400).send({ content: "bad email" })
+            res.status(400).send({
+                message: "INVALID_EMAIL_FORMAT",
+               
+            })
         }
         if (servicRegisterResponse === REGISTER_USER_RESULT.INVALID_PASSWORD) {
-            res.status(400).send({ content: "bad password" })
+            res.status(400).send({
+                message: "INVALID_PASSWORD_FORMAT",
+               
+            })
         }
         if (servicRegisterResponse === REGISTER_USER_RESULT.INVALID_NAME) {
-            res.status(400).send({ content: "bad email" })
+            res.status(400).send({
+                message: "INVALID_NAME_FORMAT",
+              
+            })
         }
         //409 Conflict
         if (servicRegisterResponse === REGISTER_USER_RESULT.USER_ALREADY_EXITS) {
-            res.status(409).send({ content: "email is taken" })
+            res.status(409).send({
+                message: "Email is taken",
+               
+            })
         }
-        if (typeof servicRegisterResponse === "string") {
-            res.status(201).send({ content: servicRegisterResponse })
+        if (typeof servicRegisterResponse === "string" && servicRegisterResponse === "succ") {
+            res.status(201).send({
+                message: servicRegisterResponse,
+               
+            })
         }
 
     } catch (e: any) {
-        res.status(500).send({ content: e.message });
+        res.status(500).send({
+            message: e.message,
+
+        });
     }
 }
 )
-
 
 userRouter.post("/login", async (
     req: Request<{}, {}, UserBody>,
@@ -46,21 +63,33 @@ userRouter.post("/login", async (
         const servicLoginResponse = await usersService.loginUser(req.body);
         //400 Bad Request: The server cannot or will not process the request due to something that is perceived to be a client error
         if (servicLoginResponse === LOGIN_USER_RESULT.INVALID_EMAIL) {
-            res.status(403).send({ content: "bad email" })
+            res.status(403).send({
+                message: "INVALID_EMAIL_FORMAT",
+
+            })
         }
         if (servicLoginResponse === LOGIN_USER_RESULT.INVALID_PASSWORD) {
-            res.status(403).send({ content: "bad password" })
+            res.status(403).send({
+                message: "INVALID_PASSWORD_FORMAT",
+            })
         }
         // 404 Not Found In an API, this can also mean that the endpoint is valid but the resource itself does not exist. 
         if (servicLoginResponse === LOGIN_USER_RESULT.NO_SUCH_USER) {
-            res.status(401).send({ content: "Try again" })
+            res.status(401).send({
+                message: "LOGIN_FAILED",
+            })
         }
         if (typeof servicLoginResponse === "string") {
-            res.status(200).send({ content: servicLoginResponse })
+            res.status(200).send({
+                message: "Good",
+                token: servicLoginResponse
+            })
         }
     }
     catch (e: any) {
-        res.status(500).send({ content: e.message })
+        res.status(500).send({
+            message: e.message,
+        })
 
     }
 

@@ -17,8 +17,8 @@ test("register that should work", async () => {
     };
     const res = await request(app).post("/auth/register").send(user);
     expect(res.statusCode).toEqual(201)
-   // expect(res.body).toHaveProperty("content")
-    //expect(res.body).toEqual({ "content": "succ" })
+    expect(res.body).toHaveProperty("content")
+    expect(res.body).toEqual({ "content": "succ" })
 });
 
 
@@ -30,8 +30,8 @@ test("register with empty passoword", async () => {
     };
     const res = await request(app).post("/auth/register").send(user);
     expect(res.statusCode).toEqual(400)
-    //expect(res.body).toHaveProperty("content")
-    //expect(res.body).toEqual({ "content": "Bad Input parameters" })
+    expect(res.body).toHaveProperty("content")
+    expect(res.body).toEqual({ "content": "Bad password" })
 });
 
 test("register with a user already registered", async () => {

@@ -13,5 +13,6 @@ export interface UserBody {
 }
 
 export interface Message{
-    content: string 
+    message: string 
+    token? : string  
 }

@@ -75,7 +75,7 @@ export class UsersService {
     private checkLogin(email:string, password:string):boolean{
         for (let i = 0; i < this.users.length; i++) {
             //we exit if we found an old user wit the correct password
-            if (this.users[i].email = email) {
+            if (this.users[i].email === email) {
                 if(this.users[i].password === password){
                     return true
                 }
