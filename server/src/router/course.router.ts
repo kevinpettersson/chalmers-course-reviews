@@ -19,7 +19,7 @@ if (courseServiceOrErr instanceof CourseService) {
 const errHandler = (resp: COURSERESPONSE, res: Response<Message>): Response<Message> => {
     switch (resp) {
         case COURSERESPONSE.EXTERNAL_API_ERROR:
-            return res.status(500).send({ content: "Failed to fetch courses from external API" });
+            return res.status(503).send({ content: "Failed to fetch courses from external API" });
         case COURSERESPONSE.COURSE_NOT_FOUND:
             return res.status(404).send({ content: "Course not found" });
         case COURSERESPONSE.COURSE_LOAD_SUCCESS:
