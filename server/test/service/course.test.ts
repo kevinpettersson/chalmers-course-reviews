@@ -49,6 +49,8 @@ test("If a course is added to the list then it should be in the list", async () 
     courseService.getCoursesByProgram("Test Program").forEach((c) => {
         expect(c.program).toEqual("Test Program");
     });
+  }else{
+    throw new Error("CourseService is not initialized");
   }
 
 });
@@ -60,6 +62,15 @@ describe("Course API", () => {
     expect(res.statusCode).toBe(200);
     expect(Array.isArray(res.body)).toBe(true);
   });
+
+  it("get one course enpoint", async () => {
+if(courseService){
+    await courseService.addCustomCourse(course);}
+
+    const res = await request(app).get("/course/" + "TEST123");
+    expect(res.statusCode).toBe(200);
+  }
+  );
 
   it("should return 401 for token", async () => {
     const res = await request(app)
