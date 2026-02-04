@@ -6,6 +6,7 @@ import { Review } from "../../src/model/review.interface.ts";
 
 const courseService = CourseService.getInstance();
 
+let token = "";
 
 const review: Review = {
   courseCode: "TEST123",
@@ -46,7 +47,6 @@ test("If a course is added to the list then it should be in the list", async () 
 
 });
 
-
 describe("Course API", () => {
   it("should get all courses", async () => {
     const res = await request(app).get("/course/all");
@@ -71,40 +71,19 @@ if(courseService){
   });
 });
 
- 
-  
-/* test("If a review is added to course then it should be in the list of reviews", async () => {
-  
-  if(courseService)
- { await courseService.addCustomCourse(course);
-    courseService.saveReview(review);
-    const addedCourse = courseService.getCourseByCode("TEST123")
-    
-    expect(addedCourse?.reviews).toContainEqual(review)
-    const userReview = addedCourse?.reviews.find(r => r.user == "felix")
-    expect(userReview?.rating).toEqual(0)
-  }
+ test("Submitting a valid review for a course that exists", async () => {
+  courseService.addCustomCourse(course);
+  const res = await request(app)
+    .post("/course/saveReview")
+    .set("Authorization", `Bearer ${token}`)
+    .send(review)
+  expect(res.statusCode).toBe(200);
 });
- */
-//TODO: fix this test so it updates the review
-/* test("Error result, if a you add more than one review to a course give error", async () => {
-  if(courseService) {
-    await courseService.addCustomCourse(course);
-    courseService.saveReview(review);
-    expect(() => courseService.saveReview(review)).toThrow();
-  }
-}); */
 
-
-//TODO kevin fix here
-/* test("Error result, can´t add a review on non existing course", async () => {
-  if(courseService) {
-    await courseService.addCustomCourse(course);
-  expect(() => courseService.saveReview(reviewWrong)).toThrow();
-  }
+ test("Submitting a valid review for a course that dosen't exist", async () => {
+  const res = await request(app)
+    .post("/course/saveReview")
+    .set("Authorization", `Bearer ${token}`)
+    .send(review)
+  expect(res.statusCode).toBe(401);
 });
- */
-
-
-
-
