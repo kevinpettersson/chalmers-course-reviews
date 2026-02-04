@@ -1,60 +1,54 @@
 import { Course, CourseWithReviews } from "../model/course.interface";
 import { Review } from "../model/review.interface";
+import { COURSERESPONSE } from "./course.enum";
 
 export class CourseService {
 	private courses: Map<string, CourseWithReviews> = new Map();
 	private static instance: CourseService;
 	private numberOfCourses: number = 100; // cant be over 3897
+	private resp: COURSERESPONSE;
 
 	private constructor() {
-		this.getCoursesFromExternalAPI();
+		this.resp = this.loadCourses();
 	}
-	public getCourseByCode(courseCode: string): CourseWithReviews | null {
-		return this.courses.get(courseCode) || null;
+	public loadCourses(): COURSERESPONSE {
+		return this.getCoursesFromExternalAPI();
+	}
+	public getCourseByCode(courseCode: string): CourseWithReviews | COURSERESPONSE.COURSE_NOT_FOUND {
+		return this.courses.get(courseCode) || COURSERESPONSE.COURSE_NOT_FOUND;
 	}
 	public getAvailableCourses(): CourseWithReviews[] {
 		return Array.from(this.courses.values());
 	}
 
-	public static getInstance(): CourseService {
+	public static getInstance(): CourseService | COURSERESPONSE {
 		if (!CourseService.instance) {
 				CourseService.instance = new CourseService();
+		}
+
+
+		if (CourseService.instance.resp !== COURSERESPONSE.COURSE_LOAD_SUCCESS) {
+			return CourseService.instance.resp;
 		}
 		return CourseService.instance;
 	}
 	
 	
-	public addReview(review : Review): void {
+	public async saveReview(review : Review) : Promise<COURSERESPONSE | void> {
 		const course = this.courses.get(review.courseCode);
-
 		if (!course) {
-			throw new Error("Failed to submit review, course code not valid.");
+			return COURSERESPONSE.COURSE_NOT_FOUND;
 		}
 
-		const index = course.reviews.findIndex(r => r.user === review.user);
-
-		if ( index !== -1){
-			throw new Error("User has already submitted a review for this course.");
+		const index = course.reviews.findIndex( r => r.user == review.user)
+		if(index !== -1){
+			course.reviews[index] = review;		// update exisitng entry
+		} else {
+			course.reviews.push(review)			// create new entry
 		}
 
-		course.reviews.push(review)
 	}
 
-	public editReview(review : Review): void {
-		const course = this.courses.get(review.courseCode);
-
-		if (!course) {
-			throw new Error("Failed to edit review, course not found.");
-		}
-
-		const index = course.reviews.findIndex(r => r.user === review.user);
-
-		if ( index === -1) {
-			throw new Error("No original review found for this course");
-		}
-
-		course.reviews[index] = review;
-	}
 	public getCoursesByProgram(program: string): CourseWithReviews[] {
 		return Array.from(this.courses.values()).filter(course => course.program.toLowerCase().includes(program.toLowerCase()));
 	}
@@ -64,16 +58,15 @@ export class CourseService {
 
 
 
-	public deleteReview(review : Review): void {
+	public async deleteReview(review : Review): Promise<COURSERESPONSE | void> {
 		const course = this.courses.get(review.courseCode);
-
 		if(!course) {
-			throw new Error("Failed to delete course, course not found")
+			return COURSERESPONSE.COURSE_NOT_FOUND;
 		}
 		
 		const index = course.reviews.findIndex(r => r.user == review.user)
 		if(index == -1) {
-			throw new Error("No original review found for this course")
+			return COURSERESPONSE.REVIEW_NOT_FOUND
 		}
 
 		course.reviews.splice(index, 1)
@@ -86,28 +79,9 @@ export class CourseService {
 		this.courses.set(course.courseCode, { ...course, reviews: [], avgRating: 0 });
 	}
 
-	private addSpecificCourse(courseCode: string): void { //ADDs the course to the list
-		fetch(`https://stats.ftek.se/courses?search=${courseCode}`)
-			.then(response => response.json())
-			.then(data => {
-				const element = data.array[0];
-				if (element) {
-					const existing = this.courses.get(element.courseCode);
-					const course: CourseWithReviews = {
-						courseCode: element.courseCode,
-						courseName: element.courseName,
-						program: element.programLong,
-						passRate: element.passRate,
-						averageGrade: element.averageGrade,
-						reviews: existing?.reviews || [],
-						avgRating: existing?.avgRating || 0
-					};
-					this.courses.set(course.courseCode, course); // replaces existing course but keeps reviews
-				}
-			});
-	}
-	
-	private getCoursesFromExternalAPI(): void {
+
+
+	private getCoursesFromExternalAPI(): COURSERESPONSE{
 		fetch(`https://stats.ftek.se/courses?page=1&items=${this.numberOfCourses}`)
 			.then(response => response.json())
 			.then(data => {
@@ -123,11 +97,14 @@ export class CourseService {
                         avgRating: existing?.avgRating || 0
 					};
 					this.courses.set(course.courseCode, course);
+					
 				});
 			})
 			.catch(error => {
-				console.error("Error fetching courses:", error);
+				//console.error("Error fetching courses:", error);
+				return COURSERESPONSE.EXTERNAL_API_ERROR
 			});
+			return COURSERESPONSE.COURSE_LOAD_SUCCESS;
 	}
 }
 

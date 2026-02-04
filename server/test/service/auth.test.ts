@@ -3,6 +3,10 @@ import { app } from "../../src/start.ts";
 import request from "supertest";
 import { RegisterBody, UserBody } from "../../src/model/users.interface";
 import { verifyToken } from "../../src/service/auth.service.ts";
+import { COURSERESPONSE } from "../../src/service/course.enum.ts";
+import { CourseService } from "../../src/service/course.service.ts";
+
+
 
 //register tests
 test("register that should work", async () => {
