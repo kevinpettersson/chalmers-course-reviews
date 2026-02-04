@@ -6,13 +6,20 @@ export class CourseService {
 	private courses: Map<string, CourseWithReviews> = new Map();
 	private static instance: CourseService;
 	private numberOfCourses: number = 100; // cant be over 3897
-	private resp: COURSERESPONSE;
+
 
 	private constructor() {
-		this.resp = this.loadCourses();
-	}
-	public loadCourses(): COURSERESPONSE {
-		return this.getCoursesFromExternalAPI();
+		//this.resp = this.loadCourses();
+		this.addCustomCourse(
+			{
+				courseCode: "123",
+				courseName: "123",
+				program: "sds",
+				passRate: 0,
+				averageGrade: 0
+			}
+		)
+
 	}
 	public getCourseByCode(courseCode: string): CourseWithReviews | COURSERESPONSE.COURSE_NOT_FOUND {
 		return this.courses.get(courseCode) || COURSERESPONSE.COURSE_NOT_FOUND;
@@ -27,18 +34,18 @@ export class CourseService {
 		}
 		return CourseService.instance;
 	}
-	public getExternalError(): COURSERESPONSE{
-		return this.resp;
-	}
+	
 	
 	
 	public async saveReview(review : Review) : Promise<COURSERESPONSE | void> {
 		const course = this.courses.get(review.courseCode);
+
 		if (!course) {
 			return COURSERESPONSE.COURSE_NOT_FOUND;
 		}
 
 		const index = course.reviews.findIndex( r => r.user == review.user)
+		
 		if(index !== -1){
 			course.reviews[index] = review;		// update exisitng entry
 		} else {
@@ -63,6 +70,7 @@ export class CourseService {
 	public getAllCourses(): Course[] {
 		return Array.from(this.courses.values());
 	}
+
 	private stripCourse(c: CourseWithReviews): Course {
 		const { courseCode, courseName, program, passRate, averageGrade } = c;
 		return { courseCode, courseName, program, passRate, averageGrade };
@@ -97,7 +105,7 @@ export class CourseService {
 			})
 			.catch(error => {
 				//console.error("Error fetching courses:", error);
-				return COURSERESPONSE.EXTERNAL_API_ERROR
+				//return COURSERESPONSE.EXTERNAL_API_ERROR
 			});
 			return COURSERESPONSE.COURSE_LOAD_SUCCESS;
 	}
