@@ -24,6 +24,7 @@ export class CourseService {
 	public getCourseByCode(courseCode: string): CourseWithReviews | COURSERESPONSE.COURSE_NOT_FOUND {
 		return this.courses.get(courseCode) || COURSERESPONSE.COURSE_NOT_FOUND;
 	}
+	
 	public getAvailableCourses(): Course[] {
 		return Array.from(this.courses.values()).map(c => this.stripCourse(c));
 	}
