@@ -3,17 +3,18 @@ import { CourseService } from "../service/course.service";
 import { Review } from "../model/review.interface";
 import { authenticateToken } from "../service/auth.service";
 import { Message } from "../model/users.interface";
+import { COURSERESPONSE } from "../service/course.enum";
 
 const courseService = CourseService.getInstance();
 
 export const courseRouter = express.Router();
 
-courseRouter.post("/addReview", authenticateToken,async (
+courseRouter.post("/saveReview", authenticateToken, async (
     req: Request<{}, {}, Review>,
     res: Response<Message>
 ) => {
     try {
-       const user = (req as any).user
+        const user = (req as any).user
         
         const {courseCode, rating, text } = req.body;
 
@@ -22,45 +23,20 @@ courseRouter.post("/addReview", authenticateToken,async (
         }
 
         const review: Review = { 
-            user,// user.email, 
+            user,       // user.email, 
             courseCode, 
             rating, 
             text 
         };
 
-        courseService.addReview(review);
+        const status = await courseService.saveReview(review);
+        if(status === COURSERESPONSE.COURSE_NOT_FOUND){
+            return res.status(404).send({content: "Course not found."})
+        } 
         
         return res.status(200).send({content: "Successfully submitted review"});
     } catch (e: any) {
-        return res.status(400).send(e.message);
-    }
-});
-
-courseRouter.put("/editReview", authenticateToken, async (
-    req: Request<{}, {}, Review>,
-    res: Response<Message>
-) => {
-    try {
-        const user = (req as any).user
-
-        const { courseCode, rating, text } = req.body;
-
-        if( !courseCode || rating == null || !text){
-            return res.status(400).send({content: "Missing required fields"});
-        }
-
-        const review: Review = { 
-            user: user.email, 
-            courseCode, 
-            rating, 
-            text 
-        };
-
-        courseService.editReview(review);
-        
-        return res.status(200).send({content: "Successfully updated review"});
-    } catch (e: any) {
-        return res.status(400).send({content: e.message});
+        return res.status(500).send(e.message);
     }
 });
 
@@ -72,10 +48,6 @@ courseRouter.delete("/deleteReview", authenticateToken, async(
         const user = (req as any).user;
         const {courseCode, rating, text} = req.body;
 
-        if(!courseCode) {
-            return res.status(400).send({content: "Course not found"});
-        }
-
         const review: Review = {
             user: user.email,
             courseCode,
@@ -83,10 +55,16 @@ courseRouter.delete("/deleteReview", authenticateToken, async(
             text
         };
 
-        courseService.deleteReview(review)
-        return res.status(200).send({content: "Sucessfully deleted a review"})
+        const status = await courseService.deleteReview(review);
+        if(status === COURSERESPONSE.COURSE_NOT_FOUND){
+            return res.status(404).send({content: "Course not found."})
+        } else if (status === COURSERESPONSE.REVIEW_NOT_FOUND){
+            return res.status(404).send({content: "No exisitng review found for this user."})
+        }
+
+        return res.status(200).send({content: "Sucessfully deleted review"})
     } catch (e : any) {
-        return res.status(400).send(e.message);
+        return res.status(500).send(e.message);
     }
 });
 

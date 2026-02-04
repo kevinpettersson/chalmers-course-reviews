@@ -1,5 +1,6 @@
 import { Course, CourseWithReviews } from "../model/course.interface";
 import { Review } from "../model/review.interface";
+import { COURSERESPONSE } from "./course.enum";
 
 export class CourseService {
 	private courses: Map<string, CourseWithReviews> = new Map();
@@ -24,37 +25,21 @@ export class CourseService {
 	}
 	
 	
-	public addReview(review : Review): void {
+	public async saveReview(review : Review) : Promise<COURSERESPONSE | void> {
 		const course = this.courses.get(review.courseCode);
-
 		if (!course) {
-			throw new Error("Failed to submit review, course code not valid.");
+			return COURSERESPONSE.COURSE_NOT_FOUND;
 		}
 
-		const index = course.reviews.findIndex(r => r.user === review.user);
-
-		if ( index !== -1){
-			throw new Error("User has already submitted a review for this course.");
+		const index = course.reviews.findIndex( r => r.user == review.user)
+		if(index !== -1){
+			course.reviews[index] = review;		// update exisitng entry
+		} else {
+			course.reviews.push(review)			// create new entry
 		}
 
-		course.reviews.push(review)
 	}
 
-	public editReview(review : Review): void {
-		const course = this.courses.get(review.courseCode);
-
-		if (!course) {
-			throw new Error("Failed to edit review, course not found.");
-		}
-
-		const index = course.reviews.findIndex(r => r.user === review.user);
-
-		if ( index === -1) {
-			throw new Error("No original review found for this course");
-		}
-
-		course.reviews[index] = review;
-	}
 	public getCoursesByProgram(program: string): CourseWithReviews[] {
 		return Array.from(this.courses.values()).filter(course => course.program.toLowerCase().includes(program.toLowerCase()));
 	}
@@ -64,16 +49,15 @@ export class CourseService {
 
 
 
-	public deleteReview(review : Review): void {
+	public async deleteReview(review : Review): Promise<COURSERESPONSE | void> {
 		const course = this.courses.get(review.courseCode);
-
 		if(!course) {
-			throw new Error("Failed to delete course, course not found")
+			return COURSERESPONSE.COURSE_NOT_FOUND;
 		}
 		
 		const index = course.reviews.findIndex(r => r.user == review.user)
 		if(index == -1) {
-			throw new Error("No original review found for this course")
+			return COURSERESPONSE.REVIEW_NOT_FOUND
 		}
 
 		course.reviews.splice(index, 1)
