@@ -3,18 +3,9 @@ import { CourseService,  } from "../../src/service/course.service.ts";
 import { app } from "../../src/start.ts";
 import request from "supertest";
 import { Review } from "../../src/model/review.interface.ts";
-import { UserBody } from "../../src/model/users.interface";
-import { COURSERESPONSE } from "../../src/service/course.enum.ts";
 
-const courseServiceOrErr = CourseService.getInstance();
-let courseService: CourseService | null = null;
-let err: COURSERESPONSE | null = null;
-if (courseServiceOrErr instanceof CourseService) {
-    courseService = courseServiceOrErr;
-} else {
-    err = courseServiceOrErr;
-    console.error("CourseService failed to initialize:", courseServiceOrErr);
-}
+const courseService = CourseService.getInstance();
+
 
 const review: Review = {
   courseCode: "TEST123",
