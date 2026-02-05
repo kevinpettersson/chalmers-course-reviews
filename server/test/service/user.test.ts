@@ -1,6 +1,6 @@
 import { describe, expect, it, test, beforeEach } from "vitest";
-import { RegisterBody } from "../../../src/model/users.interface";
-import { UsersService } from "../../../src/service/users.service";
+import { RegisterBody } from "../../src/model/users.interface";
+import { UsersService } from "../../src/service/users.service";
 
 
 //registerUser tests

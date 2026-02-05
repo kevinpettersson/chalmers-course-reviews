@@ -1,8 +1,8 @@
 import { describe, expect, it, test, beforeEach, beforeAll } from "vitest";
-import { CourseService } from "../../../src/service/course.service";
-import { Review } from "../../../src/model/review.interface";
-import { CourseWithReviews } from "../../../src/model/course.interface";
-import { COURSERESPONSE } from "../../../src/service/course.enum";
+import { CourseService } from "../../src/service/course.service";
+import { Review } from "../../src/model/review.interface";
+import { CourseWithReviews } from "../../src/model/course.interface";
+import { COURSERESPONSE } from "../../src/service/course.enum";
 
 const courseService = CourseService.getInstance();
 
