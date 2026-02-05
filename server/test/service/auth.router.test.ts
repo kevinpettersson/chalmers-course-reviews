@@ -1,11 +1,8 @@
 import {expect, test } from "vitest";
 import { app } from "../../src/start.ts";
 import request from "supertest";
-import { RegisterBody, UserBody } from "../../src/model/users.interface";
+import { RegisterBody, UserBody } from "../../src/model/users.interface.ts";
 import { verifyToken } from "../../src/service/auth.service.ts";
-import { COURSERESPONSE } from "../../src/service/course.enum.ts";
-import { CourseService } from "../../src/service/course.service.ts";
-
 
 
 //register tests
@@ -17,8 +14,8 @@ test("register that should work", async () => {
     };
     const res = await request(app).post("/auth/register").send(user);
     expect(res.statusCode).toEqual(201)
-    expect(res.body).toHaveProperty("content")
-    expect(res.body).toEqual({ "content": "succ" })
+    expect(res.body).toHaveProperty("message")
+    expect(res.body).toEqual({ "message": "succ" })
 });
 
 
@@ -30,8 +27,8 @@ test("register with empty passoword", async () => {
     };
     const res = await request(app).post("/auth/register").send(user);
     expect(res.statusCode).toEqual(400)
-    expect(res.body).toHaveProperty("content")
-    expect(res.body).toEqual({ "content": "Bad password" })
+    expect(res.body).toHaveProperty("message")
+    expect(res.body).toEqual({ "message": "INVALID_PASSWORD_FORMAT" })
 });
 
 test("register with a user already registered", async () => {
@@ -43,13 +40,12 @@ test("register with a user already registered", async () => {
     };
     const res = await request(app).post("/auth/register").send(user);
     expect(res.statusCode).toEqual(409)
-    //expect(res.body).toHaveProperty("content")
-    //expect(res.body).toEqual({ "content": "User already exists" })
+    expect(res.body).toHaveProperty("message")
+    expect(res.body).toEqual({ "message": "Email is taken" })
 });
 
 
 //login tests
-
 test("login that should work", async () => {
     const user: UserBody = {
         "email": "user@email.com",
@@ -58,13 +54,15 @@ test("login that should work", async () => {
 
     const res = await request(app).post("/auth/login").send(user);
     expect(res.statusCode).toEqual(200)
-    expect(res.body).toHaveProperty("content")
+    expect(res.body).toHaveProperty("message")
+    expect(res.body).toHaveProperty("token")
+    
     expect(res.body).toEqual(
         expect.objectContaining({
-            content: expect.any(String)
+            token: expect.any(String)
         })
     )
-    const decodedData = verifyToken(res.body.content);
+    const decodedData = verifyToken(res.body.token);
     expect(decodedData.email).toEqual(user.email);
 });
 
@@ -74,7 +72,7 @@ test("login with empty password, should return 403", async () => {
         "password": ""
     };
     const res = await request(app).post("/auth/login").send(user);
-    //expect(res.body).toEqual({ "content": "Bad Input parameters" })
+    expect(res.body).toEqual({ "message": "INVALID_PASSWORD_FORMAT" })
     expect(res.statusCode).toEqual(403)
 });
 
@@ -85,6 +83,6 @@ test("login with the wrong credentials, should return 401", async () => {
         "password": "ABCd12341"
     };
     const res = await request(app).post("/auth/login").send(user);
-    //expect(res.body).toEqual({ "content": "Incorrect password or username" })
+    expect(res.body).toEqual({ "message": "LOGIN_FAILED" })
     expect(res.statusCode).toEqual(401)
 });

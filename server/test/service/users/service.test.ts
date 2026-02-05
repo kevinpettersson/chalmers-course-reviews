@@ -14,9 +14,15 @@ test("registerUser that should work", async () => {
     const service = UsersService.getInstance()
     service.registerUser(user)
 
+    const allUsers = service.getAllUsers();
+
+    expect(user).toBeOneOf(allUsers)
+
+    
+
 });
 
-test("registerUser that should not work", () => {
+test("registerUser will not add the user, wrong password", () => {
     const user: RegisterBody = {
         "email": "user2@email.com",
         "password": "",
@@ -25,6 +31,12 @@ test("registerUser that should not work", () => {
 
     const service = UsersService.getInstance()
 
-    //expect(() => service.registerUser(user)).toThrow("Bad Input parameters");
+    service.registerUser(user)
+
+    const allUsers = service.getAllUsers();
+
+    expect(user).not.toBeOneOf(allUsers)
+
+
 
 });

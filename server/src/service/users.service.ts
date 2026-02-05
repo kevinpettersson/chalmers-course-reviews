@@ -1,3 +1,4 @@
+import { json } from "express";
 import { RegisterBody, UserBody } from "../model/users.interface";
 import { generateToken } from "./auth.service";
 
@@ -75,7 +76,7 @@ export class UsersService {
         if(!this.nameVerifier(name)){
             return REGISTER_USER_RESULT.INVALID_NAME
         }
-        if(!this.addUser(email,password, name)){
+        if(!this.addUser(email,password,name)){
          return REGISTER_USER_RESULT.USER_ALREADY_EXITS
         }
         else{
@@ -128,7 +129,14 @@ export class UsersService {
         return false
 
     }
-/**
+
+
+    getAllUsers(): RegisterBody[]{
+        return JSON.parse(JSON.stringify(this.users));
+    }
+
+
+    /**
      * Add a new user to the in-memory store.
      *
      * @param email - user's email

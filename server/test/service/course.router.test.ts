@@ -1,4 +1,4 @@
-import { describe, expect, it, test, beforeEach } from "vitest";
+import { describe, expect, it, test, beforeEach, beforeAll } from "vitest";
 import { CourseService,  } from "../../src/service/course.service.ts";
 import { app } from "../../src/start.ts";
 import request from "supertest";
@@ -10,7 +10,7 @@ let token = "";
 
 const review: Review = {
   courseCode: "TEST123",
-  user: "felix",
+  user: "user1@email.com",
   rating: 0,
   text: "Bad"
 };
@@ -30,22 +30,31 @@ const course = {
   avgRating: 2
 };
 
-test("If a course is added to the list then it should be in the list", async () => {
-  if(courseService){
-    await courseService.addCustomCourse(course);
-    const courses = await courseService.getAllCourses();
-     expect(courses.some((c) => c.courseCode === course.courseCode)).toBeTruthy();
-    courseService.getCoursesByName("Test Course").forEach((c) => {
-        expect(c.courseName).toEqual("Test Course");
+beforeAll(async () => {
+   
+  const registerRequest = await request(app)
+    .post("/auth/register")
+    .send({
+      email: "user1@email.com",
+      password: "password123A",
+      name: "toy"
     });
-    courseService.getCoursesByProgram("Test Program").forEach((c) => {
-        expect(c.program).toEqual("Test Program");
-    });
-  }else{
-    throw new Error("CourseService is not initialized");
-  }
 
+  expect(registerRequest.statusCode).toBe(201);
+  
+
+  const loginRequest = await request(app)
+    .post("/auth/login")
+    .send({
+      email: "user1@email.com",
+      password: "password123A"
+    });
+
+  expect(loginRequest.statusCode).toBe(200);
+  token = loginRequest.body.token;
 });
+
+
 
 describe("Course API", () => {
   it("should get all courses", async () => {
@@ -71,11 +80,12 @@ if(courseService){
   });
 });
 
- test("Submitting a valid review for a course that exists", async () => {
+test("Submitting a valid review for a course that exists", async () => {
   courseService.addCustomCourse(course);
   const res = await request(app)
     .post("/course/saveReview")
-    .set("Authorization", `Bearer ${token}`)
+    .set("token", `${token}`)
+    //.set("Authorization", `Bearer ${token}`)
     .send(review)
   expect(res.statusCode).toBe(200);
 });
@@ -83,7 +93,8 @@ if(courseService){
  test("Submitting a valid review for a course that dosen't exist", async () => {
   const res = await request(app)
     .post("/course/saveReview")
-    .set("Authorization", `Bearer ${token}`)
+    .set("token", `${token}`)
+    //.set("Authorization", `Bearer ${token}`)
     .send(review)
   expect(res.statusCode).toBe(401);
 });
