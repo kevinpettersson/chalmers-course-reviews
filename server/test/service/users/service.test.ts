@@ -17,9 +17,6 @@ test("registerUser that should work", async () => {
     const allUsers = service.getAllUsers();
 
     expect(user).toBeOneOf(allUsers)
-
-    
-
 });
 
 test("registerUser will not add the user, wrong password", () => {
@@ -36,7 +33,4 @@ test("registerUser will not add the user, wrong password", () => {
     const allUsers = service.getAllUsers();
 
     expect(user).not.toBeOneOf(allUsers)
-
-
-
 });

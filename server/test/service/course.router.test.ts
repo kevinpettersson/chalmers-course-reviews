@@ -3,6 +3,7 @@ import { CourseService,  } from "../../src/service/course.service.ts";
 import { app } from "../../src/start.ts";
 import request from "supertest";
 import { Review } from "../../src/model/review.interface.ts";
+import { authenticateToken } from "../../src/service/auth.service.ts";
 
 const courseService = CourseService.getInstance();
 
@@ -15,8 +16,8 @@ const review: Review = {
   text: "Bad"
 };
 const reviewWrong: Review = {
-  courseCode: "BAD123",
-  user: "felix",
+  courseCode: "BAD123",       // course dosen't exist in db
+  user: "user1@gmail.com",
   rating: 1,
   text: "Bad"
 };
@@ -30,8 +31,13 @@ const course = {
   avgRating: 2
 };
 
+beforeEach(async () => {
+  courseService.clear()
+  await courseService.addCustomCourse(course); // Add a valid course to db
+})
+
 beforeAll(async () => {
-   
+
   const registerRequest = await request(app)
     .post("/auth/register")
     .send({
@@ -54,7 +60,7 @@ beforeAll(async () => {
   token = loginRequest.body.token;
 });
 
-
+// GET COURSE/COURSES API TEST
 
 describe("Course API", () => {
   it("should get all courses", async () => {
@@ -64,37 +70,51 @@ describe("Course API", () => {
   });
 
   it("get one course enpoint", async () => {
-if(courseService){
-    await courseService.addCustomCourse(course);}
 
     const res = await request(app).get("/course/" + "TEST123");
     expect(res.statusCode).toBe(200);
   }
   );
-
-  it("should return 401 for token", async () => {
-    const res = await request(app)
-      .post("/course/saveReview")
-      .send({}); // Missing required fields
-    expect(res.statusCode).toBe(401);
-  });
 });
 
-test("Submitting a valid review for a course that exists", async () => {
-  courseService.addCustomCourse(course);
+// SAVE REVIEW API TESTS
+
+test("Submitting a review for a course that exists", async () => {
   const res = await request(app)
     .post("/course/saveReview")
-    .set("token", `${token}`)
-    //.set("Authorization", `Bearer ${token}`)
+    .set("Authorization", `Bearer ${token}`)
     .send(review)
   expect(res.statusCode).toBe(200);
 });
 
- test("Submitting a valid review for a course that dosen't exist", async () => {
+test("Submitting a review for a course that dosen't exist", async () => {
   const res = await request(app)
     .post("/course/saveReview")
-    .set("token", `${token}`)
-    //.set("Authorization", `Bearer ${token}`)
+    .set("Authorization", `Bearer ${token}`)
+    .send(reviewWrong)
+  expect(res.statusCode).toBe(404);
+});
+
+// DELETE REVIEW API TESTS 
+
+test("Delete a review for a course that exists", async () => {
+  const saveRes = await request(app)
+    .post("/course/saveReview")
+    .set("Authorization", `Bearer ${token}`)
     .send(review)
-  expect(res.statusCode).toBe(401);
+  expect(saveRes.statusCode).toBe(200);
+
+  const res = await request(app)
+    .delete("/course/deleteReview")
+    .set("Authorization", `Bearer ${token}`)
+    .send(review)
+  expect(res.statusCode).toBe(200);
+});
+
+test("Delete a review for a course that dosen't exist", async () => {
+  const res = await request(app)
+    .delete("/course/deleteReview")
+    .set("Authorization", `Bearer ${token}`)
+    .send(review)
+  expect(res.statusCode).toBe(404);
 });

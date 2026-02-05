@@ -21,8 +21,8 @@ export class CourseService {
 		)
 
 	}
-	public getCourseByCode(courseCode: string): CourseWithReviews | COURSERESPONSE.COURSE_NOT_FOUND {
-		return this.courses.get(courseCode) || COURSERESPONSE.COURSE_NOT_FOUND;
+	public getCourseByCode(courseCode: string): CourseWithReviews | undefined {
+		return this.courses.get(courseCode);
 	}
 	
 	public getAvailableCourses(): Course[] {
@@ -110,5 +110,10 @@ export class CourseService {
 			});
 			return COURSERESPONSE.COURSE_LOAD_SUCCESS;
 	}
+
+	public clear(): void {
+  		this.courses.clear(); // remove all courses and reviews
+	}
+
 }
 

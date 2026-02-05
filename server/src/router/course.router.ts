@@ -73,12 +73,12 @@ courseRouter.get("/:code", async (req: Request, res: Response) => {
         if (typeof courseCode != "string") {
             return res.status(400).send({ content: "Invalid course code" });
         }
-        const courseResponse = await courseService.getCourseByCode(courseCode);
-        if (courseResponse == COURSERESPONSE.COURSE_NOT_FOUND) {
+        const course = await courseService.getCourseByCode(courseCode);
+        if (!course) {
             return res.status(400).send({ content: "Missing course code" });
         }
         else {
-            return res.status(200).send(courseResponse);
+            return res.status(200).send(course);
         }
 
 

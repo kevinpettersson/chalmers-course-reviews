@@ -1,8 +1,12 @@
 import { describe, expect, it, test, beforeEach, beforeAll } from "vitest";
 import { CourseService } from "../../../src/service/course.service";
+import { Review } from "../../../src/model/review.interface";
+import { CourseWithReviews } from "../../../src/model/course.interface";
+import { COURSERESPONSE } from "../../../src/service/course.enum";
 
 const courseService = CourseService.getInstance();
-const course = {
+
+const course: CourseWithReviews = {
   courseCode: "TEST123",
   courseName: "Test Course",
   program: "Test Program",
@@ -12,6 +16,17 @@ const course = {
   avgRating: 2
 };
 
+const review: Review = {
+  user: "test@mail.com",
+  courseCode: "TEST123",
+  rating: 2,
+  text: "Love this course"
+};
+
+// Clear the list of courses before each test.
+beforeEach(async () => {
+  courseService.clear()
+})
 
 test("If a course is added to the list then it should be in the list", async () => {
   if(courseService){
@@ -27,5 +42,33 @@ test("If a course is added to the list then it should be in the list", async () 
   }else{
     throw new Error("CourseService is not initialized");
   }
-
 });
+
+// saveReview TESTS
+
+test("Test if a review is saved at a valid course", async () => {
+  await courseService.addCustomCourse(course);
+
+  await courseService.saveReview(review);
+
+  const storedCourse = courseService.getCourseByCode(course.courseCode);
+
+  expect(storedCourse?.reviews).toHaveLength(1);
+  expect(storedCourse?.reviews[0]).toEqual(review);
+})
+
+// deleteReview TESTS
+
+test("Test if a saved review is deleted correctly", async () => {
+  await courseService.addCustomCourse(course);
+
+  await courseService.saveReview(review);
+
+  const storedCourse = courseService.getCourseByCode(course.courseCode);
+
+  expect(storedCourse?.reviews).toHaveLength(1);
+  expect(storedCourse?.reviews[0]).toEqual(review);
+
+  await courseService.deleteReview(review)
+  expect(storedCourse?.reviews).toHaveLength(0);
+})
