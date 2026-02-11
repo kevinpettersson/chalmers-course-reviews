@@ -86,29 +86,36 @@ export class CourseService {
 		return Array.from(this.courses.values()).filter(course => course.courseName.toLowerCase().includes(name.toLowerCase()));
 	}
 
-	private getCoursesFromExternalAPI(): COURSERESPONSE{
-		fetch(`https://stats.ftek.se/courses?page=1&items=${this.numberOfCourses}`)
-			.then(response => response.json())
-			.then(data => {
-				(data.courses || []).forEach((element: { courseCode: string; courseName: any; programLong: any; passRate: any; averageGrade: any; }) => {
-					const existing = this.courses.get(element.courseCode);
-					const course: CourseWithReviews = {
+	private async FillAllCoursesFromExternalAPI(): Promise<COURSERESPONSE>{
+		try {
+			const response : Response = await fetch(`https://stats.ftek.se/courses?page=1&items=${this.numberOfCourses}`)
+			const data = await response.json();
+			if (! data.courses) return COURSERESPONSE.EXTERNAL_API_ERROR;
+
+			for (const element of data.courses) {
+				// Check element has the right format
+				if (!element.courseCode || !element.courseName || !element.programLong || !element.passRate || !element.averageGrade) {
+					console.error("Invalid course format:", element);
+					continue;
+				}
+				const existing = this.courses.get(element.courseCode);
+				const course: CourseWithReviews = {
 						courseCode: element.courseCode,
 						courseName: element.courseName,
 						program: element.programLong,
 						passRate: element.passRate,
 						averageGrade: element.averageGrade,
 						reviews: existing?.reviews || [],
-                        avgRating: existing?.avgRating || 0
-					};
-					this.courses.set(course.courseCode, course);
-				});
-			})
-			.catch(error => {
-				//console.error("Error fetching courses:", error);
-				//return COURSERESPONSE.EXTERNAL_API_ERROR
-			});
+						avgRating: existing?.avgRating || 0
+				};
+				this.courses.set(course.courseCode, course);
+			}
+			console.log("Fetch courses from external API successful");
 			return COURSERESPONSE.COURSE_LOAD_SUCCESS;
+	} catch (err : any) {
+			console.error("Error fetching courses:", err);
+			return COURSERESPONSE.EXTERNAL_API_ERROR
+		}
 	}
 
 	public clear(): void {
