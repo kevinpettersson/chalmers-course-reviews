@@ -2,8 +2,8 @@
 
 import { ref, computed, type Component } from 'vue'
 //import Home from './Home.vue'
-import Login from './router/login.vue'
-import Register from './router/register.vue'
+import Login from './router/Components/login.vue'
+import Register from './router/Components/register.vue'
 //import NotFound from './NotFound.vue'
 
 
