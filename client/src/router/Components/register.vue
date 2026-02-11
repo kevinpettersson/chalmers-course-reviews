@@ -13,13 +13,13 @@ export default {
       name: '',
       email: '',
       password: '',
-      confirmPassword: '',
     }
   },
   /* behaviour */
   methods: {
     signUp() {
       const userService = new UserService();
+      //we need verification
       userService.Register(this.name, this.email, this.password)
     }
   },
@@ -29,8 +29,6 @@ export default {
 </script>
 
 <template>
-  
-
     <div id="app" class="container bg-white p-8">
         <h2 class="text-3xl font-bold text-center mb-6">Sign Up</h2>
         <form>
@@ -49,12 +47,7 @@ export default {
                        placeholder="Password" 
                        class="form-input">
             </div>
-            <div class="mb-6">
-                <input type="password" 
-                       v-model="confirmPassword" 
-                       placeholder="Confirm Password" 
-                       class="form-input">
-            </div>
+          
             <button @click.prevent="signUp"
                 class="w-full bg-blue-500 hover:bg-blue-600 
                        text-white font-semibold py-2
