@@ -13,7 +13,7 @@
         methods: {
             async fetchCourses() {
                 try{
-                    const response = await fetch("http://localhost:8080/course/all")
+                    const response = await fetch(`http://localhost:8080/course/all`)
                     const data = await response.json()
                     this.courses = data
                 } catch (err) {
@@ -24,7 +24,7 @@
 
             async getCourse(code) {
                 try {
-                    const response = await fetch("http://localhost:8080/course/${code}")
+                    const response = await fetch(`http://localhost:8080/course/${code}`)
                     const data = response.json
                     console.log(data)
                 } catch (err) {
