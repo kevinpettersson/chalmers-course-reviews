@@ -3,6 +3,7 @@ import type { RouteRecordRaw } from 'vue-router'
 
 const routes: RouteRecordRaw[] = [
   { path: '/register', component: () => import('./Components/register.vue') }, // Lazy-loaded from router/Components
+  {path: '/login', component: () => import('./Components/login.vue') },
 ]
 
 const router = createRouter({
