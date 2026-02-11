@@ -1,11 +1,34 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+
+import { ref, computed, type Component } from 'vue'
+//import Home from './Home.vue'
+import Login from './router/login.vue'
+import Register from './router/register.vue'
+//import NotFound from './NotFound.vue'
+
+
+const routes = {
+  // '/': Home,
+  "/login": Login,
+  "/register": Register
+}
+
+const currentPath = ref<string>(window.location.hash)
+
+window.addEventListener('hashchange', () => {
+  currentPath.value = window.location.hash
+})
+
+
+
+
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <a href="#/">Home</a> |
+  <a href="#/about">About</a> |
+  <a href="#/non-existent-path">Broken Link</a>
+  <!-- <component :is="currentView" /> -->
 </template>
 
 <style scoped></style>
