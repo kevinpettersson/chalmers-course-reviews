@@ -12,11 +12,29 @@ export class CourseService {
 		//this.resp = this.loadCourses();
 		this.addCustomCourse(
 			{
-				courseCode: "123",
-				courseName: "123",
+				courseCode: "DAT064",
+				courseName: "Machine Oriented Programming",
 				program: "sds",
 				passRate: 0,
-				averageGrade: 0
+				averageGrade: 1
+			}
+		)
+		this.addCustomCourse(
+			{
+				courseCode: "MMGD30",
+				courseName: "Linear Algebra",
+				program: "dasda",
+				passRate: 0,
+				averageGrade: 4
+			}
+		)
+		this.addCustomCourse(
+			{
+				courseCode: "DIT154",
+				courseName: "Discrete Mathematics",
+				program: "adas",
+				passRate: 3,
+				averageGrade: 5
 			}
 		)
 
