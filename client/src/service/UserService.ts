@@ -76,7 +76,6 @@ export class UserService {
     public async Register(email: string, password: string, name: string): Promise<ResponseType> {
 
         try {
-
             const response = await axios.post(this.addr + '/auth/register',
                 { email: email, password: password, name: name })
 

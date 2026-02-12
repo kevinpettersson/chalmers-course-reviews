@@ -11,6 +11,9 @@ export default {
   /* state */
   data() {
     return {
+      showError: false,
+      errorInformation: "",
+      loginSucc: false, 
       email: '',
       password: '',
     }
@@ -18,13 +21,28 @@ export default {
   /* behaviour */
   methods: {
     async LoginIn() {
+
+      if (!this.email.trim() || !this.password.trim()) {
+        this.showError = true;
+        this.errorInformation = "Fields cannot be empty";
+
+        return;
+      }
+
       const userService = UserService.getUserServiceInstance()
       const resp = userService.Login(this.email, this.password)
 
        if (resp === ResponseType.SUCC) {
 
        }
-    }
+    },
+    resetForm(){
+    this.showError = false
+    this.errorInformation = ""
+
+    this.email = ""
+    this.name = ""
+  }
   },
 }
 
@@ -32,6 +50,18 @@ export default {
 </script>
 
 <template>
+
+  <div v-if="showError">
+
+    <h1>Error: {{ errorInformation }}</h1>
+
+  </div>
+
+  <div v-if="loginSucc">
+
+    <h1>You are log in now</h1>
+
+  </div>
   
 
     <div id="app" class="container bg-white p-8">
