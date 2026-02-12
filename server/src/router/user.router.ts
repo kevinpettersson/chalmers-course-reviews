@@ -81,7 +81,7 @@ userRouter.post("/login", async (
         }
         if (typeof servicLoginResponse === "string") {
             res.status(200).send({
-                message: "Good",
+                message: "succ",
                 token: servicLoginResponse
             })
         }

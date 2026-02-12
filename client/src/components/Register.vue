@@ -18,7 +18,7 @@ export default {
   /* behaviour */
   methods: {
     async signUp() {
-      const userService = new UserService();
+      const userService = UserService.getUserServiceInstance()
       const resp = await userService.Register(this.email, this.password, this.name,)
       if (resp === ResponseType.SUCC) {
         //reroute to login page

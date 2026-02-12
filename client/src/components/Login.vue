@@ -2,6 +2,7 @@
 
 <script>
 import { UserService } from '../service/UserService';
+import { ResponseType } from '../service/UserService';
 
 export default {
   props: [ 'initial' ],
@@ -10,17 +11,19 @@ export default {
   /* state */
   data() {
     return {
-      name: '',
       email: '',
       password: '',
-      confirmPassword: '',
     }
   },
   /* behaviour */
   methods: {
-    signUp() {
-      const userService = new UserService();
-      userService.Register(this.name, this.email, this.password)
+    async LoginIn() {
+      const userService = UserService.getUserServiceInstance()
+      const resp = userService.Login(this.email, this.password)
+
+       if (resp === ResponseType.SUCC) {
+
+       }
     }
   },
 }
@@ -45,7 +48,7 @@ export default {
                        class="form-input">
             </div>
           
-            <button @click.prevent="signUp"
+            <button @click.prevent="LoginIn"
                 class="w-full bg-blue-500 hover:bg-blue-600 
                        text-white font-semibold py-2
                        rounded-md focus:outline-none">Login
