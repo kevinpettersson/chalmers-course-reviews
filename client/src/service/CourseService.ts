@@ -10,14 +10,36 @@ export interface Course {
     averageGrade: number;
 }
 
-export async function fetchCourses(): Promise<Course[]>{
-    const response = await axios.get(API_URL + `/all`);
-    return response.data;
+export async function fetchCourses(): Promise<Course[] | null> {
+    try {
+        const response = await axios.get(API_URL + `/all`);
+        return response.data;
+    } catch (err: any) {
+        if (err.response) {
+            console.error('Server error:', err.response.data);
+        } else if (err.request) {
+            console.error('No response received', err.request);
+        } else {
+            console.error('Error', err.message);
+        }
+        return null;
+    }
 }
 
-export async function getCourse(code: string): Promise<Course> {
-    const response = await axios.get(API_URL + `/${code}`);
-    return response.data;
+export async function getCourse(code: string): Promise<Course | null> {
+    try {
+        const response = await axios.get(API_URL + `/${code}`);
+        return response.data;
+    } catch (err: any) {
+        if (err.response) {
+            console.error('Server error:', err.response.data);
+        } else if (err.request) {
+            console.error('No response received', err.request);
+        } else {
+            console.error('Error', err.message);
+        }
+        return null;
+    }
 }
 
 
