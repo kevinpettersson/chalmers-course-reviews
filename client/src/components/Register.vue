@@ -1,6 +1,6 @@
 <script>
-import { UserService } from '../Service/UserService';
-import { ResponseType } from '../Service/UserService';
+import { UserService } from '../service/UserService';
+import { ResponseType } from '../service/UserService';
 
 export default {
   props: ['initial'],

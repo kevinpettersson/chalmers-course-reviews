@@ -1,7 +1,7 @@
 
 
 <script>
-import { UserService } from '../Service/UserService';
+import { UserService } from '../service/UserService';
 
 export default {
   props: [ 'initial' ],
