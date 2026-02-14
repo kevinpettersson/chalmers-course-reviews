@@ -1,6 +1,12 @@
 import axios from "axios";
 
 const API_URL = 'http://localhost:8080/course';
+export interface Review{
+    user : string;
+    courseCode : string;
+    rating : number;
+    text : string;
+}
 
 export interface Course {
     courseCode : string;
@@ -8,6 +14,11 @@ export interface Course {
     program    : string;
     passRate   : number;
     averageGrade: number;
+}
+
+export interface CourseWithReviews extends Course{
+    reviews: Review[];
+    avgRating: number;
 }
 
 export async function fetchCourses(): Promise<Course[] | null> {
@@ -26,9 +37,10 @@ export async function fetchCourses(): Promise<Course[] | null> {
     }
 }
 
-export async function getCourse(code: string): Promise<Course | null> {
+export async function getCourse(code: string): Promise<CourseWithReviews | null> {
     try {
         const response = await axios.get(API_URL + `/${code}`);
+        console.log(response.data)
         return response.data;
     } catch (err: any) {
         if (err.response) {

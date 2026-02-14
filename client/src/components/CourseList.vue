@@ -28,8 +28,8 @@ export default {
 
         async handleGetCourse(code) {
             try {
-                const response = await getCourse(code)
-                
+                //const response = await getCourse(code)
+                this.$router.push({ name: 'CourseView', params: { courseCode: code } })
             } catch (err) {
                 console.log(err)
             }

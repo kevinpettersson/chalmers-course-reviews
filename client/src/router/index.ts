@@ -5,6 +5,12 @@ const routes: RouteRecordRaw[] = [
   {path: '/', component: () => import('../views/HomeView.vue')},
   { path: '/register', component: () => import('../components/Register.vue') }, // Lazy-loaded from router/Components
   {path: '/login', component: () => import('../components/Login.vue') },
+  {
+    path: '/course/:courseCode',
+    name: 'CourseView',
+    component: () => import('../views/CourseView.vue'),
+    props: true
+  }
 ]
 
 const router = createRouter({
