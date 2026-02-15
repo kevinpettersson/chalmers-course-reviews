@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {CourseWithReviews } from '../service/CourseService'
 
-const props = defineProps<{ course: CourseWithReviews }>()
+defineProps<{ course: CourseWithReviews }>()
 
 </script>
 
