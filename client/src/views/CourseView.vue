@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { getCourse,CourseWithReviews, Review } from '../service/CourseService'
+import { getCourse,CourseWithReviews } from '../service/CourseService'
 import Review_Component from '../components/CoursePage/Review.vue'
+import Description from '../components/CoursePage/Description.vue';  
 import CourseNotFound from '../components/CoursePage/CourseNotFound.vue'
 
 import { ref, onMounted } from 'vue'
@@ -19,11 +20,7 @@ onMounted(async () => {
 
 <template>
      <div v-if="course">
-    <h1>{{ course.courseName }}</h1>
-    <p><strong>Code:</strong> {{ course.courseCode }}</p>
-    <p><strong>Program:</strong> {{ course.program }}</p>
-    <p><strong>Pass rate:</strong> {{ course.passRate }}</p>
-    <p><strong>Average grade:</strong> {{ course.averageGrade }}</p>
+    <Description :course="course"/>
     <Review_Component :ReviewArray="course.reviews"/>
   </div>
   <div v-else>
