@@ -1,10 +1,11 @@
 <script lang="ts">
 import { fetchCourses, getCourse, Course } from '../service/CourseService'
 import CourseCard from './CourseCard.vue'
+import CourseDescription from './CourseDescription.vue';
 
 export default {
     name: 'CourseList',
-    components: { CourseCard },
+    components: { CourseCard, CourseDescription },
 
     data() {
         return {
@@ -28,8 +29,9 @@ export default {
 
         async handleGetCourse(code) {
             try {
-                //const response = await getCourse(code)
+               // const response = await getCourse(code)
                 this.$router.push({ name: 'CourseView', params: { courseCode: code } })
+                this.$router.push({ name: "CourseDescription", params: { id: code }})
             } catch (err) {
                 console.log(err)
             }
