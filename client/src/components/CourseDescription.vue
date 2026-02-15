@@ -2,7 +2,7 @@
 import { defineComponent } from 'vue'
 import { getCourse, type CourseWithReviews } from '../service/CourseService'
 import { useRoute } from 'vue-router'
-
+//not using this class
 export default {
   props: ['id'],
   data() {

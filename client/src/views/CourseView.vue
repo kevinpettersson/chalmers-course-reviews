@@ -23,13 +23,25 @@ onMounted(async () => {
   <div v-if="loading">
     <p>Loading...</p>
   </div>
-     <div v-else-if="course">
-    <Description :course="course"/>
-    <Review_Component :ReviewArray="course.reviews" :CourseCode="props.courseCode"/>
+     <div v-else-if="course" class="layout">
+      <div >
+        <Description :course="course"/>
+      </div>
+      <div >
+        <Review_Component :ReviewArray="course.reviews" :CourseCode="props.courseCode"/>
+      </div>
   </div>
   <div v-else>
     <CourseNotFound/>
   </div>
     
 </template>
+<style scoped>
+
+.layout {
+  display: flex;
+  gap: 3em;
+}
+
+</style>
 

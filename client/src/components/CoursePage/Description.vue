@@ -5,10 +5,33 @@ defineProps<{ course: CourseWithReviews }>()
 
 </script>
 
+
 <template>
-    <h1>{{ course.courseName }}</h1>
-    <p><strong>Code:</strong> {{ course.courseCode }}</p>
-    <p><strong>Program:</strong> {{ course.program }}</p>
-    <p><strong>Pass rate:</strong> {{ course.passRate }}</p>
-    <p><strong>Average grade:</strong> {{ course.averageGrade }}</p>
-</template>
+    <div v-if="course" class="course-description">
+      <div class="row">
+          <div class="col">
+              <div class="cointainer-flex">
+                  <div class="header">
+                      <h2>{{ course.courseCode }}</h2>
+                      <h2>{{ course.courseName }}</h2>
+                  </div>
+                  <p>Program: {{ course.program }}</p>
+                  <p>Pass rate: {{ course.passRate }}</p>
+                  <p>Average grade: {{ course.averageGrade }}</p>
+              </div>
+          </div>
+      </div>
+    </div>
+  </template>
+  <style scoped>
+  .header {
+      display: flex;
+      gap: 2em;
+  }
+  .course-description {
+    padding: 3em;
+    max-width: 800px;
+  }
+  
+  </style>
+  
