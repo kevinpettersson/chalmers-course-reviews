@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {CourseWithReviews } from '../service/CourseService'
+import {type CourseWithReviews } from '@/service/CourseService'
 
 defineProps<{ course: CourseWithReviews }>()
 

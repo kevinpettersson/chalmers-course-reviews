@@ -1,5 +1,5 @@
 <script lang="ts">
-import { Course } from '../service/CourseService'
+import { type Course } from '@/service/CourseService'
 
 export default {
   name: 'CourseCard',

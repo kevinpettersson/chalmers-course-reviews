@@ -1,5 +1,5 @@
 <script lang="ts">
-import { fetchCourses, getCourse, Course } from '../service/CourseService'
+import { fetchCourses, getCourse, type Course } from '../service/CourseService'
 import CourseCard from './CourseCard.vue'
 import CourseDescription from './CourseDescription.vue';
 
@@ -31,7 +31,6 @@ export default {
             try {
                // const response = await getCourse(code)
                 this.$router.push({ name: 'CourseView', params: { courseCode: code } })
-                this.$router.push({ name: "CourseDescription", params: { id: code }})
             } catch (err) {
                 console.log(err)
             }

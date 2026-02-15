@@ -10,6 +10,7 @@ export class CourseService {
 
 	private constructor() {
 		//this.resp = this.loadCourses();
+		
 		this.addCustomCourse(
 			{
 				courseCode: "DAT064",
@@ -37,6 +38,12 @@ export class CourseService {
 				averageGrade: 5
 			}
 		)
+		this.saveReview({
+    courseCode: "DAT064",
+    user: "alice",
+    rating: 5,
+    comment: "Great course!"
+});
 
 	}
 	public getCourseByCode(courseCode: string): CourseWithReviews | undefined {

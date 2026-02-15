@@ -1,0 +1,37 @@
+import axios from "axios";
+import { type Review, type Course } from '../service/CourseService'
+
+const API_URL = 'http://localhost:8080/course';
+const save_URL = API_URL+ "/saveReview";
+const delete_URL = API_URL+ "/deleteReview";
+
+export interface Message{
+    message: string 
+    token? : string  
+}
+
+export async function saveReview(review: Review): Promise<string | null> {
+      const token = localStorage.getItem("token");
+        if (!token) {
+        throw new Error("No authentication token found.");
+    }
+try {
+        const response = await axios.post(save_URL, review, {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        });
+        return response.data.message;
+    } catch (err: any) {
+          if (err.response) {
+            console.error('Server error:', err.response.data);
+        } else if (err.request) {
+            console.error('No response received', err.request);
+        } else {
+            console.error('Error', err.message);
+        }
+        return null;
+    }
+    
+    
+}

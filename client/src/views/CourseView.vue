@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getCourse,CourseWithReviews } from '../service/CourseService'
+import { getCourse,type CourseWithReviews } from '@/service/CourseService'
 import Review_Component from '../components/CoursePage/Review.vue'
 import Description from '../components/CoursePage/Description.vue';  
 import CourseNotFound from '../components/CoursePage/CourseNotFound.vue'
@@ -8,9 +8,10 @@ import { ref, onMounted } from 'vue'
 const props = defineProps<{ courseCode: string }>()
 
 const course = ref<CourseWithReviews | null>(null)
-
+const loading = ref(true)
 onMounted(async () => {
   course.value = await getCourse(props.courseCode)
+  loading.value = false
 })
 
 
@@ -19,9 +20,12 @@ onMounted(async () => {
 </script>
 
 <template>
-     <div v-if="course">
+  <div v-if="loading">
+    <p>Loading...</p>
+  </div>
+     <div v-else-if="course">
     <Description :course="course"/>
-    <Review_Component :ReviewArray="course.reviews"/>
+    <Review_Component :ReviewArray="course.reviews" :CourseCode="props.courseCode"/>
   </div>
   <div v-else>
     <CourseNotFound/>
