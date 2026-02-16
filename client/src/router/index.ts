@@ -1,10 +1,12 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import type { RouteRecordRaw } from 'vue-router'
+import Register from "../components/Register.vue"
+import Login  from '@/components/Login.vue'
 
 const routes: RouteRecordRaw[] = [
   {path: '/', component: () => import('../views/HomeView.vue')},
-  { path: '/register', component: () => import('../components/Register.vue') }, // Lazy-loaded from router/Components
-  {path: '/login', component: () => import('../components/Login.vue') },
+  { path: '/register', component: Register }, // 
+  {path: '/login', component: Login },
   {
     path: '/course/:courseCode',
     name: 'CourseView',

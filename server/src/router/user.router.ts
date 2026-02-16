@@ -35,7 +35,7 @@ userRouter.post("/register", async (
         //409 Conflict
         if (servicRegisterResponse === REGISTER_USER_RESULT.USER_ALREADY_EXITS) {
             res.status(409).send({
-                message: "Email is taken",
+                message: "CREDENTIALS_ARE_TAKEN",
                
             })
         }

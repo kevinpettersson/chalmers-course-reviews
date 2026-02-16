@@ -1,9 +1,10 @@
 <script>
+import router from '@/router';
 import { UserService } from '../service/UserService';
 import { ResponseType } from '../service/UserService';
 
 export default {
- // props: ['initial'],
+  // props: ['initial'],
   //emits: ['change'],
 
   /* state */
@@ -21,51 +22,77 @@ export default {
   /* behaviour */
   methods: {
     async signUp() {
-
       if (!this.name.trim() || !this.email.trim() || !this.password.trim()) {
         this.showError = true;
-        this.ErrorInformation = "Fields cannot be empty";
-
+        this.errorInformation = "Fields cannot be empty";
         return;
       }
 
+      this.errorInformation = ""
+      this.showError = false
+
+
+
       const userService = UserService.getUserServiceInstance()
       const resp = await userService.Register(this.email, this.password, this.name,)
-      
+
       if (resp === ResponseType.SUCC) {
         //reroute to login page
-
         this.registeredSucc = true;
         this.showError = false;
 
+        setTimeout(() => {
+          router.push('/login');
+        }, 3000);
+
       }
-      if (resp == ResponseType.INVALID_EMAIL) {
+      if (resp === ResponseType.SERVER_ERROR) {
         //show error
         this.showError = true;
-        this.ErrorInformation = resp.toString();
+        this.errorInformation = "SERVER_ERROR"
+        return
       }
-      if (resp == ResponseType.SERVER_ERROR) {
+
+      if (resp === ResponseType.INVALID_EMAIL) {
         //show error
         this.showError = true;
-        this.ErrorInformation = resp.toString();
+        this.errorInformation = "INVALID_EMAIL"
+        return
+
       }
-      //TODO handle more cases. 
+      if (resp === ResponseType.INVALID_PASSWORD) {
+        //show error
+        this.showError = true;
+        this.errorInformation = "INVALID_PASSWORD"
+        return
+      }
+      if (resp === ResponseType.CREDENTIALS_ARE_TAKEN) {
+        //show error
+        this.showError = true;
+        this.errorInformation = "CREDENTIALS_ARE_TAKEN"
+        return
+      }
 
+      else {
+        this.showError = true;
+        this.errorInformation = "Something bad";
 
+      }
 
 
     },
-    resetForm(){
-    this.showError = false
-    this.errorInformation = ""
-    this.email = ""
-    this.name = ""
-    this.name = ""
-  }
+    resetForm() {
+      this.showError = false
+      this.errorInformation = ""
+      this.email = ""
+      this.name = ""
+      this.name = ""
+    },
   },
-  
 
-  
+
+
+
 }
 
 
@@ -96,14 +123,18 @@ export default {
                        text-white font-semibold py-2
                        rounded-md focus:outline-none">Sign
         Up</button>
-        <button @click="resetForm" class="w-full bg-blue-500 hover:bg-blue-600 
+      <button @click="resetForm" class="w-full bg-blue-500 hover:bg-blue-600 
                        text-white font-semibold py-2
                        rounded-md focus:outline-none">Reset
-        </button>
+      </button>
     </form>
-    <p class="mt-4 text-sm text-center
-                  text-gray-600">Already have
-      an account? <a href="/login" class="text-blue-500 hover:underline">TODO</a></p>
+    <p class="mt-4 text-sm text-center text-gray-600">
+      Already have an account?
+      <router-link to="/login" class="text-blue-500 hover:underline">
+        Log in
+      </router-link>
+    </p>
+
   </div>
 
   <div v-if="registeredSucc">

@@ -30,11 +30,32 @@ export default {
       }
 
       const userService = UserService.getUserServiceInstance()
-      const resp = userService.Login(this.email, this.password)
+      const resp = await userService.Login(this.email, this.password)
 
        if (resp === ResponseType.SUCC) {
 
+        this.showError = true
+        this.loginSucc = "LoginSucc"
+
        }
+
+       if(resp === ResponseType.SERVER_ERROR){
+        this.showError = true
+        this.errorInformation = "SERVER_ERROR"
+       }
+        if (resp === ResponseType.INVALID_EMAIL) {
+        //show error
+        this.showError = true;
+        this.errorInformation = "INVALID_EMAIL_FORMAT"
+        return
+
+      }
+      if (resp === ResponseType.INVALID_PASSWORD) {
+        //show error
+        this.showError = true;
+        this.errorInformation = "INVALID_PASSWORD_FORMAT"
+        return
+      }
     },
     resetForm(){
     this.showError = false
