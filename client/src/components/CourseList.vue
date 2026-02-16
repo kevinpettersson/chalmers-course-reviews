@@ -5,7 +5,7 @@ import CourseDescription from './CourseDescription.vue';
 
 export default {
     name: 'CourseList',
-    components: { CourseCard, CourseDescription },
+    components: { CourseCard },
 
     data() {
         return {
