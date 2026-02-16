@@ -49,7 +49,7 @@ export class UserService {
             const message = response.data.message;
             const token = response.data.token;
 
-            console.log("hello")
+            //console.log("hello")
 
             if (message !== "succ" || token === "") {
                 //error with the server
