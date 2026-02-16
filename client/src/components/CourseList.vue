@@ -9,7 +9,7 @@ export default {
 
     data() {
         return {
-            courses: [] as Course[]
+            courses: [] as Course[] | null
         }
     },
 
@@ -27,7 +27,7 @@ export default {
             }
         },
 
-        async handleGetCourse(code) {
+        async handleGetCourse(code : string) {
             try {
                // const response = await getCourse(code)
                 this.$router.push({ name: 'CourseView', params: { courseCode: code } })
