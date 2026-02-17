@@ -9,6 +9,7 @@ export interface RegisterBody {
 
 export interface UserBody {
     email : string;
+    //name : string;
     password: string; 
 }
 

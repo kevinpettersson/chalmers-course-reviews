@@ -13,6 +13,13 @@ onMounted(async () => {
   course.value = await getCourse(props.courseCode)
   loading.value = false
 })
+const handleRefresh = async () => {
+  const temp = await getCourse(props.courseCode)
+  if (course.value && temp?.reviews) {
+    course.value.reviews = temp?.reviews
+  }
+  
+}
 
 
 // if !course then show not found on page
@@ -28,7 +35,7 @@ onMounted(async () => {
         <Description :course="course"/>
       </div>
       <div >
-        <Review_Component :ReviewArray="course.reviews" :CourseCode="props.courseCode"/>
+        <Review_Component :ReviewArray="course.reviews" :CourseCode="props.courseCode" @refresh="handleRefresh" />
       </div>
   </div>
   <div v-else>

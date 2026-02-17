@@ -100,8 +100,9 @@ export class UsersService {
         }
         if (!this.checkLogin(email,password)) {
             return LOGIN_USER_RESULT.NO_SUCH_USER
-        }               
-        return generateToken({ email: email });
+        }   
+        const user = this.users.find(u => u.email === email);            
+        return generateToken({ email: email, name: user?.name || "Unknown" });
     }
 
     /**

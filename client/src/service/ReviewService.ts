@@ -7,6 +7,7 @@ const delete_URL = API_URL+ "/deleteReview";
 
 export interface Message{
     message: string 
+    profile_name: string
     token? : string  
 }
 

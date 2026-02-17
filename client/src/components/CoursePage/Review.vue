@@ -5,6 +5,7 @@ import { saveReview } from '@/service/ReviewService'
 
 
 const props = defineProps<{ ReviewArray: Review[], CourseCode: string }>()
+const emit = defineEmits(['refresh'])
 const newReview = ref<Review>({
    user : "",
     courseCode : props.CourseCode,
@@ -13,7 +14,8 @@ const newReview = ref<Review>({
 })
 const submit = async () => {
   await saveReview(newReview.value)
-  window.location.reload()
+  emit("refresh")
+ 
 }
 </script>
 
@@ -22,7 +24,6 @@ const submit = async () => {
     <h2>Reviews</h2>
     <div class="review-form-card">
       <h3>Add a Review</h3>
-      <input v-model="newReview.user" placeholder="Your name" class="review-input" />
       <input v-model.number="newReview.rating" type="number" min="1" max="10" placeholder="Rating (1-10)" class="review-input" />
       <textarea v-model="newReview.comment" placeholder="Your review" class="review-textarea"></textarea>
       <button @click="submit" class="review-submit-btn">Save Review</button>

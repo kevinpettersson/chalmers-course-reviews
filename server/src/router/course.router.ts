@@ -21,7 +21,9 @@ courseRouter.post("/saveReview", authenticateToken, async (
         const email = user.email;
 
         //how to extract the email from the token
-        console.log(email)
+        console.log(user)
+
+        req.body.user = user.name
 
         const courseResponse = await courseService.saveReview(req.body);
         
