@@ -41,7 +41,7 @@ test("register with a user already registered", async () => {
     const res = await request(app).post("/auth/register").send(user);
     expect(res.statusCode).toEqual(409)
     expect(res.body).toHaveProperty("message")
-    expect(res.body).toEqual({ "message": "Email is taken" })
+    expect(res.body).toEqual({ "message": "CREDENTIALS_ARE_TAKEN" })
 });
 
 
