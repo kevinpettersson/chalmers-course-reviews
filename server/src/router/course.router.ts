@@ -64,6 +64,31 @@ courseRouter.get("/all", async (req: Request, res: Response) => {
     }
 });
 
+courseRouter.get("/search", async (req: Request, res: Response) => {
+    
+    const searchQuery = req.query.q as string;
+
+    
+    try {
+        if (!searchQuery || searchQuery.trim() === "") {
+            return res.status(400).send("Search query is required");
+        }
+        
+        // Call the search method in the course service
+        const results = courseService.searchCourseByName(searchQuery);
+        
+        if (results.length === 0) {
+            return res.status(404).send("No courses found");
+        }
+        
+        return res.status(200).json(results);
+        
+    } catch (e: any) {
+        return res.status(500).send(e.message);
+    }
+});
+
+
 courseRouter.get("/:code", async (req: Request, res: Response) => {
     const courseCode = req.params.code;
     try {
@@ -86,3 +111,7 @@ courseRouter.get("/:code", async (req: Request, res: Response) => {
         return res.status(400).send(e.message);
     }
 });
+
+
+
+

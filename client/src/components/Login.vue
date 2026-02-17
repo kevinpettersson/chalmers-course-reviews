@@ -106,8 +106,13 @@ export default {
                 Up</button>
         </form>
         <p class="mt-4 text-sm text-center
-                  text-gray-600">Forget Password?<a href="#"
-                class="text-blue-500 hover:underline">Sign in here</a></p>
+                  text-gray-600">New user? <router-link to="/register" class="text-blue-500 hover:underline">
+        create a new account
+      </router-link></p>
+        <p class="mt-4 text-sm text-center
+                  text-gray-600">Forget Password?<a href="#" class="text-blue-500 hover:underline">Sign in here</a></p>
+           
+                  
     </div>
 
 </template>

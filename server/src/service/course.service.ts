@@ -10,7 +10,7 @@ export class CourseService {
 
 	private constructor() {
 		//this.resp = this.loadCourses();
-		
+
 		this.addCustomCourse(
 			{
 				courseCode: "DAT064",
@@ -39,54 +39,69 @@ export class CourseService {
 			}
 		)
 		this.saveReview({
-    courseCode: "DAT064",
-    user: "alice",
-    rating: 5,
-    comment: "Great course!"
-});
+			courseCode: "DAT064",
+			user: "alice",
+			rating: 5,
+			comment: "Great course!"
+		});
 
 	}
+
+	public searchCourseByName(searchInput: string): CourseWithReviews[] {
+		
+		const results: CourseWithReviews[] = [];
+
+		for (const course of this.courses.values()) {
+			if (course.courseName.toLowerCase().includes(searchInput.toLowerCase())) {
+				results.push(course)
+			}
+		}
+
+		return results
+
+	}
+
 	public getCourseByCode(courseCode: string): CourseWithReviews | undefined {
 		return this.courses.get(courseCode);
 	}
-	
+
 	public getAvailableCourses(): Course[] {
 		return Array.from(this.courses.values()).map(c => this.stripCourse(c));
 	}
 
-	public static getInstance(): CourseService  {
+	public static getInstance(): CourseService {
 		if (!CourseService.instance) {
-				CourseService.instance = new CourseService();
+			CourseService.instance = new CourseService();
 		}
 		return CourseService.instance;
 	}
-	
-	
-	
-	public async saveReview(review : Review) : Promise<COURSERESPONSE | void> {
+
+
+
+	public async saveReview(review: Review): Promise<COURSERESPONSE | void> {
 		const course = this.courses.get(review.courseCode);
 
 		if (!course) {
 			return COURSERESPONSE.COURSE_NOT_FOUND;
 		}
 
-		const index = course.reviews.findIndex( r => r.user == review.user)
-		
-		if(index !== -1){
+		const index = course.reviews.findIndex(r => r.user == review.user)
+
+		if (index !== -1) {
 			course.reviews[index] = review;		// update exisitng entry
 		} else {
 			course.reviews.push(review)			// create new entry
 		}
 	}
 
-	public async deleteReview(review : Review): Promise<COURSERESPONSE | void> {
+	public async deleteReview(review: Review): Promise<COURSERESPONSE | void> {
 		const course = this.courses.get(review.courseCode);
-		if(!course) {
+		if (!course) {
 			return COURSERESPONSE.COURSE_NOT_FOUND;
 		}
-		
+
 		const index = course.reviews.findIndex(r => r.user == review.user)
-		if(index == -1) {
+		if (index == -1) {
 			return COURSERESPONSE.REVIEW_NOT_FOUND
 		}
 
@@ -111,11 +126,11 @@ export class CourseService {
 		return Array.from(this.courses.values()).filter(course => course.courseName.toLowerCase().includes(name.toLowerCase()));
 	}
 
-	private async FillAllCoursesFromExternalAPI(): Promise<COURSERESPONSE>{
+	private async FillAllCoursesFromExternalAPI(): Promise<COURSERESPONSE> {
 		try {
-			const response : Response = await fetch(`https://stats.ftek.se/courses?page=1&items=${this.numberOfCourses}`)
+			const response: Response = await fetch(`https://stats.ftek.se/courses?page=1&items=${this.numberOfCourses}`)
 			const data = await response.json();
-			if (! data.courses) return COURSERESPONSE.EXTERNAL_API_ERROR;
+			if (!data.courses) return COURSERESPONSE.EXTERNAL_API_ERROR;
 
 			for (const element of data.courses) {
 				// Check element has the right format
@@ -125,26 +140,26 @@ export class CourseService {
 				}
 				const existing = this.courses.get(element.courseCode);
 				const course: CourseWithReviews = {
-						courseCode: element.courseCode,
-						courseName: element.courseName,
-						program: element.programLong,
-						passRate: element.passRate,
-						averageGrade: element.averageGrade,
-						reviews: existing?.reviews || [],
-						avgRating: existing?.avgRating || 0
+					courseCode: element.courseCode,
+					courseName: element.courseName,
+					program: element.programLong,
+					passRate: element.passRate,
+					averageGrade: element.averageGrade,
+					reviews: existing?.reviews || [],
+					avgRating: existing?.avgRating || 0
 				};
 				this.courses.set(course.courseCode, course);
 			}
 			console.log("Fetch courses from external API successful");
 			return COURSERESPONSE.COURSE_LOAD_SUCCESS;
-	} catch (err : any) {
+		} catch (err: any) {
 			console.error("Error fetching courses:", err);
 			return COURSERESPONSE.EXTERNAL_API_ERROR
 		}
 	}
 
 	public clear(): void {
-  		this.courses.clear(); // remove all courses and reviews
+		this.courses.clear(); // remove all courses and reviews
 	}
 
 }

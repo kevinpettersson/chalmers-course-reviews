@@ -1,6 +1,55 @@
-<script>
+<script lang="ts">
+
+import { type Course, getCourseByName } from '../service/CourseService'
+
 export default {
-    name: 'Navbar',}
+    name: 'Navbar',
+
+  data() {
+    return {
+       searchQuery: '',
+      courses: [] as Course[],
+      isSearching: false,
+      showResults: false
+    }
+  },
+  methods:{
+    async handleSearch(event: Event) {
+      
+        event.preventDefault()
+      if (!this.searchQuery.trim()) {
+        return
+      }
+      
+      this.isSearching = true
+     // this.error = ''
+      
+      try {
+        const data = await getCourseByName(this.searchQuery)
+        this.courses = data
+        
+        this.showResults = true
+        
+      } catch (err) {
+        console.error('Search failed:', err)
+        //this.error = 'Failed to search courses'
+      } finally {
+        this.isSearching = false
+      }
+    },
+    closeResults() {
+      this.showResults = false
+    },
+    
+    selectCourse(courseCode: string) {
+      this.$router.push(`/course/${courseCode}`)
+      this.showResults = false
+    }
+    
+  }
+}
+
+
 </script>
 
 
@@ -15,10 +64,53 @@ export default {
         Project Group 4
       </router-link>
     </p>
-            <form class="d-flex" role="search">
-                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
-                <button class="btn btn-outline-success" type="submit">Search</button>
-            </form>
+            <form class="d-flex" role="search" @submit="handleSearch">
+        <input 
+          v-model="searchQuery"
+          class="form-control me-2" 
+          type="search" 
+          placeholder="Search" 
+          aria-label="Search"
+          :disabled="isSearching"
+        />
+        <button 
+          class="btn btn-outline-success" 
+          type="submit"
+          :disabled="isSearching"
+        >
+          {{ isSearching ? 'Searching...' : 'Search' }}
+        </button>
+      </form>
+
+       <!-- Search Results Dropdown -->
+        <div 
+          v-if="showResults" 
+          class="search-results position-absolute w-100 bg-white border rounded shadow-sm mt-1"
+        >
+          <div v-if="courses.length === 0" class="p-3 text-muted">
+            No courses found
+          </div>
+          
+          <ul v-else class="list-group list-group-flush">
+            <li 
+              v-for="course in courses" 
+              :key="course.courseCode"
+              class="list-group-item list-group-item-action cursor-pointer"
+              @click="selectCourse(course.courseCode)"
+            >
+              <strong>{{ course.courseCode }}</strong> - {{ course.courseName }}
+            </li>
+          </ul>
+          
+          <button 
+            @click="closeResults" 
+            class="btn btn-sm btn-link w-100 text-center"
+          >
+            Close
+          </button>
+        </div>
+      
+
             <p class="d-flex"><router-link to="/login" class="text-blue-500 hover:underline">
         login
       </router-link>

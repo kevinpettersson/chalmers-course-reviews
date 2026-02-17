@@ -54,5 +54,24 @@ export async function getCourse(code: string): Promise<CourseWithReviews | null>
     }
 }
 
+export async function getCourseByName(userInput:string) {
+
+    try {
+        const response = await axios.get(API_URL + "/search" + `?q=${userInput}`);
+        console.log(response.data)
+        return response.data;
+    } catch (err: any) {
+        if (err.response) {
+            console.error('Server error:', err.response.data);
+        } else if (err.request) {
+            console.error('No response received', err.request);
+        } else {
+            console.error('Error', err.message);
+        }
+        return null;
+    }
+    
+}
+
 
 
