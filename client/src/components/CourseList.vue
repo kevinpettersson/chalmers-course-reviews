@@ -3,6 +3,7 @@ import { fetchCourses, getCourse, type Course } from '../service/CourseService'
 import CourseCard from './CourseCard.vue'
 import CourseDescription from './CourseDescription.vue';
 
+
 export default {
     name: 'CourseList',
     components: { CourseCard },
@@ -40,6 +41,8 @@ export default {
 </script>
 
 <template>
+
+
     <div class="course-list">
         <CourseCard
             v-for="course in courses"

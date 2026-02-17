@@ -1,13 +1,14 @@
 <script setup lang="ts">
+import Navbar from './components/Navbar.vue';
+
+
 // App-level script intentionally minimal — routing handled in src/router
 </script>
 
 <template>
+
   <div>
-    <nav>
-      <router-link to="/">Home</router-link> |
-      <router-link to="/register">Register</router-link>
-    </nav>
+    <Navbar/>
     <router-view />
   </div>
 </template>
