@@ -15,6 +15,14 @@ courseRouter.post("/saveReview", authenticateToken, async (
     res: Response<Message>
 ) => {
     try {
+        const user = (req as any).user;
+  
+        // Extract user properties
+        const email = user.email;
+
+        //how to extract the email from the token
+        console.log(email)
+
         const courseResponse = await courseService.saveReview(req.body);
         
         if(courseResponse == COURSERESPONSE.COURSE_NOT_FOUND){
@@ -37,6 +45,7 @@ courseRouter.delete("/deleteReview", authenticateToken, async (
     res: Response<Message>
 ) => {
     try {
+
         const courseResponse = await courseService.deleteReview(req.body);
 
         if(courseResponse == COURSERESPONSE.COURSE_NOT_FOUND){
