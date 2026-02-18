@@ -41,25 +41,17 @@ export default {
 </script>
 
 <template>
-
-
-    <div class="course-list">
-        <CourseCard
-            v-for="course in courses"
-            :key="course.courseCode"
-            :course="course" 
-            @click="handleGetCourse(course.courseCode)"
-        /> 
-    </div>
+      <div class="d-flex flex-column gap-3 align-items-center mt-5">
+    <CourseCard
+      v-for="course in courses"
+      :key="course.courseCode"
+      :course="course"
+      @click="handleGetCourse(course.courseCode)"
+      style="width: 40em"
+    />
+  </div>
 </template>
 
-<style scoped>
-.course-list {
-  padding: 6em;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  max-width: 600px;
-  margin: 0 auto;
-}
+<style>
+
 </style>
