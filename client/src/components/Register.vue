@@ -44,7 +44,7 @@ export default {
         setTimeout(() => {
           router.push('/login');
         }, 3000);
-
+        return
       }
       if (resp === ResponseType.SERVER_ERROR) {
         //show error

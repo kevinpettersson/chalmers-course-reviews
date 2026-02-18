@@ -1,6 +1,7 @@
 
 
 <script>
+import router from '@/router';
 import { UserService } from '../service/UserService';
 import { ResponseType } from '../service/UserService';
 
@@ -34,14 +35,22 @@ export default {
 
        if (resp === ResponseType.SUCC) {
 
-        this.showError = true
         this.loginSucc = "LoginSucc"
 
+        setTimeout(() => {
+          router.push('/');
+        }, 3000);
+
+        this.email = "" 
+        this.password = ""
+       
+        return
        }
 
        if(resp === ResponseType.SERVER_ERROR){
         this.showError = true
         this.errorInformation = "SERVER_ERROR"
+        return
        }
         if (resp === ResponseType.INVALID_EMAIL) {
         //show error
