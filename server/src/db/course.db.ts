@@ -24,6 +24,18 @@ TaskModel.init(
     courseName: {
         type: DataTypes.STRING,
         allowNull: false
+    },
+    program: {
+        type: DataTypes.STRING,
+        allowNull: false
+    },
+    passRate: {
+        type: DataTypes.number,
+        allowNull: false
+    },
+    averageGrade: {
+        type: DataTypes.number,
+        allowNull: false
     }
   },
   {
