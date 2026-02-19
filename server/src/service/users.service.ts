@@ -102,7 +102,7 @@ export class UsersService {
             return LOGIN_USER_RESULT.NO_SUCH_USER
         }   
         const user = this.users.find(u => u.email === email);            
-        return generateToken({ email: email, name: user?.name || "Unknown" });
+        return generateToken({ email: email,});
     }
 
     /**
@@ -206,6 +206,17 @@ export class UsersService {
         }
 
         return true
+    }
+
+
+    getNameByEmail(email:string):string{
+        for (let i = 0; i < this.users.length; i++) {
+            if(this.users[i].email ===email){
+                return this.users[i].name
+            }
+
+        }
+        return ""
     }
 
 

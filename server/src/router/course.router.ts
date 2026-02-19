@@ -5,8 +5,10 @@ import { authenticateToken } from "../service/auth.service";
 import { Message } from "../model/users.interface";
 import { COURSERESPONSE } from "../service/course.enum";
 import e from "express";
+import { UsersService } from "../service/users.service";
 
 const courseService = CourseService.getInstance();
+const userService = UsersService.getInstance()
 
 export const courseRouter = express.Router();
 
@@ -23,7 +25,7 @@ courseRouter.post("/saveReview", authenticateToken, async (
         //how to extract the email from the token
         console.log(user)
 
-        req.body.user = user.name
+        req.body.user = userService.getNameByEmail(email)
 
         const courseResponse = await courseService.saveReview(req.body);
         
