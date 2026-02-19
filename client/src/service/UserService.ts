@@ -1,5 +1,6 @@
 
 import axios from 'axios'
+import { AuthUsers } from './AuthUsers';
 
 
 
@@ -21,6 +22,8 @@ export enum ResponseType {
 export class UserService {
 
     private static instance: UserService;
+
+    private authUsers:AuthUsers = AuthUsers.getInstance();
 
     private addr: string = "http://localhost:8080"
 
@@ -58,10 +61,15 @@ export class UserService {
                 return ResponseType.SERVER_ERROR
             }
 
-            console.log(message+token)
+            //console.log(message+token)
 
             //this is not so safe, TODO imrpove later with HTTP cookies, will work for now
-            localStorage.setItem("token", token)
+            //localStorage.setItem("token", token)
+
+
+            this.authUsers.setToken(token)
+
+            
             
             return ResponseType.SUCC
 

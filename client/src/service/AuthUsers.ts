@@ -1,40 +1,36 @@
+import { ref } from 'vue';
 
-import { ref, computed } from 'vue';
-import { useRouter } from 'vue-router';
+export class AuthService {
 
-const isAuthenticated = ref<boolean>(false);
-const user = ref<any>(null);
+    private static instance: AuthService;
 
-export class AuthUsers {
+    // reactive state
+    private token = ref<string | null>(null);
+    public isAuthenticated = ref(false);
 
-    private static instance: AuthUsers;
+    private constructor() {}
 
-    public login(){
-
-        const token = localStorage.getItem("token")
-        if(!token){
-            //we need to login in 
-            isAuthenticated.value = false 
-
-
-            
+    static getInstance(): AuthService {
+        if (!AuthService.instance) {
+            AuthService.instance = new AuthService();
         }
-
-        else{
-            isAuthenticated.value = true
-            //look at
-
-        }
-
+        return AuthService.instance;
     }
 
-    //this is curr private as it will be use internally
-    private logout(){
-
+    // LOGIN
+    public setToken(newToken: string) {
+        this.token.value = newToken;
+        this.isAuthenticated.value = true;
     }
 
+    // GET TOKEN
+    public getToken(): string | null {
+        return this.token.value;
+    }
 
-
-
-
+    // LOGOUT
+    public logout() {
+        this.token.value = null;
+        this.isAuthenticated.value = false;
+    }
 }

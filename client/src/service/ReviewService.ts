@@ -1,5 +1,6 @@
 import axios from "axios";
 import { type Review, type Course } from '../service/CourseService'
+import { AuthService } from "./AuthUsers";
 
 const API_URL = 'http://localhost:8080/course';
 const save_URL = API_URL+ "/saveReview";
@@ -12,7 +13,11 @@ export interface Message{
 }
 
 export async function saveReview(review: Review): Promise<string | null> {
-      const token = localStorage.getItem("token");
+      const userToken = AuthService.getInstance()
+
+      const token = userToken.getToken()
+
+      //const token = localStorage.getItem("token");
         if (!token) {
         throw new Error("No authentication token found.");
     }
