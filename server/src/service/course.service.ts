@@ -42,7 +42,7 @@ export class CourseService {
 			courseCode: "DAT064",
 			user: "alice",
 			rating: 5,
-			comment: "Great course!"
+			text: "GOODA"
 		});
 
 	}

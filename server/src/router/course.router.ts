@@ -40,8 +40,6 @@ courseRouter.post("/saveReview", authenticateToken, async (
     }
 });
 
-
-
 courseRouter.delete("/deleteReview", authenticateToken, async (
     req: Request<{}, {}, Review>,
     res: Response<Message>

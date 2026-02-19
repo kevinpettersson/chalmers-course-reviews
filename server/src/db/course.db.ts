@@ -10,7 +10,7 @@ export class CourseModel extends Model<InferAttributes<CourseModel>, InferCreati
   declare averageGrade: number;
 }
 
-TaskModel.init(
+CourseModel.init(
   {
     id: {
       type: DataTypes.BIGINT,
@@ -27,15 +27,15 @@ TaskModel.init(
     },
     program: {
         type: DataTypes.STRING,
-        allowNull: false
+        allowNull: true // ALLOW NULL FOR NOW CHANGE LATER
     },
     passRate: {
-        type: DataTypes.number,
-        allowNull: false
+        type: DataTypes.NUMBER,
+        allowNull: true
     },
     averageGrade: {
-        type: DataTypes.number,
-        allowNull: false
+        type: DataTypes.NUMBER,
+        allowNull: true
     }
   },
   {
