@@ -23,7 +23,7 @@ export class UserService {
 
     private static instance: UserService;
 
-    private authUsers:AuthUsers = AuthUsers.getInstance();
+    private authUsers:AuthService = AuthService.getInstance();
 
     private addr: string = "http://localhost:8080"
 
