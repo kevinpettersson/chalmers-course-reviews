@@ -2,6 +2,8 @@
 import { ref } from 'vue'
 import { type Review } from '@/service/CourseService'
 import { saveReview } from '@/service/ReviewService'
+import { AuthService } from '@/service/AuthUsers';
+import router from '@/router';
 
 
 const props = defineProps<{ ReviewArray: Review[], CourseCode: string }>()
@@ -13,8 +15,16 @@ const newReview = ref<Review>({
     comment : ""
 })
 const submit = async () => {
-  await saveReview(newReview.value)
+  if (!AuthService.getInstance().isAuthenticated.value) {
+    // User not logged in → redirect to login page
+    router.push('/login')
+    return
+  }
+
+  const retVal = await saveReview(newReview.value)
   emit("refresh")
+  
+  
  
 }
 </script>
