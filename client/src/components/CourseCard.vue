@@ -10,24 +10,28 @@ export default {
 </script>
 
 <template>
-    <div class="course-card">
-        <h2>{{ course.courseName }}</h2>
-        <p>Course code: {{ course.courseCode }}</p>
-        <p>Average grade: {{ course.averageGrade }}</p>
+    <div class="card border-secondary mb-2">
+      <div class="card-body">
+        <h2 class="card-title">{{ course.courseName }}</h2>
+        <h5 class="card-subtitle text-body-secondary">{{ course.courseCode }}</h5>
+        <p class="card-text">Average grade: {{ course.averageGrade }}</p>
+      </div>
+
     </div>
 </template>
 
-<style scoped>
-.course-card {
-  padding: 16px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  transition: 0.2s;
-  cursor: pointer;
+<style>
+.card{
+    border-radius: 4px;
+    background: #fff;
+    transition: .3s transform cubic-bezier(.155,1.105,.295,1.12),.3s box-shadow,.3s -webkit-transform cubic-bezier(.155,1.105,.295,1.12);
+    padding: 14px 80px 18px 36px;
+    cursor: pointer;
 }
 
-.course-card:hover {
-    background-color: #edececef;
-    transform: translateY(-2px); 
+.card:hover{
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,.12), 0 4px 8px rgba(0,0,0,.06);
 }
+
 </style>
