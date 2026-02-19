@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import {UserService} from "../service/UserService"
+import {UserService, ResponseType} from "../service/UserService"
 
 describe('Login', () => {
 
@@ -9,12 +9,9 @@ describe('Login', () => {
     instance = UserService.getUserServiceInstance()
   });
 
-  it('defines expected routes', () => {
-    const resp = instance.Login("","")
+  it('defines expected routes', async () => {
+    const resp : Promise<ResponseType> = instance.Login("","")
     
-    expect(resp).toThrowError()
-    
-
-   
+    expect(resp).rejects.toThrowError()
   })
 })
