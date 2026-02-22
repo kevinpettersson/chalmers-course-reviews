@@ -1,9 +1,11 @@
 import express, { Request, Response } from "express";
-import { LOGIN_USER_RESULT, REGISTER_USER_RESULT, UsersService } from "../service/users.service";
+import { REGISTER_USER_RESULT, UsersService } from "../service/users.service";
 import { Message, RegisterBody, UserBody } from "../model/users.interface";
+import { LOGIN_USER_RESULT } from "../service/user.enum";
+import { IUserService } from "../service/interfaces/IUserService";
 
 
-const usersService = UsersService.getInstance();
+const usersService:IUserService = UsersService.getInstance();
 export const userRouter = express.Router();
 
 

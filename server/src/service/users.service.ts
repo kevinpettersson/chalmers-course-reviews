@@ -1,34 +1,10 @@
 import { json } from "express";
 import { RegisterBody, UserBody } from "../model/users.interface";
 import { generateToken } from "./auth.service";
+import { REGISTER_USER_RESULT, LOGIN_USER_RESULT } from "./user.enum";
+import { IUserService } from "./interfaces/IUserService";
 
-/**
- * Results for login attempts.
- *
- * - INVALID_EMAIL: Provided email has invalid format.
- * - INVALID_PASSWORD: Provided password has invalid format.
- * - NO_SUCH_USER: Credentials were not recognized (do not reveal whether email or password was wrong).
- */
-export enum LOGIN_USER_RESULT {
-        INVALID_EMAIL, // invalid format from the user
-        INVALID_PASSWORD, // invalid format from the user
-        NO_SUCH_USER // credentials not recognized (do not reveal whether email or password was wrong)
-} 
-/**
- * Results for registration attempts.
- *
- * - INVALID_EMAIL: Provided email has invalid format.
- * - INVALID_PASSWORD: Provided password has invalid format.
- * - INVALID_NAME: Provided name has invalid format.
- * - USER_ALREADY_EXITS: User with the given email already exists.
- */
-export enum REGISTER_USER_RESULT {
-        INVALID_EMAIL, // invalid format from the user
-        INVALID_PASSWORD, // invalid format from the user
-        INVALID_NAME, // invalid format from the user
-        
-        USER_ALREADY_EXITS // user with the given email already exists
-} 
+
 
 /**
  * In-memory users service used for demo and tests.
@@ -36,7 +12,7 @@ export enum REGISTER_USER_RESULT {
  * Stores users in memory and provides basic validation and authentication helpers.
  * Not intended for production use (no persistent storage, no password hashing).
  */
-export class UsersService {
+export class UsersService implements IUserService{
     private readonly users: RegisterBody[];
     private static instance: UsersService;
     
@@ -225,3 +201,5 @@ export class UsersService {
 
 
 }
+export { REGISTER_USER_RESULT };
+
