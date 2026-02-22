@@ -8,7 +8,8 @@
 export enum LOGIN_USER_RESULT {
         INVALID_EMAIL, // invalid format from the user
         INVALID_PASSWORD, // invalid format from the user
-        NO_SUCH_USER // credentials not recognized (do not reveal whether email or password was wrong)
+        NO_SUCH_USER, // credentials not recognized (do not reveal whether email or password was wrong)
+        DB_SUCC
 } 
 /**
  * Results for registration attempts.
@@ -24,5 +25,6 @@ export enum REGISTER_USER_RESULT {
         INVALID_NAME, // invalid format from the user
         
         USER_ALREADY_EXITS, // user with the given email already exists
-        DB_UNABLE_TO_REGISTER //could not add the user to the DB
+        DB_UNABLE_TO_REGISTER, //could not add the user to the DB
+        SUCC //success
 } 

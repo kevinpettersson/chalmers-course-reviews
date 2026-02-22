@@ -41,9 +41,9 @@ userRouter.post("/register", async (
                
             })
         }
-        if (typeof servicRegisterResponse === "string" && servicRegisterResponse === "succ") {
+        if (servicRegisterResponse == REGISTER_USER_RESULT.SUCC) {
             res.status(201).send({
-                message: servicRegisterResponse,
+                message: "succ",
                
             })
         }
