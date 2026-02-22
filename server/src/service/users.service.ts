@@ -97,31 +97,6 @@ export class UsersService implements IUserService{
         return generateToken({ email: email,});
     }
 
-    /**
-     * Check whether credentials match an existing user.
-     *
-     * Stops at the first user with a matching email and returns whether the password matches.
-     *
-     * @param email - user's email
-     * @param password - user's password (plain text in this demo service)
-     * @returns true if credentials match, false otherwise
-     */
-    private checkLogin(email:string, password:string):boolean{
-        for (let i = 0; i < this.users.length; i++) {
-            // If we find a user with matching email, return whether the password matches.
-            // Note: this stops searching after the first matching email.
-            if (this.users[i].email === email) {
-                if(this.users[i].password === password){
-                    return true
-                }
-                else{
-                    return false
-                }
-            }
-        }
-        return false
-
-    }
 
 
     async getAllUsers(): Promise<RegisterBody[]>{
