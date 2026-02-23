@@ -1,34 +1,11 @@
 import { json } from "express";
 import { RegisterBody, UserBody } from "../model/users.interface";
 import { generateToken } from "./auth.service";
+import { REGISTER_USER_RESULT, LOGIN_USER_RESULT } from "./user.enum";
+import { IUserService } from "./interfaces/IUserService";
+import { UserDBService } from "./UserDBService";
 
-/**
- * Results for login attempts.
- *
- * - INVALID_EMAIL: Provided email has invalid format.
- * - INVALID_PASSWORD: Provided password has invalid format.
- * - NO_SUCH_USER: Credentials were not recognized (do not reveal whether email or password was wrong).
- */
-export enum LOGIN_USER_RESULT {
-        INVALID_EMAIL, // invalid format from the user
-        INVALID_PASSWORD, // invalid format from the user
-        NO_SUCH_USER // credentials not recognized (do not reveal whether email or password was wrong)
-} 
-/**
- * Results for registration attempts.
- *
- * - INVALID_EMAIL: Provided email has invalid format.
- * - INVALID_PASSWORD: Provided password has invalid format.
- * - INVALID_NAME: Provided name has invalid format.
- * - USER_ALREADY_EXITS: User with the given email already exists.
- */
-export enum REGISTER_USER_RESULT {
-        INVALID_EMAIL, // invalid format from the user
-        INVALID_PASSWORD, // invalid format from the user
-        INVALID_NAME, // invalid format from the user
-        
-        USER_ALREADY_EXITS // user with the given email already exists
-} 
+
 
 /**
  * In-memory users service used for demo and tests.
@@ -36,17 +13,30 @@ export enum REGISTER_USER_RESULT {
  * Stores users in memory and provides basic validation and authentication helpers.
  * Not intended for production use (no persistent storage, no password hashing).
  */
-export class UsersService {
+export class UsersService implements IUserService{
     private readonly users: RegisterBody[];
     private static instance: UsersService;
+    private userdb: UserDBService = new UserDBService();
     
     private constructor() {
         this.users = []
 
         // Add a demo user to simplify testing of authentication in development.
         // NOTE: In production this should be removed or controlled via configuration.
-        this.addUser("user@email.com", "ABCd1234","user1")
+        //this.addUser("user@email.com", "ABCd1234","user1")
+        
     }
+    public async initialize() {
+    // Add demo user after tables exist
+      const registerBody: RegisterBody = {
+        email: "user@email.com",
+        password: "ABCd1234",
+        name: "user1"
+    };
+    
+    const result = await this.registerUser(registerBody);
+    console.log('Demo user created:', result);
+}
 
 
     /**
@@ -65,7 +55,7 @@ export class UsersService {
      * @param registerBody - object with { email, password, name }
      * @returns REGISTER_USER_RESULT enum on validation/error, or the string "succ" on success.
      */
-    public async registerUser(registerBody: RegisterBody): Promise<REGISTER_USER_RESULT | string> {
+    public async registerUser(registerBody: RegisterBody): Promise<REGISTER_USER_RESULT> {
         const { email, password, name } = registerBody
         if(!this.emailVerifier(email)){
             return REGISTER_USER_RESULT.INVALID_EMAIL
@@ -76,12 +66,10 @@ export class UsersService {
         if(!this.nameVerifier(name)){
             return REGISTER_USER_RESULT.INVALID_NAME
         }
-        if(!this.addUser(email,password,name)){
-         return REGISTER_USER_RESULT.USER_ALREADY_EXITS
-        }
-        else{
-            return "succ"
-        }
+       
+        const result = await this.userdb.registerUser(registerBody)
+        //this.users.push({ email: email, password: password, name: name })
+        return result
         
     }
     /**
@@ -98,64 +86,26 @@ export class UsersService {
         if (! this.passwordVerifier(password)) {
             return LOGIN_USER_RESULT.INVALID_PASSWORD
         }
-        if (!this.checkLogin(email,password)) {
+        /* if (!this.checkLogin(email,password)) {
             return LOGIN_USER_RESULT.NO_SUCH_USER
-        }   
-        const user = this.users.find(u => u.email === email);            
+        }  */ 
+       const result = await this.userdb.loginUser(userBody) 
+       if(result != LOGIN_USER_RESULT.DB_SUCC){
+        return result
+       }
+        //const user = this.users.find(u => u.email === email);            
         return generateToken({ email: email,});
     }
 
-    /**
-     * Check whether credentials match an existing user.
-     *
-     * Stops at the first user with a matching email and returns whether the password matches.
-     *
-     * @param email - user's email
-     * @param password - user's password (plain text in this demo service)
-     * @returns true if credentials match, false otherwise
-     */
-    private checkLogin(email:string, password:string):boolean{
-        for (let i = 0; i < this.users.length; i++) {
-            // If we find a user with matching email, return whether the password matches.
-            // Note: this stops searching after the first matching email.
-            if (this.users[i].email === email) {
-                if(this.users[i].password === password){
-                    return true
-                }
-                else{
-                    return false
-                }
-            }
-        }
-        return false
 
+
+    async getAllUsers(): Promise<RegisterBody[]>{
+        const users = await this.userdb.getAllUsers()
+        return JSON.parse(JSON.stringify(users));
     }
 
 
-    getAllUsers(): RegisterBody[]{
-        return JSON.parse(JSON.stringify(this.users));
-    }
-
-
-    /**
-     * Add a new user to the in-memory store.
-     *
-     * @param email - user's email
-     * @param password - user's password (stored in plain text in this demo)
-     * @param name - display name
-     * @returns true when the user was added, false if a user with the same email already exists
-     */
-     private addUser(email: string, password: string, name: string): boolean {
-        for (let i = 0; i < this.users.length; i++) {
-            // Return false if a user with the same email already exists.
-            if (this.users[i].email === email) {
-                return false;
-            }
-        }
-
-        this.users.push({ email: email, password: password, name: name })
-        return true
-    }
+  
 
 
     /**
@@ -209,14 +159,8 @@ export class UsersService {
     }
 
 
-    getNameByEmail(email:string):string{
-        for (let i = 0; i < this.users.length; i++) {
-            if(this.users[i].email ===email){
-                return this.users[i].name
-            }
-
-        }
-        return ""
+    async getNameByEmail(email:string):Promise<string>{
+       return await this.userdb.getNameByEmail(email)
     }
 
 
@@ -225,3 +169,5 @@ export class UsersService {
 
 
 }
+export { REGISTER_USER_RESULT };
+
