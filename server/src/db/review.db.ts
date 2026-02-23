@@ -5,7 +5,7 @@ export class ReviewModel extends Model<InferAttributes<ReviewModel>, InferCreati
   declare id: CreationOptional<number>;
   declare user: string;
   declare c_id: number;
-  declare text: string;
+  declare comment: string;
   declare rating: number;
 }
 
@@ -25,7 +25,7 @@ ReviewModel.init(
       type: DataTypes.BIGINT,
       allowNull: false
     },
-    text: {
+    comment: {
       type: DataTypes.STRING,
     },
     rating: {

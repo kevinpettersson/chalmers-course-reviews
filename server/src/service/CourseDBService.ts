@@ -59,7 +59,7 @@ export class CourseDBService implements ICourseService {
                 user: String(r.user),
                 courseCode: c.courseCode,   
                 rating: r.rating,
-                text: r.text
+                comment: r.comment
             })) || []
         }));
     }
@@ -84,7 +84,7 @@ export class CourseDBService implements ICourseService {
                 user: String(r.user),
                 courseCode: course.courseCode,   
                 rating: r.rating,
-                text: r.text
+                comment: r.comment
             })) || []
         };
     }
@@ -106,7 +106,7 @@ export class CourseDBService implements ICourseService {
                 user: String(r.user),
                 courseCode: c.courseCode,   
                 rating: r.rating,
-                text: r.text
+                comment: r.comment
             })) || []
         }));
     }
@@ -128,7 +128,8 @@ export class CourseDBService implements ICourseService {
         if (existingReview) {
             // update exisitng review
             await existingReview.update({
-                text: review.text,
+                user: existingReview.user,
+                comment: review.comment,
                 rating: review.rating
             });
         } else {
@@ -136,7 +137,7 @@ export class CourseDBService implements ICourseService {
             ReviewModel.create({
                 user: review.user,
                 c_id: course.id,
-                text: review.text,
+                comment: review.comment,
                 rating: review.rating
             });
         }

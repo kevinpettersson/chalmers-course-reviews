@@ -10,6 +10,7 @@ import "./db/associations";
   await sequelize.sync({ alter: true, force: true });
   console.log("Database synced");
 
+    // temporary to fil lthe db with a user
     const { UsersService } = await import('./service/users.service');
     const usersService = UsersService.getInstance();
     await usersService.initialize();
@@ -17,8 +18,6 @@ import "./db/associations";
     // temporary test to fill the db with some course
     const { CourseDBService } = await import('./service/CourseDBService')
     const courseService = CourseDBService.getInstance();
-    // ta bort kommentaren här en gång för att fylla er lokala databas instans men ni måste kommentera ut raden om ni startar om servern annars krachsar servern lol
-    // detta är endast för att testa
     await courseService.initialize();
 })();
 
