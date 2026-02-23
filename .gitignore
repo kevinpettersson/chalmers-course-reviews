@@ -15,3 +15,6 @@ build/
 
 # Enviroment variables
 .env
+
+# Keep this beacuse the program always brakes with deferent commits on deferent OS. 
+*.json 
