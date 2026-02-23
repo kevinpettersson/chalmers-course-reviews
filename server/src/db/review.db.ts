@@ -1,50 +1,44 @@
 import { Model, InferAttributes, InferCreationAttributes, CreationOptional, DataTypes } from 'sequelize'
 import { sequelize } from './conn'
+import { CourseModel } from './course.db';
 
-export class Review extends Model<InferAttributes<Review>, InferCreationAttributes<Review>> {
+export class ReviewModel extends Model<InferAttributes<ReviewModel>, InferCreationAttributes<ReviewModel>> {
   declare id: CreationOptional<number>;
   declare user: number;
   declare c_id: number;
   declare text: String;
   declare rating: number;
-  }
+}
 
-
-  Review.init(
-    {
-      id: {
-        type: DataTypes.INTEGER,
-        autoIncrement: false,
-        primaryKey: true
-      },
-      user: {
-        type: DataTypes.INTEGER,
-        allowNull: false
-      },
-      c_id: {
-        type: DataTypes.INTEGER,
-        allowNull: false
-      },
-      text: {
-        type: DataTypes.STRING,
-      },
-      rating: {
-        type: DataTypes.FLOAT,
-        allowNull: false,
-        validate: { min: 1, max: 10}
-      }
+ReviewModel.init(
+  {
+    id: {
+      type: DataTypes.INTEGER,
+      autoIncrement: false,
+      primaryKey: true
     },
-    {
-      sequelize,
+    user: {
+      type: DataTypes.INTEGER,
+      allowNull: false
+    },
+    c_id: {
+      type: DataTypes.INTEGER,
+      allowNull: false
+    },
+    text: {
+      type: DataTypes.STRING,
+    },
+    rating: {
+      type: DataTypes.FLOAT,
+      allowNull: false,
+      validate: { min: 1, max: 10}
     }
-  )
-  
-/* Hur gör jag detta???
-  Course.hasMany(Review)
-  Review.belongsTo(Course)
+  },
+  {
+    sequelize,
+    modelName: 'Review'
+  }
+);
 
-  User.hasMany(Review)
-  Review.belongsTo(User)
-
-*/
+ReviewModel.belongsTo(CourseModel, { foreignKey: 'c_id', as: 'course' });
   

@@ -1,14 +1,15 @@
 import express, { Request, Response } from "express";
-import { CourseService } from "../service/course.service";
 import { Review } from "../model/review.interface";
 import { authenticateToken } from "../service/auth.service";
 import { Message } from "../model/users.interface";
 import { COURSERESPONSE } from "../service/course.enum";
-import e from "express";
 import { UsersService } from "../service/users.service";
+import { ICourseService } from "../service/interfaces/ICourseService";
+import { IUserService } from "../service/interfaces/IUserService";
+import { CourseDBService } from "../service/CourseDBService";
 
-const courseService = CourseService.getInstance();
-const userService = UsersService.getInstance()
+const courseService : ICourseService = new CourseDBService;
+const userService : IUserService = UsersService.getInstance()
 
 export const courseRouter = express.Router();
 
@@ -88,7 +89,7 @@ courseRouter.get("/search", async (req: Request, res: Response) => {
         // Call the search method in the course service
         const results = courseService.searchCourseByName(searchQuery);
         
-        if (results.length === 0) {
+        if ((await results).length === 0) {
             return res.status(404).send("No courses found");
         }
         

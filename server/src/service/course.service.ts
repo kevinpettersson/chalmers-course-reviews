@@ -1,3 +1,4 @@
+/*
 import { Course, CourseWithReviews } from "../model/course.interface";
 import { Review } from "../model/review.interface";
 import { COURSERESPONSE } from "./course.enum";
@@ -163,4 +164,4 @@ export class CourseService {
 	}
 
 }
-
+*/
