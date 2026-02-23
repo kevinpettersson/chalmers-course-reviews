@@ -1,6 +1,6 @@
-import { Model, InferAttributes, InferCreationAttributes, CreationOptional, DataTypes } from 'sequelize'
-import { sequelize } from './conn'
-import { ReviewModel } from './review.db';
+import { sequelize } from "./conn";
+import { CreationOptional, DataTypes, InferAttributes, InferCreationAttributes, Model } from "sequelize";
+import type { ReviewModel } from "./review.db";
 
 export class CourseModel extends Model<InferAttributes<CourseModel>, InferCreationAttributes<CourseModel>> {
   declare id: CreationOptional<number>;
@@ -38,6 +38,3 @@ CourseModel.init(
     modelName: 'Course'
   }
 );
-
-//CourseModel.hasMany(ReviewModel, { foreignKey: 'c_id', as: 'reviews' });
-//ReviewModel.belongsTo(CourseModel, { foreignKey: 'c_id', as: 'course' });

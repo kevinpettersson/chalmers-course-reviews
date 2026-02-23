@@ -1,6 +1,5 @@
-import { Model, InferAttributes, InferCreationAttributes, CreationOptional, DataTypes } from 'sequelize'
-import { sequelize } from './conn'
-import { CourseModel } from './course.db';
+import { sequelize } from "./conn";
+import { Model, InferAttributes, InferCreationAttributes, CreationOptional, DataTypes } from "sequelize";
 
 export class ReviewModel extends Model<InferAttributes<ReviewModel>, InferCreationAttributes<ReviewModel>> {
   declare id: CreationOptional<number>;
@@ -14,15 +13,16 @@ ReviewModel.init(
   {
     id: {
       type: DataTypes.INTEGER,
-      autoIncrement: false,
-      primaryKey: true
+      autoIncrement: true,
+      primaryKey: true,
+      allowNull: false
     },
     user: {
       type: DataTypes.STRING,
       allowNull: false
     },
     c_id: {
-      type: DataTypes.INTEGER,
+      type: DataTypes.BIGINT,
       allowNull: false
     },
     text: {
@@ -38,7 +38,4 @@ ReviewModel.init(
     sequelize,
     modelName: 'Review'
   }
-);
-
-//ReviewModel.belongsTo(CourseModel, { foreignKey: 'c_id', as: 'course' });
-  
+);  

@@ -90,7 +90,9 @@ export class CourseDBService implements ICourseService {
     }
 
     async getAvailableCourses(): Promise<Course[]> {
-        const courses = await CourseModel.findAll();
+        const courses = await CourseModel.findAll({
+            include: [{ model: ReviewModel, as: 'reviews' }]
+        });
 
         // map the CourseModel instances from the DB to a Course object.
         return courses.map(c => ({

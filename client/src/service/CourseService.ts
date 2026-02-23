@@ -14,6 +14,7 @@ export interface Course {
     program    : string;
     passRate   : number;
     averageGrade: number;
+    reviews: Review[];
 }
 
 export interface CourseWithReviews extends Course{
@@ -37,7 +38,7 @@ export async function fetchCourses(): Promise<Course[] | null> {
     }
 }
 
-export async function getCourse(code: string): Promise<CourseWithReviews | null> {
+export async function getCourse(code: string): Promise<Course | null> {
     try {
         const response = await axios.get(API_URL + `/${code}`);
         console.log(response.data)
