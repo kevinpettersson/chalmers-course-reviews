@@ -39,5 +39,5 @@ CourseModel.init(
   }
 );
 
-CourseModel.hasMany(ReviewModel, { foreignKey: 'c_id', as: 'reviews' });
-ReviewModel.belongsTo(CourseModel, { foreignKey: 'c_id', as: 'course' });
+//CourseModel.hasMany(ReviewModel, { foreignKey: 'c_id', as: 'reviews' });
+//ReviewModel.belongsTo(CourseModel, { foreignKey: 'c_id', as: 'course' });

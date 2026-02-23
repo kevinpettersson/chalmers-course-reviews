@@ -4,9 +4,9 @@ import { CourseModel } from './course.db';
 
 export class ReviewModel extends Model<InferAttributes<ReviewModel>, InferCreationAttributes<ReviewModel>> {
   declare id: CreationOptional<number>;
-  declare user: number;
+  declare user: string;
   declare c_id: number;
-  declare text: String;
+  declare text: string;
   declare rating: number;
 }
 
@@ -18,7 +18,7 @@ ReviewModel.init(
       primaryKey: true
     },
     user: {
-      type: DataTypes.INTEGER,
+      type: DataTypes.STRING,
       allowNull: false
     },
     c_id: {
@@ -40,5 +40,5 @@ ReviewModel.init(
   }
 );
 
-ReviewModel.belongsTo(CourseModel, { foreignKey: 'c_id', as: 'course' });
+//ReviewModel.belongsTo(CourseModel, { foreignKey: 'c_id', as: 'course' });
   

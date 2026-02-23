@@ -7,7 +7,7 @@ export interface Course {
     passRate   : number;
     averageGrade: number;
     reviews: Review[];
-    avgRating: number;
+    //avgRating: number;
 }
 
 
