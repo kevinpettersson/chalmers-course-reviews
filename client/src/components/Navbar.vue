@@ -7,16 +7,17 @@ export default {
 
   data() {
     return {
-       searchQuery: '',
+      searchQuery: '',
       courses: [] as Course[],
       isSearching: false,
       showResults: false
     }
   },
   methods:{
-    async handleSearch(event: Event) {
+    
+    async handleSearch(event: Event) {  
       
-        event.preventDefault()
+      event.preventDefault()
       if (!this.searchQuery.trim()) {
         return
       }
@@ -25,19 +26,30 @@ export default {
      // this.error = ''
       
       try {
-        const data = await getCourseByName(this.searchQuery)
-        this.courses = data
-        
-        this.showResults = true
+        const courseList = await getCourseByName(this.searchQuery)
+
+        console.log(courseList)
+
+        if(courseList){
+          this.courses = courseList
+          this.showResults = true
+        }
+        else{
+
+        }
+
         
       } catch (err) {
         console.error('Search failed:', err)
         //this.error = 'Failed to search courses'
       } finally {
-        this.isSearching = false
+        this.searchQuery = ""
+        this.showResults = true 
       }
     },
+
     closeResults() {
+      this.isSearching = false 
       this.showResults = false
     },
     
@@ -85,8 +97,8 @@ export default {
        <!-- Search Results Dropdown -->
         <div 
           v-if="showResults" 
-          class="search-results position-absolute w-100 bg-white border rounded shadow-sm mt-1"
-        >
+          class="search-results position-absolute bg-white border rounded shadow-sm"
+          style="top: 100%; left: 0; right: 0; min-width: 300px; z-index: 1000;">
           <div v-if="courses.length === 0" class="p-3 text-muted">
             No courses found
           </div>
