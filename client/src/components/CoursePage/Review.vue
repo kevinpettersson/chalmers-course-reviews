@@ -14,23 +14,32 @@ const newReview = ref<Review>({
     rating : 0,
     comment : ""
 })
+
+const showAlert = ref(false)
 const submit = async () => {
   if (!AuthService.getInstance().isAuthenticated.value) {
     // User not logged in → redirect to login page
-    router.push('/login')
+    showAlert.value = true
+    //router.push('/login')
     return
   }
 
   const retVal = await saveReview(newReview.value)
+  //mayeb add a succ for adding a review 
   emit("refresh")
-  
-  
- 
 }
+
+
 </script>
 
 <template>
   <div>
+    <div v-if="showAlert" class="alert alert-warning alert-dismissible fade show" role="alert">
+    You must be logged in to search courses.
+    <router-link to="/login">Log in now</router-link>
+    <button @click="showAlert = false" class="btn-close"></button>
+</div>
+
     <h2>Reviews</h2>
     <div class="review-form-card">
       <h3>Add a Review</h3>

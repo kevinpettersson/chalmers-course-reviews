@@ -28,16 +28,10 @@ export default {
       try {
         const courseList = await getCourseByName(this.searchQuery)
 
-        console.log(courseList)
-
         if(courseList){
           this.courses = courseList
           this.showResults = true
         }
-        else{
-
-        }
-
         
       } catch (err) {
         console.error('Search failed:', err)
