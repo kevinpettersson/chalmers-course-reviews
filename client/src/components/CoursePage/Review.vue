@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { type Review } from '@/service/CourseService'
-import { saveReview } from '@/service/ReviewService'
+import { saveReview, deleteReview } from '@/service/ReviewService'
 import { AuthService } from '@/service/AuthUsers';
 import router from '@/router';
 
@@ -29,7 +29,10 @@ const submit = async () => {
   emit("refresh")
 }
 
-
+const delRev = async (review: Review) => {
+  await deleteReview(review)
+  emit("refresh")
+}
 </script>
 
 <template>
@@ -56,6 +59,7 @@ const submit = async () => {
           </div>
           <div class="review-comment">
             {{ review.comment }}
+            <button @click="delRev(review)" >Delete</button>
           </div>
         </div>
       </li>
@@ -124,8 +128,11 @@ const submit = async () => {
   font-weight: bold;
 }
 .review-comment {
+  display: flex;
+  justify-content: space-between;
   color: #333;
   margin-top: 4px;
   font-size: 1em;
 }
+
 </style>
