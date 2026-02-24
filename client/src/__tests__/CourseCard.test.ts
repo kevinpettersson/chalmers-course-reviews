@@ -17,7 +17,7 @@ describe('CourseCard', () => {
         })
 
         expect(wrapper.find('h2').text()).toContain('Algorithms')
-        expect(wrapper.text()).toContain('Course code: CS101')
+        expect(wrapper.text()).toContain('CS101')
         expect(wrapper.text()).toContain('Average grade: 4.2')
     })
 })

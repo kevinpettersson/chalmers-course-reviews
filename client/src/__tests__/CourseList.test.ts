@@ -14,21 +14,27 @@ const mockCourses = [
         courseName: 'Algorithms',
         program: 'DAT',
         passRate: 7,
-        averageGrade: 4.2
+        averageGrade: 4.2,
+        reviews: [],
+        avgRating: 0
     },
     {
         courseCode: 'DIT555',
         courseName: 'Math',
         program: 'DV',
         passRate: 2,
-        averageGrade: 4.5
+        averageGrade: 4.5,
+        reviews: [],
+        avgRating: 0
     },
     {
         courseCode: 'DIT123',
         courseName: 'Com',
         program: 'IT',
         passRate: 1.5,
-        averageGrade: 6
+        averageGrade: 6,
+        reviews: [],
+        avgRating: 0
     }
 ]
 
