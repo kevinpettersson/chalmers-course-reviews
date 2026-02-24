@@ -1,14 +1,15 @@
 import express, { Request, Response } from "express";
-import { CourseService } from "../service/course.service";
 import { Review } from "../model/review.interface";
 import { authenticateToken } from "../service/auth.service";
 import { Message } from "../model/users.interface";
 import { COURSERESPONSE } from "../service/course.enum";
-import e from "express";
 import { UsersService } from "../service/users.service";
+import { ICourseService } from "../service/interfaces/ICourseService";
+import { IUserService } from "../service/interfaces/IUserService";
+import { CourseDBService } from "../service/CourseDBService";
 
-const courseService = CourseService.getInstance();
-const userService = UsersService.getInstance()
+const courseService : ICourseService = CourseDBService.getInstance();
+const userService : IUserService = UsersService.getInstance()
 
 export const courseRouter = express.Router();
 
@@ -31,9 +32,6 @@ courseRouter.post("/saveReview", authenticateToken, async (
         
         if(courseResponse == COURSERESPONSE.COURSE_NOT_FOUND){
             return res.status(404).send({message: "Course not found."})
-        }
-        if(courseResponse == COURSERESPONSE.REVIEW_NOT_FOUND){
-            return res.status(404).send({message: "Exisitng review not found."})
         }
         res.status(200).send({ message: "Successfully submitted review" });
 
@@ -86,9 +84,9 @@ courseRouter.get("/search", async (req: Request, res: Response) => {
         }
         
         // Call the search method in the course service
-        const results = courseService.searchCourseByName(searchQuery);
+        const results = await courseService.searchCourseByName(searchQuery);
         
-        if (results.length === 0) {
+        if ( results.length === 0) {
             return res.status(404).send("No courses found");
         }
         

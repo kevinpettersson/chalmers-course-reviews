@@ -1,50 +1,41 @@
-import { Model, InferAttributes, InferCreationAttributes, CreationOptional, DataTypes } from 'sequelize'
-import { sequelize } from './conn'
+import { sequelize } from "./conn";
+import { Model, InferAttributes, InferCreationAttributes, CreationOptional, DataTypes } from "sequelize";
 
-export class Review extends Model<InferAttributes<Review>, InferCreationAttributes<Review>> {
+export class ReviewModel extends Model<InferAttributes<ReviewModel>, InferCreationAttributes<ReviewModel>> {
   declare id: CreationOptional<number>;
-  declare user: number;
+  declare user: string;
   declare c_id: number;
-  declare text: String;
+  declare comment: string;
   declare rating: number;
-  }
+}
 
-
-  Review.init(
-    {
-      id: {
-        type: DataTypes.INTEGER,
-        autoIncrement: false,
-        primaryKey: true
-      },
-      user: {
-        type: DataTypes.INTEGER,
-        allowNull: false
-      },
-      c_id: {
-        type: DataTypes.INTEGER,
-        allowNull: false
-      },
-      text: {
-        type: DataTypes.STRING,
-      },
-      rating: {
-        type: DataTypes.FLOAT,
-        allowNull: false,
-        validate: { min: 1, max: 10}
-      }
+ReviewModel.init(
+  {
+    id: {
+      type: DataTypes.INTEGER,
+      autoIncrement: true,
+      primaryKey: true,
+      allowNull: false
     },
-    {
-      sequelize,
+    user: {
+      type: DataTypes.STRING,
+      allowNull: false
+    },
+    c_id: {
+      type: DataTypes.BIGINT,
+      allowNull: false
+    },
+    comment: {
+      type: DataTypes.STRING,
+    },
+    rating: {
+      type: DataTypes.FLOAT,
+      allowNull: false,
+      validate: { min: 1, max: 10}
     }
-  )
-  
-/* Hur gör jag detta???
-  Course.hasMany(Review)
-  Review.belongsTo(Course)
-
-  User.hasMany(Review)
-  Review.belongsTo(User)
-
-*/
-  
+  },
+  {
+    sequelize,
+    modelName: 'Review'
+  }
+);  

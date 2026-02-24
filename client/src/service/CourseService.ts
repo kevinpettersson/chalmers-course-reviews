@@ -21,7 +21,7 @@ export interface CourseWithReviews extends Course{
     avgRating: number;
 }
 
-export async function fetchCourses(): Promise<Course[] | null> {
+export async function fetchCourses(): Promise<CourseWithReviews[] | null> {
     try {
         const response = await axios.get(API_URL + `/all`);
         return response.data;
