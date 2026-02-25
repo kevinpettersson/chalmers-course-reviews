@@ -10,7 +10,6 @@ const PORT : number = 8080;
   await sequelize.sync({ alter: true, force: false });
   console.log("Database synced");
 
-  /*
   // temporary to fil lthe db with a user
   const { UsersService } = await import('./service/users.service');
   const usersService = UsersService.getInstance();
@@ -20,7 +19,7 @@ const PORT : number = 8080;
   const { CourseDBService } = await import('./service/CourseDBService')
   const courseService = CourseDBService.getInstance();
   await courseService.initialize();
-  */
+
 
 })();
 

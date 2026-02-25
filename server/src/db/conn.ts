@@ -19,6 +19,7 @@ if (process.env.NODE_ENV === "test") {
   }
 
   sequelize = new Sequelize(process.env.DB_URL, { logging: false });
+
 }
 
 // This function is used inside setupFile.ts inside the test folder

@@ -15,7 +15,8 @@ export class CourseDBService implements ICourseService {
         return this.instance;
     }
 
-    private constructor() {}
+    private constructor() {
+    }
 
     // TEMPORARY demo courses to test the db
     public async initialize(): Promise<void> {
