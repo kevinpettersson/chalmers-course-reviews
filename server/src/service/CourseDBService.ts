@@ -5,6 +5,7 @@ import { ICourseService } from "./interfaces/ICourseService";
 import { CourseModel } from "../db/course.db";
 import { Op } from "sequelize";
 import { ReviewModel } from "../db/review.db";
+import { sequelize } from "../db/conn";
 
 export class CourseDBService implements ICourseService {
     private static instance: CourseDBService;
@@ -14,7 +15,8 @@ export class CourseDBService implements ICourseService {
         return this.instance;
     }
 
-    private constructor() {}
+    private constructor() {
+    }
 
     // TEMPORARY demo courses to test the db
     public async initialize(): Promise<void> {
@@ -38,10 +40,14 @@ export class CourseDBService implements ICourseService {
     }
 
     async searchCourseByName(searchInput: string): Promise<Course[]> {
+        // this is needed for the tests to work
+        // SQLite (in-memory) dosen't have PostgreSQL specifik operator 'iLike'
+        const operator = sequelize.getDialect() === 'sqlite' ? Op.like : Op.iLike;
+
         const courses = await CourseModel.findAll({
             where: { 
                 courseName: {
-                    [Op.iLike]: `%${searchInput}%` 
+                    [operator]: `%${searchInput}%` 
                 } 
             },
             include: [{ model: ReviewModel, as: 'reviews' }]
@@ -134,9 +140,10 @@ export class CourseDBService implements ICourseService {
                 comment: review.comment,
                 rating: review.rating
             });
+            
         } else {
             // create a new review
-            ReviewModel.create({
+            await ReviewModel.create({
                 user: review.user,
                 c_id: course.id,
                 comment: review.comment,
@@ -146,7 +153,9 @@ export class CourseDBService implements ICourseService {
     }
     async deleteReview(review: Review): Promise<COURSERESPONSE | void> {
         // check if the course exists
-        const course = await CourseModel.findOne({ where: { courseCode: review.courseCode } });
+        const course = await CourseModel.findOne({ 
+            where: { courseCode: review.courseCode } 
+        });
 
         if (!course) return COURSERESPONSE.COURSE_NOT_FOUND;
 
@@ -161,6 +170,8 @@ export class CourseDBService implements ICourseService {
         if (!existingReview) return COURSERESPONSE.REVIEW_NOT_FOUND;
 
         // otherwise delete the review
-        existingReview.destroy()
+        await existingReview.destroy();
+
+        return COURSERESPONSE.SUCC;
     }
 }

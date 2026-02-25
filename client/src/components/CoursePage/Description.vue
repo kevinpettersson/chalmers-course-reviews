@@ -7,13 +7,13 @@ defineProps<{ course: CourseWithReviews }>()
 
 
 <template>
-    <div v-if="course" class="course-description">
+    <div v-if="course" class="p-5">
       <div class="row">
           <div class="col">
               <div class="cointainer-flex">
-                  <div class="header">
+                  <div class="d-flex">
                       <h2>{{ course.courseCode }}</h2>
-                      <h2>{{ course.courseName }}</h2>
+                      <h2 class="ms-3">{{ course.courseName }}</h2>
                   </div>
                   <p>Program: {{ course.program }}</p>
                   <p>Pass rate: {{ course.passRate }}</p>
@@ -24,14 +24,6 @@ defineProps<{ course: CourseWithReviews }>()
     </div>
   </template>
   <style scoped>
-  .header {
-      display: flex;
-      gap: 2em;
-  }
-  .course-description {
-    padding: 3em;
-    max-width: 800px;
-  }
   
   </style>
   

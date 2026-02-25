@@ -33,10 +33,10 @@ courseRouter.post("/saveReview", authenticateToken, async (
         if(courseResponse == COURSERESPONSE.COURSE_NOT_FOUND){
             return res.status(404).send({message: "Course not found."})
         }
-        res.status(200).send({ message: "Successfully submitted review" });
+        return res.status(200).send({ message: "Successfully submitted review" });
 
     } catch (e: any) {
-        res.status(500).send(e.message);
+        return res.status(500).send(e.message);
     }
 });
 
@@ -45,6 +45,9 @@ courseRouter.delete("/deleteReview", authenticateToken, async (
     res: Response<Message>
 ) => {
     try {
+        const user = (req as any).user;
+        const email = user.email;
+        req.body.user = await userService.getNameByEmail(email)
 
         const courseResponse = await courseService.deleteReview(req.body);
 
@@ -55,7 +58,7 @@ courseRouter.delete("/deleteReview", authenticateToken, async (
             return res.status(404).send({message: "Exisitng review not found."})
         }
 
-        res.status(200).send({ message: "Sucessfully deleted review" })
+        return res.status(200).send({ message: "Sucessfully deleted review" })
 
     } catch (e: any) {
         res.status(500).send(e.message);

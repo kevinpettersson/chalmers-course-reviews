@@ -35,7 +35,7 @@ userRouter.post("/register", async (
             })
         }
         //409 Conflict
-        if (servicRegisterResponse === REGISTER_USER_RESULT.USER_ALREADY_EXITS) {
+        if (servicRegisterResponse === REGISTER_USER_RESULT.DB_UNABLE_TO_REGISTER) {
             res.status(409).send({
                 message: "CREDENTIALS_ARE_TAKEN",
                

@@ -41,3 +41,30 @@ try {
     
     
 }
+
+export async function deleteReview (review: Review): Promise<String|void> {
+    const userToken = AuthService.getInstance();
+    const token = userToken.getToken();
+
+    if (!token) {
+        throw new Error("No authentication token found")
+    }
+    try {
+        const del = await axios.delete(delete_URL, { 
+            data: review,
+            headers: {
+              Authorization: `Bearer ${token}`
+            }
+          });
+
+        return del.data.message;
+    }catch (err: any) {
+        if (err.response) {
+          console.error('Server error:', err.response.data);
+      } else if (err.request) {
+          console.error('No response received', err.request);
+      } else {
+          console.error('Error', err.message);
+      }
+  }
+}

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { type Review } from '@/service/CourseService'
-import { saveReview } from '@/service/ReviewService'
+import { saveReview, deleteReview } from '@/service/ReviewService'
 import { AuthService } from '@/service/AuthUsers';
 import router from '@/router';
 
@@ -29,7 +29,10 @@ const submit = async () => {
   emit("refresh")
 }
 
-
+const delRev = async (review: Review) => {
+  await deleteReview(review)
+  emit("refresh")
+}
 </script>
 
 <template>
@@ -40,22 +43,23 @@ const submit = async () => {
     <button @click="showAlert = false" class="btn-close"></button>
 </div>
 
-    <h2>Reviews</h2>
-    <div class="review-form-card">
-      <h3>Add a Review</h3>
-      <input v-model.number="newReview.rating" type="number" min="1" max="10" placeholder="Rating (1-10)" class="review-input" />
-      <textarea v-model="newReview.comment" placeholder="Your review" class="review-textarea"></textarea>
-      <button @click="submit" class="review-submit-btn">Save Review</button>
+    <h2 class="p-3">Reviews</h2>
+    <div class="card p-4 mb-3 bg-light">
+      <h3 class="card-title">Add a Review</h3>
+      <input v-model.number="newReview.rating" type="number" min="1" max="10" placeholder="Rating (1-10)" class="form-control mb-3" />
+      <textarea v-model="newReview.comment" placeholder="Your review" class="form-control mb-3"></textarea>
+      <button class="btn btn-primary" @click="submit" >Save Review</button>
     </div>
-    <ul class="review-list">
+    <ul class="list-unstyled">
       <li v-for="review in props.ReviewArray" :key="review.user + review.comment">
-        <div class="review-card">
-          <div class="review-header">
+        <div class="card p-3">
+          <div class="d-flex justify-content-between align-items-center">
             <strong>{{ review.user }}</strong>
-            <span class="review-rating">⭐ {{ review.rating }}/10</span>
+            <span style="color: gold">⭐ {{ review.rating }}/10</span>
           </div>
-          <div class="review-comment">
+          <div class="d-flex justify-content-between align-items-center">
             {{ review.comment }}
+            <button class="btn btn-danger" @click="delRev(review)" >Delete</button>
           </div>
         </div>
       </li>
@@ -64,68 +68,5 @@ const submit = async () => {
 </template>
 
 <style scoped>
-.review-form-card {
-  background: #f8f9fa;
-  border-radius: 10px;
-  padding: 20px;
-  margin-bottom: 24px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-  max-width: 400px;
-}
-.review-input, .review-textarea {
-  display: block;
-  width: 100%;
-  margin-bottom: 12px;
-  padding: 8px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  font-size: 1em;
-}
-.review-textarea {
-  min-height: 60px;
-  resize: vertical;
-}
-.review-submit-btn {
-  background: #007bff;
-  color: #fff;
-  border: none;
-  padding: 10px 18px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: bold;
-  transition: background 0.2s;
-}
-.review-submit-btn:hover {
-  background: #0056b3;
-}
-.review-list {
-  list-style: none;
-  padding: 0;
-}
-.review-card {
-  background: #fff;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-  padding: 16px 20px;
-  margin-bottom: 18px;
-  transition: box-shadow 0.2s;
-}
-.review-card:hover {
-  box-shadow: 0 4px 16px rgba(0,0,0,0.10);
-}
-.review-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 6px;
-}
-.review-rating {
-  color: #f39c12;
-  font-weight: bold;
-}
-.review-comment {
-  color: #333;
-  margin-top: 4px;
-  font-size: 1em;
-}
+
 </style>
