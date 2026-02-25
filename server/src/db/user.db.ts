@@ -2,15 +2,21 @@ import { Model, InferAttributes, InferCreationAttributes, CreationOptional, Data
 import { sequelize } from './conn'
 
 export class UserModel extends Model<InferAttributes<UserModel>, InferCreationAttributes<UserModel>> {
-  declare email          : CreationOptional<string>
+  declare id : CreationOptional<number>;
+  declare email          : string;
   declare password_hash  : string;
   declare name     : string;
 }
 UserModel.init({
+    id: {
+      type: DataTypes.BIGINT,
+      autoIncrement: true,
+      primaryKey: true
+    },
       email: {
       type: DataTypes.STRING,
       allowNull: false,
-      primaryKey: true  
+      unique: true
     },
     password_hash: {
       type: DataTypes.STRING,

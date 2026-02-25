@@ -61,12 +61,14 @@ export class CourseDBService implements ICourseService {
             passRate: c.passRate,
             averageGrade: c.averageGrade,
 
-            reviews: c.reviews?.map(r => ({
+            reviews: []
+
+            /*reviews: c.reviews?.map(r => ({
                 user: String(r.user),
                 courseCode: c.courseCode,   
                 rating: r.rating,
                 comment: r.comment
-            })) || []
+            })) || [] */
         }));
     }
 

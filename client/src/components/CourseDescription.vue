@@ -53,25 +53,5 @@ export default {
 </template>
 
 <style scoped>
-.header {
-    display: flex;
-    gap: 2em;
-}
-.course-description {
-  padding: 3em;
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-.row {
-    display: flex;
-    gap: 2em;
-    flex-wrap: wrap;  
-    
-}
-
-.col {
-    flex: 1;        
-}
 
 </style>
