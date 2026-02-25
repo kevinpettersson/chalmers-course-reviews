@@ -27,6 +27,7 @@ ReviewModel.init(
     },
     comment: {
       type: DataTypes.STRING,
+      allowNull: true
     },
     rating: {
       type: DataTypes.FLOAT,

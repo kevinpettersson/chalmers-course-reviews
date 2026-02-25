@@ -7,7 +7,7 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "test": "vitest",
+    "test": "cross-env NODE_ENV=test vitest",
     "dev": "tsx watch src/index.ts"
   },
   "dependencies": {
@@ -25,6 +25,8 @@
     "@types/express": "5.0",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/supertest": "6.0",
+    "cross-env": "^10.1.0",
+    "sqlite3": "^5.1.7",
     "supertest": "7.2",
     "tsx": "4.21",
     "vitest": "3.2"

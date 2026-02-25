@@ -4,10 +4,15 @@ import { mount } from '@vue/test-utils'
 import App from '../App.vue'
 
 
-/* describe('App', () => {
+describe('App', () => {
   it('mounts renders properly', () => {
     const wrapper = mount(App)
-    expect(wrapper.text()).toContain('Home')
-    expect(wrapper.text()).toContain('Register')
+
+    const links = wrapper.findAll('router-link');
+    expect(links).toHaveLength(2);
+
+    expect(links[0]?.text()).toBe('Project Group 4');
+    expect(links[1]?.text()).toBe('login');
+    expect(wrapper.find('button').text()).toContain('Search')
   })
-}) */
+})

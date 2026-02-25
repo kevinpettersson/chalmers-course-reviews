@@ -1,9 +1,14 @@
-import {expect, test } from "vitest";
+import {beforeAll, beforeEach, expect, test } from "vitest";
 import { app } from "../../src/start.ts";
 import request from "supertest";
 import { RegisterBody, UserBody } from "../../src/model/users.interface.ts";
 import { verifyToken } from "../../src/service/auth.service.ts";
+import { sequelize } from "../../src/db/conn.ts";
 
+beforeAll(async () => {
+  // Drop and recreate all tables
+  await sequelize.sync({ force: true });
+});
 
 //register tests
 test("register that should work", async () => {
@@ -38,6 +43,7 @@ test("register with a user already registered", async () => {
         "name":"user1"
         
     };
+    await request(app).post("/auth/register").send(user);
     const res = await request(app).post("/auth/register").send(user);
     expect(res.statusCode).toEqual(409)
     expect(res.body).toHaveProperty("message")
@@ -79,7 +85,7 @@ test("login with empty password, should return 403", async () => {
 
 test("login with the wrong credentials, should return 401", async () => {
     const user: UserBody = {
-        "email": "user@email.com",
+        "email": "dosentEXIST@email.com",
         "password": "ABCd12341"
     };
     const res = await request(app).post("/auth/login").send(user);
