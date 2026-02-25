@@ -1,6 +1,11 @@
 <script lang="ts">
 
 import { type Course, getCourseByName } from '../service/CourseService'
+import router from '@/router';
+
+import { onBeforeRouteUpdate } from "vue-router";
+
+
 
 export default {
     name: 'Navbar',
@@ -46,16 +51,20 @@ export default {
       this.isSearching = false 
       this.showResults = false
     },
-    
     selectCourse(courseCode: string) {
-      this.$router.push(`/course/${courseCode}`)
-      this.showResults = false
-    }
+      router.push(`/course/${courseCode}`)
+      this.isSearching = false
     
+      this.showResults = false
+    },
+    
+    
+  },
+  beforeRouteUpdate(to) {
+    this.selectCourse(to.params.courseCode as string)
   }
+  
 }
-
-
 </script>
 
 

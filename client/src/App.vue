@@ -9,7 +9,7 @@ import Navbar from './components/Navbar.vue';
 
   <div>
     <Navbar/>
-    <router-view />
+    <router-view :key="$route.fullPath" />
   </div>
 </template>
 
