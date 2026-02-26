@@ -5,11 +5,11 @@ export class UserModel extends Model<InferAttributes<UserModel>, InferCreationAt
   declare id : CreationOptional<number>;
   declare email          : string;
   declare password_hash  : string;
-  declare name     : string;
+  declare name           : string;
 }
 UserModel.init({
     id: {
-      type: DataTypes.BIGINT,
+      type:DataTypes.INTEGER,
       autoIncrement: true,
       primaryKey: true
     },
