@@ -18,7 +18,7 @@ ReviewModel.init(
       allowNull: false
     },
     user: {
-      type: DataTypes.STRING,
+      type: DataTypes.INTEGER,
       allowNull: false
     },
     c_id: {

@@ -74,7 +74,7 @@ export class UserDBService implements IUserService {
         return LOGIN_USER_RESULT.NO_SUCH_USER
       }
 
-       return generateToken({ email: email, });
+       return generateToken({ payload: user.id, });
     }
     catch (e) {
 
