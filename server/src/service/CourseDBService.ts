@@ -1,4 +1,4 @@
-import { Course } from "../model/course.interface";
+import { Course, CourseWithReviews } from "../model/course.interface";
 import { Review } from "../model/review.interface";
 import { COURSERESPONSE } from "./course.enum";
 import { ICourseService } from "./interfaces/ICourseService";
@@ -93,7 +93,7 @@ export class CourseDBService implements ICourseService {
                 courseCode: course.courseCode,   
                 rating: r.rating,
                 comment: r.comment
-            })) || []
+            })) || [],
         };
     }
 
