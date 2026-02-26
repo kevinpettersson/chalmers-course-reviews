@@ -3,7 +3,6 @@ import { RegisterBody } from "../../src/model/users.interface";
 import { UserDBService } from "../../src/service/UserDBService";
 import { IUserService } from "../../src/service/interfaces/IUserService";
 import { sequelize } from "../../src/db/conn";
-import { UsersService } from "../../src/service/users.service";
 
 beforeEach(async () => {
   // Drop and recreate all tables
@@ -18,17 +17,14 @@ test("registerUser that should work", async () => {
         "name": "user1"
     };
 
-    const service: IUserService = UsersService.getInstance();
+    const service: IUserService = UserDBService.getInstance();
 
     await service.registerUser(user);
 
     // get all users in db
-    const allUsers = await service.getAllUsers();
+    const name:string = await service.getNameByEmail(user.email)
+    expect(name).toBe(user.name) 
 
-    // map to emails
-    const allEmails = allUsers.map(u => u.email);
-
-    expect(allEmails).contains(user.email);
 });
 
 test("registerUser will not add the user, wrong password", async () => {
@@ -38,13 +34,11 @@ test("registerUser will not add the user, wrong password", async () => {
         "name": "user1"
     };
 
-    const service: IUserService = UsersService.getInstance()
+    const service: IUserService = UserDBService.getInstance()
 
     await service.registerUser(user);
+    const name:string = await service.getNameByEmail(user.email)
 
-    const allUsers = await service.getAllUsers();
+    expect(name).toBe("")
 
-    const allEmails = allUsers.map(u => u.email);
-
-    expect(allEmails).not.contain(user.email);
 });

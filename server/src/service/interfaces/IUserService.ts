@@ -6,5 +6,4 @@ export interface IUserService {
 
     registerUser(registerBody: RegisterBody): Promise<REGISTER_USER_RESULT | string>
     loginUser (userBody: UserBody) : Promise<LOGIN_USER_RESULT | string>
-     getAllUsers(): Promise<RegisterBody[]>
 }

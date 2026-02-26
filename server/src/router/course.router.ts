@@ -3,13 +3,13 @@ import { Review } from "../model/review.interface";
 import { authenticateToken } from "../service/auth.service";
 import { Message } from "../model/users.interface";
 import { COURSERESPONSE } from "../service/course.enum";
-import { UsersService } from "../service/users.service";
 import { ICourseService } from "../service/interfaces/ICourseService";
 import { IUserService } from "../service/interfaces/IUserService";
 import { CourseDBService } from "../service/CourseDBService";
+import { UserDBService } from "../service/UserDBService";
 
 const courseService : ICourseService = CourseDBService.getInstance();
-const userService : IUserService = UsersService.getInstance()
+const userService : IUserService = UserDBService.getInstance()
 
 export const courseRouter = express.Router();
 
