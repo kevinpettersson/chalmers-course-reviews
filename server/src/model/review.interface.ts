@@ -1,4 +1,12 @@
 
+//database usage
+export interface Review {
+    userId : string;
+    courseCode : string;
+    rating : number;
+    comment : string;
+}
+
 
 //usage for frontend
 export interface ReviewForFrontend  {
@@ -8,10 +16,3 @@ export interface ReviewForFrontend  {
     comment : string;
 }
 
-//database usage
-export interface Review {
-    userId : string;
-    courseCode : string;
-    rating : number;
-    comment : string;
-}

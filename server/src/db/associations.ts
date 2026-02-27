@@ -13,8 +13,11 @@ ReviewModel.belongsTo(CourseModel, {
 });
 
 
+
+ReviewModel.belongsTo(UserModel, { foreignKey: "user_id", as: "user" });
+
 // one use has many reviws
 UserModel.hasMany(ReviewModel,  {
-  foreignKey: 'id',
-  as: 'review'
+  foreignKey: 'user_id',
+  as: 'reviews'
 });        

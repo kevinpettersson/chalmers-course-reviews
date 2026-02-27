@@ -1,4 +1,4 @@
-import { Course, CourseWithReviews } from "../model/course.interface";
+import { Course, CourseForFrontend } from "../model/course.interface";
 import { Review } from "../model/review.interface";
 import { COURSERESPONSE } from "./course.enum";
 import { ICourseService } from "./interfaces/ICourseService";
@@ -40,7 +40,7 @@ export class CourseDBService implements ICourseService {
         console.log('Demo courses initialized.');
     }
 
-    async searchCourseByName(searchInput: string): Promise<Course[]> {
+    async searchCourseByName(searchInput: string): Promise<CourseForFrontend[]> {
         // this is needed for the tests to work
         // SQLite (in-memory) dosen't have PostgreSQL specifik operator 'iLike'
         const operator = sequelize.getDialect() === 'sqlite' ? Op.like : Op.iLike;
@@ -65,7 +65,7 @@ export class CourseDBService implements ICourseService {
         }));
     }
 
-    async getCourseByCode(courseCode: string): Promise<CourseWithReviews | undefined> {
+    async getCourseByCode(courseCode: string): Promise<CourseForFrontend | undefined> {
         const course = await CourseModel.findOne({
             where: { courseCode: `${courseCode}` },
             include: [
@@ -86,6 +86,7 @@ export class CourseDBService implements ICourseService {
                 courseCode: course.courseCode,
                 rating: r.rating,
                 comment: r.comment,
+
             })) ;
 
         // map the CourseModel instance from the DB to a Course object.
@@ -95,11 +96,11 @@ export class CourseDBService implements ICourseService {
             program: course.program,
             passRate: course.passRate,
             averageGrade: course.averageGrade,
-            reviews: reviews|| [],
+            reviews:  [],
         };
     }
 
-    async getAvailableCourses(): Promise<Course[]> {
+    async getAvailableCourses(): Promise<CourseForFrontend[]> {
         const courses = await CourseModel.findAll({
             include: [{ model: ReviewModel, as: 'reviews' }]
         });

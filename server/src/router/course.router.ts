@@ -35,7 +35,7 @@ courseRouter.post("/saveReview", authenticateToken, async (
 
         const courseResponse = await courseService.saveReview(internalReviewObject);
 
-        if (courseResponse == COURSERESPONSE.COURSE_NOT_FOUND) {
+        if (courseResponse === COURSERESPONSE.COURSE_NOT_FOUND) {
             return res.status(404).send({ message: "Course not found." })
         }
         return res.status(200).send({ message: "Successfully submitted review" });

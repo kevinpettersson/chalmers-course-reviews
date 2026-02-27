@@ -1,5 +1,7 @@
 import { Review, ReviewForFrontend } from "./review.interface";
 
+
+//database usage
 export interface Course {
     courseCode : string;
     courseName : string;
@@ -10,8 +12,8 @@ export interface Course {
     avgRating?: number;
 }
 
-
-export interface CourseWithReviews {
+//frontend usage
+export interface CourseForFrontend {
     courseCode : string;
     courseName : string;
     program    : string;

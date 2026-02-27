@@ -9,12 +9,11 @@ export interface RegisterBody {
 
 export interface UserBody {
     email : string;
-    //name : string;
     password: string; 
 }
 
 export interface Message{
     message: string 
-    id?: string 
+    //id?: string 
     token? : string  
 }
