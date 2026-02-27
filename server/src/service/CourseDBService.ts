@@ -22,9 +22,9 @@ export class CourseDBService implements ICourseService {
     public async initialize(): Promise<void> {
 
         const demoCourses: Course[] = [
-            { courseCode: 'DAT064', courseName: 'Machine Oriented Programming', program: 'SDS', passRate: 0, averageGrade: 1, reviews: [] },
-            { courseCode: 'MMGD30', courseName: 'Linear Algebra', program: 'DASDA', passRate: 0, averageGrade: 4, reviews: [] },
-            { courseCode: 'DIT154', courseName: 'Discrete Mathematics', program: 'ADAS', passRate: 3, averageGrade: 5, reviews: [] },
+            { courseCode: 'DAT064', courseName: 'Machine Oriented Programming', program: 'SDS', passRate: 0, averageGrade: 1},
+            { courseCode: 'MMGD30', courseName: 'Linear Algebra', program: 'DASDA', passRate: 0, averageGrade: 4},
+            { courseCode: 'DIT154', courseName: 'Discrete Mathematics', program: 'ADAS', passRate: 3, averageGrade: 5},
         ];
         // add demo courses
         for (const course of demoCourses) {
@@ -44,13 +44,22 @@ export class CourseDBService implements ICourseService {
         // SQLite (in-memory) dosen't have PostgreSQL specifik operator 'iLike'
         const operator = sequelize.getDialect() === 'sqlite' ? Op.like : Op.iLike;
 
+        // finds entries in the db that either match the course name or the course code.
         const courses = await CourseModel.findAll({
             where: { 
-                courseName: {
-                    [operator]: `%${searchInput}%` 
-                } 
-            },
-            include: [{ model: ReviewModel, as: 'reviews' }]
+                [Op.or]: [
+                    {
+                        courseName: {
+                            [operator]: `%${searchInput}%` 
+                        } 
+                    },
+                    {
+                        courseCode: {
+                            [operator]: `%${searchInput}%`
+                        }
+                    }
+                ] 
+            }
         });
 
         // map the CourseModel instances from the DB to a Course object.
@@ -62,17 +71,10 @@ export class CourseDBService implements ICourseService {
             averageGrade: c.averageGrade,
 
             reviews: []
-
-            /*reviews: c.reviews?.map(r => ({
-                user: String(r.user),
-                courseCode: c.courseCode,   
-                rating: r.rating,
-                comment: r.comment
-            })) || [] */
         }));
     }
 
-    async getCourseByCode(courseCode: string): Promise<Course | undefined> {
+    async getCourseByCode(courseCode: string): Promise<CourseWithReviews | undefined> {
         const course = await CourseModel.findOne({
             where: { courseCode: `${courseCode}` },
             include: [{ model: ReviewModel, as: 'reviews' }]
@@ -94,13 +96,12 @@ export class CourseDBService implements ICourseService {
                 rating: r.rating,
                 comment: r.comment
             })) || [],
+            avgRating: 0
         };
     }
 
     async getAvailableCourses(): Promise<Course[]> {
-        const courses = await CourseModel.findAll({
-            include: [{ model: ReviewModel, as: 'reviews' }]
-        });
+        const courses = await CourseModel.findAll();
 
         // map the CourseModel instances from the DB to a Course object.
         return courses.map(c => ({
@@ -109,13 +110,6 @@ export class CourseDBService implements ICourseService {
             program: c.program,
             passRate: c.passRate,
             averageGrade: c.averageGrade,
-
-            reviews: c.reviews?.map(r => ({
-                user: String(r.user),
-                courseCode: c.courseCode,   
-                rating: r.rating,
-                comment: r.comment
-            })) || []
         }));
     }
 

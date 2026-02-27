@@ -6,8 +6,6 @@ export interface Course {
     program    : string;
     passRate   : number;
     averageGrade: number;
-    reviews: Review[];
-    //avgRating: number;
 }
 
 

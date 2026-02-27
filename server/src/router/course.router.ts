@@ -25,7 +25,7 @@ courseRouter.post("/saveReview", authenticateToken, async (
 
         //how to extract the email from the token
         console.log(user)
-
+        
         req.body.user = await userService.getNameByEmail(email)
 
         const courseResponse = await courseService.saveReview(req.body);
@@ -112,15 +112,14 @@ courseRouter.get("/:code", async (req: Request, res: Response) => {
         }
         const course = await courseService.getCourseByCode(courseCode);
         if (!course) {
-            return res.status(400).send({ content: "Missing course code" });
+            return res.status(404).send({ content: "Missing course code" });
         }
         else {
             return res.status(200).send(course);
         }
 
-
     } catch (e: any) {
-        return res.status(400).send(e.message);
+        return res.status(500).send(e.message);
     }
 });
 
