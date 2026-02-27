@@ -30,12 +30,16 @@ const handleRefresh = async () => {
   <div v-if="loading">
     <p>Loading...</p>
   </div>
-     <div v-else-if="course" class="layout">
-      <div >
-        <Description :course="course"/>
+     <div v-else-if="course" class="bg-light min-vh-100">
+      <div class="container pt-4" style="max-width: 1250px;">
+        <div class="row">
+          <div class="col"><Description :course="course"/></div>
+        </div>
+        <div class="row pt-4">
+          <Review_Component :ReviewArray="course.reviews" :CourseCode="props.courseCode" @refresh="handleRefresh" />
+        </div>
       </div>
       <div >
-        <Review_Component :ReviewArray="course.reviews" :CourseCode="props.courseCode" @refresh="handleRefresh" />
       </div>
   </div>
   <div v-else>
@@ -49,6 +53,6 @@ const handleRefresh = async () => {
   display: flex;
   gap: 3em;
 }
-
+/*d-flex justify-content-between align-items-center */
 </style>
 

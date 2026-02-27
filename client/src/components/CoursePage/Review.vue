@@ -43,27 +43,35 @@ const delRev = async (review: Review) => {
     <button @click="showAlert = false" class="btn-close"></button>
 </div>
 
-    <h2 class="p-3">Reviews</h2>
-    <div class="card p-4 mb-3 bg-light">
-      <h3 class="card-title">Add a Review</h3>
-      <input v-model.number="newReview.rating" type="number" min="1" max="10" placeholder="Rating (1-10)" class="form-control mb-3" />
-      <textarea v-model="newReview.comment" placeholder="Your review" class="form-control mb-3"></textarea>
-      <button class="btn btn-primary" @click="submit" >Save Review</button>
-    </div>
-    <ul class="list-unstyled">
-      <li v-for="review in props.ReviewArray" :key="review.user + review.comment">
-        <div class="card p-3">
-          <div class="d-flex justify-content-between align-items-center">
-            <strong>{{ review.user }}</strong>
-            <span style="color: gold">⭐ {{ review.rating }}/10</span>
+    <div class="container">
+      <div class="row">
+        <div class="col-4">
+          <div class="card p-4 shadow-m rounded-4">
+            <h4 class="card-title">Add a Review</h4>
+            <input v-model.number="newReview.rating" type="number" min="1" max="10" placeholder="Rating (1-10)" class="form-control mb-3" />
+            <textarea v-model="newReview.comment" placeholder="Your review" class="form-control mb-3"></textarea>
+            <button class="btn btn-primary" @click="submit" >Save Review</button>
           </div>
-          <div class="d-flex justify-content-between align-items-center">
-            {{ review.comment }}
-            <button class="btn btn-danger" @click="delRev(review)" >Delete</button>
+      </div>
+      <div class="col-8">
+        <h4>Reviews</h4>
+        <div v-for="review in props.ReviewArray" :key="review.user + review.comment">
+          <div class="card p-4 shadow-m rounded-4">
+            <div class="d-flex justify-content-between align-items-center">
+              <strong>{{ review.user }}</strong>
+              <span style="color: gold">⭐ {{ review.rating }}/10</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              {{ review.comment }}
+              <button class="btn btn-danger" @click="delRev(review)" >Delete</button>
+            </div>
           </div>
         </div>
-      </li>
-    </ul>
+      </div>
+
+      </div>
+      
+    </div>
   </div>
 </template>
 
