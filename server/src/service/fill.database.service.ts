@@ -1,3 +1,4 @@
+/*
 import { CourseModel } from "../db/course.db";
 import { ReviewModel } from "../db/review.db";
 import { Course, CourseWithReviews } from "../model/course.interface";
@@ -84,3 +85,4 @@ export class fillDatabaseService{
 
 
 
+*/

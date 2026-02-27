@@ -17,24 +17,12 @@ userRouter.post("/register", async (
     try {
         const servicRegisterResponse = await usersService.registerUser(req.body);
         //400 Bad Request: The server cannot or will not process the request due to something that is perceived to be a client error
-        if (servicRegisterResponse === REGISTER_USER_RESULT.INVALID_EMAIL) {
+        if (servicRegisterResponse === REGISTER_USER_RESULT.INVALID_INPUT) {
             res.status(400).send({
-                message: "INVALID_EMAIL_FORMAT",
-               
+                message: "INVALID_INPUT",
             })
         }
-        if (servicRegisterResponse === REGISTER_USER_RESULT.INVALID_PASSWORD) {
-            res.status(400).send({
-                message: "INVALID_PASSWORD_FORMAT",
-               
-            })
-        }
-        if (servicRegisterResponse === REGISTER_USER_RESULT.INVALID_NAME) {
-            res.status(400).send({
-                message: "INVALID_NAME_FORMAT",
-              
-            })
-        }
+
         //409 Conflict
         if (servicRegisterResponse === REGISTER_USER_RESULT.DB_UNABLE_TO_REGISTER) {
             res.status(409).send({
@@ -42,6 +30,7 @@ userRouter.post("/register", async (
                
             })
         }
+
         if (servicRegisterResponse == REGISTER_USER_RESULT.SUCC) {
             res.status(201).send({
                 message: "succ",
@@ -65,15 +54,10 @@ userRouter.post("/login", async (
     try {
         const servicLoginResponse = await usersService.loginUser(req.body);
         //400 Bad Request: The server cannot or will not process the request due to something that is perceived to be a client error
-        if (servicLoginResponse === LOGIN_USER_RESULT.INVALID_EMAIL) {
+        if (servicLoginResponse === LOGIN_USER_RESULT.INVALID_INPUT) {
             res.status(403).send({
-                message: "INVALID_EMAIL_FORMAT",
+                message: "INVALID_INPUT",
 
-            })
-        }
-        if (servicLoginResponse === LOGIN_USER_RESULT.INVALID_PASSWORD) {
-            res.status(403).send({
-                message: "INVALID_PASSWORD_FORMAT",
             })
         }
         // 404 Not Found In an API, this can also mean that the endpoint is valid but the resource itself does not exist. 
@@ -82,6 +66,14 @@ userRouter.post("/login", async (
                 message: "LOGIN_FAILED",
             })
         }
+
+        if(servicLoginResponse === LOGIN_USER_RESULT.DB_FAIL){
+        res.status(500).send({
+            message: "DB_FAIL",
+        })
+
+    }
+
         if (typeof servicLoginResponse === "string") {
             res.status(200).send({
                 message: "succ",

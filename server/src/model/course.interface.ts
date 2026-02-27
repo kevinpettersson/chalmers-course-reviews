@@ -1,5 +1,7 @@
-import { Review } from "./review.interface";
+import { Review, ReviewForFrontend } from "./review.interface";
 
+
+//database usage
 export interface Course {
     courseCode : string;
     courseName : string;
@@ -8,9 +10,14 @@ export interface Course {
     averageGrade: number;
 }
 
-
-export interface CourseWithReviews extends Course {
-    reviews: Review[];
-    avgRating: number;
+//frontend usage
+export interface CourseForFrontend {
+    courseCode : string;
+    courseName : string;
+    program    : string;
+    passRate?   : number;
+    averageGrade?: number;
+    reviews?: ReviewForFrontend[];
+    avgRating?: number;
 }
 

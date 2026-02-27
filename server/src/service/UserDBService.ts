@@ -15,6 +15,11 @@ export class UserDBService implements IUserService {
     return user?.name ?? ""
   }
 
+  async getNameById(id: string): Promise<string> {
+    const user = await UserModel.findOne({ where: { id: id } })
+    return user?.name ?? ""
+  }
+
   /**
  * Register a new user after validating inputs.
  *
@@ -25,14 +30,15 @@ export class UserDBService implements IUserService {
   async registerUser(registerBody: RegisterBody): Promise<REGISTER_USER_RESULT> {
     const { email, password, name } = registerBody
     if (!this.emailVerifier(email)) {
-      return REGISTER_USER_RESULT.INVALID_EMAIL
+      return REGISTER_USER_RESULT.INVALID_INPUT
     }
     if (!this.passwordVerifier(password)) {
-      return REGISTER_USER_RESULT.INVALID_PASSWORD
+      return REGISTER_USER_RESULT.INVALID_INPUT
     }
     if (!this.nameVerifier(name)) {
-      return REGISTER_USER_RESULT.INVALID_NAME
+      return REGISTER_USER_RESULT.INVALID_INPUT
     }
+
     try {
       await UserModel.create({
         email: registerBody.email,
@@ -40,6 +46,7 @@ export class UserDBService implements IUserService {
         name: registerBody.name
       });
       return REGISTER_USER_RESULT.SUCC;
+      
     } catch (error) {
       return REGISTER_USER_RESULT.DB_UNABLE_TO_REGISTER
     }
@@ -53,22 +60,32 @@ export class UserDBService implements IUserService {
     */
   async loginUser(userBody: UserBody): Promise<LOGIN_USER_RESULT | string> {
     const { email, password, } = userBody
-    const user = await UserModel.findOne({ where: { email: email } })
-    if (!this.emailVerifier(email)) {
-      return LOGIN_USER_RESULT.INVALID_EMAIL
-    }
-    if (!this.passwordVerifier(password)) {
-      return LOGIN_USER_RESULT.INVALID_PASSWORD
-    }
-    if (!user) {
-      return LOGIN_USER_RESULT.NO_SUCH_USER
-    }
-    if (password != user.password_hash) {
-      return LOGIN_USER_RESULT.INVALID_PASSWORD
-    }
-    return generateToken({ email: email, });
 
-    //return LOGIN_USER_RESULT.DB_SUCC
+    try {
+      const user = await UserModel.findOne({ where: { email: email } })
+
+       if (!user) {
+        return LOGIN_USER_RESULT.NO_SUCH_USER
+      }
+
+      if (!this.emailVerifier(email)) {
+        return LOGIN_USER_RESULT.INVALID_INPUT
+      }
+      if (!this.passwordVerifier(password)) {
+        return LOGIN_USER_RESULT.INVALID_INPUT
+      }
+
+      if (password != user.password_hash) {
+        return LOGIN_USER_RESULT.NO_SUCH_USER
+      }
+
+       return generateToken({ payload: user.id, });
+    }
+    catch (e) {
+
+      return LOGIN_USER_RESULT.DB_FAIL
+
+    }
 
   }
 

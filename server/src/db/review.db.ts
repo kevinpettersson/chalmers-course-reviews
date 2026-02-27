@@ -3,10 +3,11 @@ import { Model, InferAttributes, InferCreationAttributes, CreationOptional, Data
 
 export class ReviewModel extends Model<InferAttributes<ReviewModel>, InferCreationAttributes<ReviewModel>> {
   declare id: CreationOptional<number>;
-  declare user: string;
+  declare user_id: string;
   declare c_id: number;
   declare comment: string;
   declare rating: number;
+
 }
 
 ReviewModel.init(
@@ -17,9 +18,10 @@ ReviewModel.init(
       primaryKey: true,
       allowNull: false
     },
-    user: {
-      type: DataTypes.STRING,
-      allowNull: false
+    user_id: {
+      type: DataTypes.BIGINT,
+      allowNull: false,
+    
     },
     c_id: {
       type: DataTypes.BIGINT,
