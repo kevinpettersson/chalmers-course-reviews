@@ -21,12 +21,12 @@ courseRouter.post("/saveReview", authenticateToken, async (
         const user = (req as any).user;
   
         // Extract user properties
-        const email = user.email;
+        const user_id = user.id;
 
         //how to extract the email from the token
         console.log(user)
 
-        req.body.user = await userService.getNameByEmail(email)
+        req.body.user_id = user_id
 
         const courseResponse = await courseService.saveReview(req.body);
         
@@ -47,7 +47,7 @@ courseRouter.delete("/deleteReview", authenticateToken, async (
     try {
         const user = (req as any).user;
         const email = user.email;
-        req.body.user = await userService.getNameByEmail(email)
+       // req.body.user = await userService.getNameByEmail(email)
 
         const courseResponse = await courseService.deleteReview(req.body);
 

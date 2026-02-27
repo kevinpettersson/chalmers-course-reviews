@@ -38,3 +38,4 @@ CourseModel.init(
     modelName: 'Course'
   }
 );
+
