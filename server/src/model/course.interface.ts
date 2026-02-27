@@ -19,7 +19,7 @@ export interface CourseForFrontend {
     program    : string;
     passRate?   : number;
     averageGrade?: number;
-    reviews: ReviewForFrontend[];
+    reviews?: ReviewForFrontend[];
     avgRating?: number;
 }
 

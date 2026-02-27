@@ -9,7 +9,7 @@ import router from '@/router';
 const props = defineProps<{ ReviewArray: Review[], CourseCode: string }>()
 const emit = defineEmits(['refresh'])
 const newReview = ref<Review>({
-   user : "",
+    name : "",
     courseCode : props.CourseCode,
     rating : 0,
     comment : ""
@@ -51,10 +51,10 @@ const delRev = async (review: Review) => {
       <button class="btn btn-primary" @click="submit" >Save Review</button>
     </div>
     <ul class="list-unstyled">
-      <li v-for="review in props.ReviewArray" :key="review.user + review.comment">
+      <li v-for="review in props.ReviewArray" :key="review.name + review.comment">
         <div class="card p-3">
           <div class="d-flex justify-content-between align-items-center">
-            <strong>{{ review.user }}</strong>
+            <strong>{{ review.name }}</strong>
             <span style="color: gold">⭐ {{ review.rating }}/10</span>
           </div>
           <div class="d-flex justify-content-between align-items-center">

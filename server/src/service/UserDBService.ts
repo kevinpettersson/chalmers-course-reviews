@@ -15,6 +15,11 @@ export class UserDBService implements IUserService {
     return user?.name ?? ""
   }
 
+  async getNameById(id: string): Promise<string> {
+    const user = await UserModel.findOne({ where: { id: id } })
+    return user?.name ?? ""
+  }
+
   /**
  * Register a new user after validating inputs.
  *

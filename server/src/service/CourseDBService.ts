@@ -7,6 +7,7 @@ import { Op } from "sequelize";
 import { ReviewModel } from "../db/review.db";
 import { sequelize } from "../db/conn";
 import { UserModel } from "../db/user.db";
+import { UserDBService } from "./UserDBService";
 
 export class CourseDBService implements ICourseService {
     private static instance: CourseDBService;
@@ -22,22 +23,28 @@ export class CourseDBService implements ICourseService {
     // TEMPORARY demo courses to test the db
     public async initialize(): Promise<void> {
 
-        const demoCourses: Course[] = [
-            { courseCode: 'DAT064', courseName: 'Machine Oriented Programming', program: 'SDS', passRate: 0, averageGrade: 1, reviews: [] },
-            { courseCode: 'MMGD30', courseName: 'Linear Algebra', program: 'DASDA', passRate: 0, averageGrade: 4, reviews: [] },
-            { courseCode: 'DIT154', courseName: 'Discrete Mathematics', program: 'ADAS', passRate: 3, averageGrade: 5, reviews: [] },
-        ];
-        // add demo courses
-        for (const course of demoCourses) {
-            await CourseModel.create({
-                courseCode: course.courseCode,
-                courseName: course.courseName,
-                program: course.program,
-                passRate: course.passRate || 0,
-                averageGrade: course.averageGrade || 0,
-            });
+        try {
+            const demoCourses: Course[] = [
+                { courseCode: 'DAT064', courseName: 'Machine Oriented Programming', program: 'SDS', passRate: 0, averageGrade: 1, reviews: [] },
+                { courseCode: 'MMGD30', courseName: 'Linear Algebra', program: 'DASDA', passRate: 0, averageGrade: 4, reviews: [] },
+                { courseCode: 'DIT154', courseName: 'Discrete Mathematics', program: 'ADAS', passRate: 3, averageGrade: 5, reviews: [] },
+            ];
+            // add demo courses
+            for (const course of demoCourses) {
+                await CourseModel.upsert({
+                    courseCode: course.courseCode,
+                    courseName: course.courseName,
+                    program: course.program,
+                    passRate: course.passRate || 0,
+                    averageGrade: course.averageGrade || 0,
+                });
+            }
+            console.log('Demo courses initialized.');
+        } catch (error) {
+            console.error("Error initializing demo courses:", error);
         }
-        console.log('Demo courses initialized.');
+
+
     }
 
     async searchCourseByName(searchInput: string): Promise<CourseForFrontend[]> {
@@ -61,7 +68,6 @@ export class CourseDBService implements ICourseService {
             passRate: c.passRate,
             averageGrade: c.averageGrade,
 
-            reviews: []
         }));
     }
 
@@ -81,13 +87,26 @@ export class CourseDBService implements ICourseService {
 
         if (!course) return undefined;
 
-        const reviews = course.reviews?.map(r => ({
-                name: r.user_id ?? "Unknown",
+
+        const reviews: Array<{
+            name: string;
+            courseCode: string;
+            rating: number;
+            comment: string ;
+            averageGrade: number ;
+        }> = [];
+
+        for (const r of course.reviews ?? []) {
+            const name = await UserDBService.getInstance().getNameById(r.user_id);
+
+            reviews.push({
+                name,
                 courseCode: course.courseCode,
                 rating: r.rating,
-                comment: r.comment,
-
-            })) ;
+                comment: r.comment ?? "",
+                averageGrade: course.averageGrade ?? "",
+            });
+        }
 
         // map the CourseModel instance from the DB to a Course object.
         return {
@@ -96,7 +115,7 @@ export class CourseDBService implements ICourseService {
             program: course.program,
             passRate: course.passRate,
             averageGrade: course.averageGrade,
-            reviews:  [],
+            reviews: reviews,
         };
     }
 
@@ -118,6 +137,7 @@ export class CourseDBService implements ICourseService {
 
     async saveReview(review: Review): Promise<COURSERESPONSE | void> {
         // check if the course exists
+
         const course = await CourseModel.findOne({ where: { courseCode: review.courseCode } });
 
         if (!course) return COURSERESPONSE.COURSE_NOT_FOUND;

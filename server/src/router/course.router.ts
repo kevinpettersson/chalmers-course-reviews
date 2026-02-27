@@ -21,10 +21,10 @@ courseRouter.post("/saveReview", authenticateToken, async (
         const user = (req as any).user;
 
         // Extract user properties
-        const user_id = user.id;
+        const user_id = user.payload;
 
         //how to extract the email from the token
-        console.log(user)
+       
 
         const internalReviewObject: Review = {
             userId: user_id,
@@ -35,7 +35,7 @@ courseRouter.post("/saveReview", authenticateToken, async (
 
         const courseResponse = await courseService.saveReview(internalReviewObject);
 
-        if (courseResponse === COURSERESPONSE.COURSE_NOT_FOUND) {
+        if (courseResponse == COURSERESPONSE.COURSE_NOT_FOUND) {
             return res.status(404).send({ message: "Course not found." })
         }
         return res.status(200).send({ message: "Successfully submitted review" });
@@ -84,7 +84,6 @@ courseRouter.get("/all", async (req: Request, res: Response) => {
 courseRouter.get("/search", async (req: Request, res: Response) => {
 
     const searchQuery = req.query.q as string;
-
 
     try {
         if (!searchQuery || searchQuery.trim() === "") {
