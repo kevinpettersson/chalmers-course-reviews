@@ -12,18 +12,17 @@ const PORT : number = 8080;
 
 
    const courseService = await import("./service/CourseDBService");
-   await courseService.CourseDBService.getInstance().initialize();
+   await courseService.CourseDBService.getInstance();
 
    const userService = await import("./service/UserDBService");
    await userService.UserDBService.getInstance();
 
-
- 
-
-//ENABLE THIS CODE TO FILL DATABASE
- /*  const { fillDatabaseService } = await import( "./service/fill.database.service");
-  const courseService = fillDatabaseService.getInstance();
-  await courseService.fillAllDemo();  */
+  //ENABLE THIS CODE TO FILL DATABASE
+  /*
+  const { fillDatabaseService } = await import( "./service/fill.database.service");
+  const courseAPIService = fillDatabaseService.getInstance();
+  await courseAPIService.fillAllDemo(); 
+  */
 
 })();
 

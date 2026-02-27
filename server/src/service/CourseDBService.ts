@@ -25,9 +25,9 @@ export class CourseDBService implements ICourseService {
 
         try {
             const demoCourses: Course[] = [
-                { courseCode: 'DAT064', courseName: 'Machine Oriented Programming', program: 'SDS', passRate: 0, averageGrade: 1, reviews: [] },
-                { courseCode: 'MMGD30', courseName: 'Linear Algebra', program: 'DASDA', passRate: 0, averageGrade: 4, reviews: [] },
-                { courseCode: 'DIT154', courseName: 'Discrete Mathematics', program: 'ADAS', passRate: 3, averageGrade: 5, reviews: [] },
+                { courseCode: 'DAT064', courseName: 'Machine Oriented Programming', program: 'SDS', passRate: 0, averageGrade: 1},
+                { courseCode: 'MMGD30', courseName: 'Linear Algebra', program: 'DASDA', passRate: 0, averageGrade: 4},
+                { courseCode: 'DIT154', courseName: 'Discrete Mathematics', program: 'ADAS', passRate: 3, averageGrade: 5},
             ];
             // add demo courses
             for (const course of demoCourses) {

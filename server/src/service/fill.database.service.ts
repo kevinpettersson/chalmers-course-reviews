@@ -1,7 +1,6 @@
-/*
 import { CourseModel } from "../db/course.db";
 import { ReviewModel } from "../db/review.db";
-import { Course, CourseWithReviews } from "../model/course.interface";
+import { CourseForFrontend } from "../model/course.interface";
 import { RegisterBody } from "../model/users.interface";
 import { COURSERESPONSE } from "./course.enum";
 import { CourseDBService } from "./CourseDBService";
@@ -49,7 +48,7 @@ export class fillDatabaseService{
 					continue;
 				}
 				const existing = await this.courseService.getCourseByCode(element.courseCode);
-				const course: CourseWithReviews = {
+				const course: CourseForFrontend = {
 					courseCode: element.courseCode,
 					courseName: element.courseName,
 					program: element.programLong,
@@ -62,11 +61,11 @@ export class fillDatabaseService{
 					courseCode: course.courseCode,
 					courseName: course.courseName,
 					program: course.program,
-					passRate: course.passRate,
+					passRate: course.passRate || 0,
 					avgRating: course.avgRating,
-					averageGrade: course.averageGrade,
-				 reviews: course.reviews.map(r => ({
-				user: String(r.user),
+					averageGrade: course.averageGrade || 0,
+				 reviews: course.reviews?.map(r => ({
+				user: String(r.name),
 				courseCode: course.courseCode,   
 				rating: r.rating,
 				comment: r.comment
@@ -82,7 +81,3 @@ export class fillDatabaseService{
 	} 
 
 }
-
-
-
-*/
