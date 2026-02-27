@@ -10,11 +10,14 @@ export default {
 </script>
 
 <template>
-    <div class="card p-3 mb-2">
+    <div class="card h-100 course-card shadow-sm rounded-4" >
       <div class="card-body">
-        <h2 class="card-title">{{ course.courseName }}</h2>
-        <h5 class="card-subtitle text-body-secondary">{{ course.courseCode }}</h5>
-        <p class="card-text">Average grade: {{ course.averageGrade }}</p>
+        <div class="d-flex justify-content-between align-items-center">
+          <h5 class="card-title">{{ course.courseName }}</h5>
+          <p class="card-subtitle text-body-secondary"> 
+          <i class="bi bi-book"></i>{{ course.courseCode }}</p>
+        </div>
+        <p class="card-text mb-2">Average grade: {{ course.averageGrade }}</p>
       </div>
 
     </div>
@@ -24,5 +27,8 @@ export default {
 .card:hover{
     transform: scale(1.05);
     box-shadow: 0 10px 20px rgba(0,0,0,.12), 0 4px 8px rgba(0,0,0,.06);
+}
+.course-card {
+  aspect-ratio: 5/2;
 }
 </style>

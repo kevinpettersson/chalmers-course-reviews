@@ -41,7 +41,23 @@ export default {
 </script>
 
 <template>
-      <div class="d-flex flex-column gap-3 align-items-center mt-5">
+    <div class="container py-1" style="max-width: 1200px;">
+      <div class="row g-4 justify-content-center">
+        <div
+          v-for="course in courses" :key="course.courseCode" class="col-12 col-md-6 col-lg-4">
+          <CourseCard
+            :course="course"
+            @click="handleGetCourse(course.courseCode)"
+          />
+        </div>
+  
+      </div>
+    </div>
+  </template>
+
+<style>
+/*
+      <div class="d-flex flex-column gap-1 align-items-center mt-3">
     <CourseCard
       v-for="course in courses"
       :key="course.courseCode"
@@ -50,8 +66,5 @@ export default {
       style="width: 40em"
     />
   </div>
-</template>
-
-<style>
-
+*/
 </style>
