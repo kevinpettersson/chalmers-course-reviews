@@ -6,6 +6,7 @@ import { CourseModel } from "../db/course.db";
 import { Op } from "sequelize";
 import { ReviewModel } from "../db/review.db";
 import { sequelize } from "../db/conn";
+import { UserModel } from "../db/user.db";
 
 export class CourseDBService implements ICourseService {
     private static instance: CourseDBService;
@@ -32,8 +33,8 @@ export class CourseDBService implements ICourseService {
                 courseCode: course.courseCode,
                 courseName: course.courseName,
                 program: course.program,
-                passRate: course.passRate,
-                averageGrade: course.averageGrade,
+                passRate: course.passRate || 0,
+                averageGrade: course.averageGrade || 0,
             });
         }
         console.log('Demo courses initialized.');
@@ -45,12 +46,11 @@ export class CourseDBService implements ICourseService {
         const operator = sequelize.getDialect() === 'sqlite' ? Op.like : Op.iLike;
 
         const courses = await CourseModel.findAll({
-            where: { 
+            where: {
                 courseName: {
-                    [operator]: `%${searchInput}%` 
-                } 
+                    [operator]: `%${searchInput}%`
+                }
             },
-            include: [{ model: ReviewModel, as: 'reviews' }]
         });
 
         // map the CourseModel instances from the DB to a Course object.
@@ -62,23 +62,31 @@ export class CourseDBService implements ICourseService {
             averageGrade: c.averageGrade,
 
             reviews: []
-
-            /*reviews: c.reviews?.map(r => ({
-                user: String(r.user),
-                courseCode: c.courseCode,   
-                rating: r.rating,
-                comment: r.comment
-            })) || [] */
         }));
     }
 
-    async getCourseByCode(courseCode: string): Promise<Course | undefined> {
+    async getCourseByCode(courseCode: string): Promise<CourseWithReviews | undefined> {
         const course = await CourseModel.findOne({
             where: { courseCode: `${courseCode}` },
-            include: [{ model: ReviewModel, as: 'reviews' }]
+            include: [
+                {
+                    model: ReviewModel,
+                    as: "reviews",
+                    include: [
+                        { model: UserModel, as: "user", attributes: ["id", "name"] },
+                    ],
+                },
+            ],
         });
 
         if (!course) return undefined;
+
+        const reviews = course.reviews?.map(r => ({
+                name: r.user_id ?? "Unknown",
+                courseCode: course.courseCode,
+                rating: r.rating,
+                comment: r.comment,
+            })) ;
 
         // map the CourseModel instance from the DB to a Course object.
         return {
@@ -87,13 +95,7 @@ export class CourseDBService implements ICourseService {
             program: course.program,
             passRate: course.passRate,
             averageGrade: course.averageGrade,
-
-            reviews: course.reviews?.map(r => ({
-                user: String(r.user),
-                courseCode: course.courseCode,   
-                rating: r.rating,
-                comment: r.comment
-            })) || [],
+            reviews: reviews|| [],
         };
     }
 
@@ -109,13 +111,7 @@ export class CourseDBService implements ICourseService {
             program: c.program,
             passRate: c.passRate,
             averageGrade: c.averageGrade,
-
-            reviews: c.reviews?.map(r => ({
-                user: String(r.user),
-                courseCode: c.courseCode,   
-                rating: r.rating,
-                comment: r.comment
-            })) || []
+            reviews: []
         }));
     }
 
@@ -125,10 +121,18 @@ export class CourseDBService implements ICourseService {
 
         if (!course) return COURSERESPONSE.COURSE_NOT_FOUND;
 
+
+        const user = await UserModel.findOne({ where: { id: review.userId } });
+
+        // maybe add more enums here instead
+        if (!user) return COURSERESPONSE.REVIEW_NOT_FOUND;
+
+
+
         //check if user already has a review for this course
         const existingReview = await ReviewModel.findOne({
             where: {
-                user: review.user,
+                user_id: user.id,
                 c_id: course.id
             }
         });
@@ -136,15 +140,15 @@ export class CourseDBService implements ICourseService {
         if (existingReview) {
             // update exisitng review
             await existingReview.update({
-                user: existingReview.user,
+                user_id: existingReview.user_id,
                 comment: review.comment,
                 rating: review.rating
             });
-            
+
         } else {
             // create a new review
             await ReviewModel.create({
-                user: review.user,
+                user_id: review.userId,
                 c_id: course.id,
                 comment: review.comment,
                 rating: review.rating
@@ -153,8 +157,8 @@ export class CourseDBService implements ICourseService {
     }
     async deleteReview(review: Review): Promise<COURSERESPONSE | void> {
         // check if the course exists
-        const course = await CourseModel.findOne({ 
-            where: { courseCode: review.courseCode } 
+        const course = await CourseModel.findOne({
+            where: { courseCode: review.courseCode }
         });
 
         if (!course) return COURSERESPONSE.COURSE_NOT_FOUND;
@@ -162,7 +166,7 @@ export class CourseDBService implements ICourseService {
         //check if user already has a review for this course
         const existingReview = await ReviewModel.findOne({
             where: {
-                user: review.user,
+                user_id: review.userId,
                 c_id: course.id
             }
         });

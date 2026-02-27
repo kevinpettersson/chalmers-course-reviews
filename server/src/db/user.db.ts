@@ -9,7 +9,7 @@ export class UserModel extends Model<InferAttributes<UserModel>, InferCreationAt
 }
 UserModel.init({
     id: {
-      type:DataTypes.INTEGER,
+      type:DataTypes.BIGINT,
       autoIncrement: true,
       primaryKey: true
     },

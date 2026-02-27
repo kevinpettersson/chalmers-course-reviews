@@ -1,5 +1,5 @@
 import express, { Request, Response } from "express";
-import { Review } from "../model/review.interface";
+import { Review, ReviewForFrontend } from "../model/review.interface";
 import { authenticateToken } from "../service/auth.service";
 import { Message } from "../model/users.interface";
 import { COURSERESPONSE } from "../service/course.enum";
@@ -8,30 +8,35 @@ import { IUserService } from "../service/interfaces/IUserService";
 import { CourseDBService } from "../service/CourseDBService";
 import { UserDBService } from "../service/UserDBService";
 
-const courseService : ICourseService = CourseDBService.getInstance();
-const userService : IUserService = UserDBService.getInstance()
+const courseService: ICourseService = CourseDBService.getInstance();
+const userService: IUserService = UserDBService.getInstance()
 
 export const courseRouter = express.Router();
 
 courseRouter.post("/saveReview", authenticateToken, async (
-    req: Request<{}, {}, Review>,
+    req: Request<{}, {}, ReviewForFrontend>,
     res: Response<Message>
 ) => {
     try {
         const user = (req as any).user;
-  
+
         // Extract user properties
         const user_id = user.id;
 
         //how to extract the email from the token
         console.log(user)
 
-        req.body.user_id = user_id
+        const internalReviewObject: Review = {
+            userId: user_id,
+            courseCode: req.body.courseCode,
+            rating: req.body.rating,
+            comment: req.body.comment,
+        };
 
-        const courseResponse = await courseService.saveReview(req.body);
-        
-        if(courseResponse == COURSERESPONSE.COURSE_NOT_FOUND){
-            return res.status(404).send({message: "Course not found."})
+        const courseResponse = await courseService.saveReview(internalReviewObject);
+
+        if (courseResponse == COURSERESPONSE.COURSE_NOT_FOUND) {
+            return res.status(404).send({ message: "Course not found." })
         }
         return res.status(200).send({ message: "Successfully submitted review" });
 
@@ -47,15 +52,15 @@ courseRouter.delete("/deleteReview", authenticateToken, async (
     try {
         const user = (req as any).user;
         const email = user.email;
-       // req.body.user = await userService.getNameByEmail(email)
+        // req.body.user = await userService.getNameByEmail(email)
 
         const courseResponse = await courseService.deleteReview(req.body);
 
-        if(courseResponse == COURSERESPONSE.COURSE_NOT_FOUND){
-            return res.status(404).send({message: "Course not found."})
+        if (courseResponse == COURSERESPONSE.COURSE_NOT_FOUND) {
+            return res.status(404).send({ message: "Course not found." })
         }
-        if(courseResponse == COURSERESPONSE.REVIEW_NOT_FOUND){
-            return res.status(404).send({message: "Exisitng review not found."})
+        if (courseResponse == COURSERESPONSE.REVIEW_NOT_FOUND) {
+            return res.status(404).send({ message: "Exisitng review not found." })
         }
 
         return res.status(200).send({ message: "Sucessfully deleted review" })
@@ -77,24 +82,24 @@ courseRouter.get("/all", async (req: Request, res: Response) => {
 });
 
 courseRouter.get("/search", async (req: Request, res: Response) => {
-    
+
     const searchQuery = req.query.q as string;
 
-    
+
     try {
         if (!searchQuery || searchQuery.trim() === "") {
             return res.status(400).send("Search query is required");
         }
-        
+
         // Call the search method in the course service
         const results = await courseService.searchCourseByName(searchQuery);
-        
-        if ( results.length === 0) {
+
+        if (results.length === 0) {
             return res.status(404).send("No courses found");
         }
-        
+
         return res.status(200).json(results);
-        
+
     } catch (e: any) {
         return res.status(500).send(e.message);
     }
