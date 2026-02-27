@@ -49,20 +49,21 @@ export class fillDatabaseService{
 					continue;
 				}
 				const existing = await this.courseService.getCourseByCode(element.courseCode);
-				const course: Course = {
+				const course: CourseWithReviews = {
 					courseCode: element.courseCode,
 					courseName: element.courseName,
 					program: element.programLong,
 					passRate: element.passRate.toFixed(2),
 					averageGrade: element.averageGrade.toFixed(2),
-                    reviews: existing?.reviews || []
-					//avgRating: existing?.avgRating || 0
+                    reviews: existing?.reviews || [],
+					avgRating: existing?.avgRating || 0
 				};
 			await CourseModel.create({
 					courseCode: course.courseCode,
 					courseName: course.courseName,
 					program: course.program,
 					passRate: course.passRate,
+					avgRating: course.avgRating,
 					averageGrade: course.averageGrade,
 				 reviews: course.reviews.map(r => ({
 				user: String(r.user),

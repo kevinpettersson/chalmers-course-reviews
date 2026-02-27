@@ -57,13 +57,26 @@ const delRev = async (review: Review) => {
             <strong>{{ review.name }}</strong>
             <span style="color: gold">⭐ {{ review.rating }}/10</span>
           </div>
-          <div class="d-flex justify-content-between align-items-center">
-            {{ review.comment }}
-            <button class="btn btn-danger" @click="delRev(review)" >Delete</button>
+      </div>
+      <div class="col-8">
+        <h4>Reviews</h4>
+        <div v-for="review in props.ReviewArray" :key="review.user + review.comment">
+          <div class="card p-4 shadow-m rounded-4">
+            <div class="d-flex justify-content-between align-items-center">
+              <strong>{{ review.user }}</strong>
+              <span style="color: gold">⭐ {{ review.rating }}/10</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              {{ review.comment }}
+              <button class="btn btn-danger" @click="delRev(review)" >Delete</button>
+            </div>
           </div>
         </div>
-      </li>
-    </ul>
+      </div>
+
+      </div>
+      
+    </div>
   </div>
 </template>
 

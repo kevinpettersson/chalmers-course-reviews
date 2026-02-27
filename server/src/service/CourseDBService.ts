@@ -52,12 +52,22 @@ export class CourseDBService implements ICourseService {
         // SQLite (in-memory) dosen't have PostgreSQL specifik operator 'iLike'
         const operator = sequelize.getDialect() === 'sqlite' ? Op.like : Op.iLike;
 
+        // finds entries in the db that either match the course name or the course code.
         const courses = await CourseModel.findAll({
-            where: {
-                courseName: {
-                    [operator]: `%${searchInput}%`
-                }
-            },
+            where: { 
+                [Op.or]: [
+                    {
+                        courseName: {
+                            [operator]: `%${searchInput}%` 
+                        } 
+                    },
+                    {
+                        courseCode: {
+                            [operator]: `%${searchInput}%`
+                        }
+                    }
+                ] 
+            }
         });
 
         // map the CourseModel instances from the DB to a Course object.

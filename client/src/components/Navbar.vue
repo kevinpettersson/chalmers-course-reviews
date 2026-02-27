@@ -70,7 +70,7 @@ export default {
 
 <template>
 
-    <nav class="navbar bg-body-tertiary">
+    <nav class="navbar border-bottom">
         <div class="container-fluid">
            <!-- <a href="index.html" class="navbar-brand">Project Group 4</a>-->
             <p class="navbar-brand">

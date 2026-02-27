@@ -6,10 +6,8 @@ export interface Course {
     courseCode : string;
     courseName : string;
     program    : string;
-    passRate?   : number;
-    averageGrade?: number;
-    reviews: Review[];
-    avgRating?: number;
+    passRate   : number;
+    averageGrade: number;
 }
 
 //frontend usage
