@@ -71,31 +71,29 @@ export default {
 <template>
 
     <nav class="navbar border-bottom">
-        <div class="container-fluid">
+      <div class="container-fluid">
            <!-- <a href="index.html" class="navbar-brand">Project Group 4</a>-->
-            <p class="navbar-brand">
-      
-      <router-link to="/" class="text-blue-500 hover:underline">
-        Project Group 4
-      </router-link>
-    </p>
-            <form class="d-flex" role="search" @submit="handleSearch">
-        <input 
-          v-model="searchQuery"
-          class="form-control me-2" 
-          type="search" 
-          placeholder="Search" 
-          aria-label="Search"
-          :disabled="isSearching"
-        />
-        <button 
-          class="btn btn-outline-success" 
-          type="submit"
-          :disabled="isSearching"
-        >
+          <router-link to="/" class="navbar-brand mb-0 h1">
+            Home
+          </router-link>
+
+        <form class="d-flex" role="search" @submit="handleSearch">
+          <input 
+            v-model="searchQuery"
+            class="form-control me-2" 
+            type="search" 
+            placeholder="Search" 
+            aria-label="Search"
+            :disabled="isSearching"
+          />
+          <button 
+            class="btn btn-outline-primary" 
+            type="submit"
+            :disabled="isSearching"
+          >
           {{ isSearching ? 'Searching...' : 'Search' }}
-        </button>
-      </form>
+          </button>
+        </form>
 
        <!-- Search Results Dropdown -->
         <div 
@@ -124,13 +122,12 @@ export default {
             Close
           </button>
         </div>
-      
-
-            <p class="d-flex"><router-link to="/login" class="text-blue-500 hover:underline">
-        login
-      </router-link>
-    </p>
+        <div class="d-flex">
+          <router-link to="/login" class="btn btn-outline-primary">
+            Login
+          </router-link>
         </div>
+      </div>
     </nav>
 </template>
 
