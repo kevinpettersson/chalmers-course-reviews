@@ -1,6 +1,12 @@
 # Software Design Document - TimeBridge
 
-## Table of Contents
+## Group 4
+Simon Johansson - @josi \
+Kevin Petterson - @kevinpet \
+Felix Tan - @felixta \
+Yousef Noufal - @yousefn
+
+## Table of Contents 
 
 1. [Introduction](#introduction)
 2. [Scope](#scope)
