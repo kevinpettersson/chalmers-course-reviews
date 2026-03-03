@@ -30,10 +30,6 @@ RUN npm ci --only=production
 # (Assumes Express serves static files from 'public')
 COPY --from=client-builder /project-group-4/dist ./public
 
-# Copy server .env into the production image so dotenv can load DB_URL
-# (the server build stage already includes the server/.env file)
-COPY --from=server-builder /project-group-4/.env ./
-
 # Expose the application port
 EXPOSE 3000
 
