@@ -6,10 +6,12 @@ import "./db/review.db";
 import "./db/associations";
 import express from "express";
 
-const PORT : number = 8080;
+const PORT : number = 3000;
 
 (async () => {
-  await sequelize.sync({ alter: true, force: false });
+  await sequelize.sync({ alter: true, force: false
+
+   });
   console.log("Database synced");
 
 

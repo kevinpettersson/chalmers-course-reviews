@@ -1,6 +1,6 @@
 import axios from "axios";
-
-const API_URL = 'http://localhost:8080/course';
+const URL : string = import.meta.env.VITE_BASE_URL;
+const API_URL : string = URL + '/course';
 export interface Review{
     name : string;
     courseCode : string;

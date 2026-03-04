@@ -1,10 +1,10 @@
 import axios from "axios";
 import { type Review, type Course } from '../service/CourseService'
 import { AuthService } from "./AuthUsers";
-
-const API_URL = 'http://localhost:8080/course';
-const save_URL = API_URL+ "/saveReview";
-const delete_URL = API_URL+ "/deleteReview";
+const URL : string = import.meta.env.VITE_BASE_URL;
+const API_URL : string= URL + '/course';
+const save_URL: string = API_URL+ "/saveReview";
+const delete_URL: string = API_URL+ "/deleteReview";
 
 export interface Message{
     message: string 

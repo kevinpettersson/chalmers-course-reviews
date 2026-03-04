@@ -23,7 +23,7 @@ export class UserService {
 
     private authUsers:AuthService = AuthService.getInstance();
 
-    private addr: string = "http://localhost:8080"
+    private addr: string = import.meta.env.VITE_BASE_URL;
 
 
     //we need a singloton method for 
