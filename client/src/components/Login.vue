@@ -87,43 +87,28 @@ export default {
 
   <div v-if="loginSucc">
 
-    <h1>You are log in now</h1>
+    <h1 class="text-center mt-3">You are now logged in</h1>
 
   </div>
-  
 
-    <div id="app" class="container bg-white p-8">
-        <h2 class="text-3xl font-bold text-center mb-6">Login</h2>
-        <form>
-            <div class="mb-4">
-                <input type="email" v-model="email" 
-                       placeholder="Email" 
-                       class="form-input">
-            </div>
-            <div class="mb-4">
-                <input type="password" v-model="password"
-                       placeholder="Password" 
-                       class="form-input">
-            </div>
-          
-            <button @click.prevent="LoginIn"
-                class="w-full bg-blue-500 hover:bg-blue-600 
-                       text-white font-semibold py-2
-                       rounded-md focus:outline-none">Login
-                Up</button>
-        </form>
-        <p class="mt-4 text-sm text-center
-                  text-gray-600">New user? <router-link to="/register" class="text-blue-500 hover:underline">
-        create a new account
-      </router-link></p>
-        <p class="mt-4 text-sm text-center
-                  text-gray-600">Forget Password?<a href="#" class="text-blue-500 hover:underline">Sign in here</a></p>
-           
-                  
+  <div id="app" class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="bg-white p-4 rounded shadow" style="max-width: 400px; width: 100%;">
+      <h2 class="text-center">Login</h2>
+      <form>
+        <div class="mb-3">
+          <input type="email" v-model="email" class="form-control" placeholder="Email">
+        </div>
+        <div class="mb-3">
+          <input type="password" v-model="password" class="form-control" placeholder="Password">
+        </div>
+        <button @click.prevent="LoginIn" class="btn btn-primary w-100">Login</button>
+      </form>
+      <p class="mt-4 text-center small text-muted">
+        New user? <router-link to="/register">Create a new account</router-link>
+      </p>
     </div>
-
+  </div>
 </template>
 
 <style scoped>
-
 </style>
