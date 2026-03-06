@@ -22,9 +22,11 @@ const PORT : number = 3000;
    await userService.UserDBService.getInstance();
 
   //ENABLE THIS CODE TO FILL DATABASE
+  /*
   const { fillDatabaseService } = await import( "./service/fill.database.service");
   const courseAPIService = fillDatabaseService.getInstance();
   await courseAPIService.fillAllDemo(); 
+  */
 
 })();
 
