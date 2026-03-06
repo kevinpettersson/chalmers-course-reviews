@@ -31,8 +31,6 @@ export default {
       this.errorInformation = ""
       this.showError = false
 
-
-
       const userService = UserService.getUserServiceInstance()
       const resp = await userService.Register(this.email, this.password, this.name,)
 
@@ -78,8 +76,6 @@ export default {
         this.errorInformation = "Something bad";
 
       }
-
-
     },
     resetForm() {
       this.showError = false
@@ -89,13 +85,7 @@ export default {
       this.name = ""
     },
   },
-
-
-
-
 }
-
-
 </script>
 
 <template>
@@ -106,45 +96,35 @@ export default {
 
   </div>
 
-  <div v-if="!registeredSucc" id="app" class="container bg-white p-8">
-    <h2 class="text-3xl font-bold text-center mb-6">Sign Up</h2>
-    <form>
-      <div class="mb-4">
-        <input type="text" v-model="name" placeholder="Name" class="form-input">
-      </div>
-      <div class="mb-4">
-        <input type="email" v-model="email" placeholder="Email" class="form-input">
-      </div>
-      <div class="mb-4">
-        <input type="password" v-model="password" placeholder="Password" class="form-input">
-      </div>
+  <div v-if="!registeredSucc" id="app" class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="bg-white p-4 rounded shadow" style="max-width: 400px; width: 100%;">
+      <h2 class="text-3xl font-bold text-center m-6">Sign Up</h2>
 
-      <button @click.prevent="signUp" class="w-full bg-blue-500 hover:bg-blue-600 
-                       text-white font-semibold py-2
-                       rounded-md focus:outline-none">Sign
-        Up</button>
-      <button @click="resetForm" class="w-full bg-blue-500 hover:bg-blue-600 
-                       text-white font-semibold py-2
-                       rounded-md focus:outline-none">Reset
-      </button>
-    </form>
-    <p class="mt-4 text-sm text-center text-gray-600">
-      Already have an account?
-      <router-link to="/login" class="text-blue-500 hover:underline">
-        Log in
-      </router-link>
-    </p>
+      <form>
+        <div class="mb-3">
+          <input type="text" v-model="name" placeholder="Name" class="form-control">
+        </div>
+        <div class="mb-3">
+          <input type="email" v-model="email" placeholder="Email" class="form-control">
+        </div>
+        <div class="mb-3">
+          <input type="password" v-model="password" placeholder="Password" class="form-control">
+        </div>
+        <button @click.prevent="signUp" class="btn btn-primary w-100 mb-3">Sign Up</button>
+        <button @click="resetForm" class="btn btn-primary w-100 mb-3">Reset</button>
+      </form>
 
+      <p class="mt-4 text-center small text-muted">
+        Already have an account? <router-link to="/login">Log in</router-link>
+      </p>
+    </div>
   </div>
 
   <div v-if="registeredSucc">
-
-    <h1>Welcome user: {{ name }}</h1>
-    <!-- LOGIN PLEASE-->
-
-    <p><a href="/login" class="text-blue-500 hover:underline">Login Now</a></p>
-
-
+    <div class="d-flex flex-column justify-content-center align-items-center vh-100 text-center">
+      <h1>Account created successfully</h1>
+      <p>Redirecting you to login...</p>
+    </div>
   </div>
 
 </template>
