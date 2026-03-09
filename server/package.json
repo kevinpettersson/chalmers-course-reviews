@@ -10,7 +10,6 @@
     "test": "cross-env NODE_ENV=test vitest",
     "dev": "tsx watch src/index.ts",
     "build": "pkgroll"
-
   },
   "dependencies": {
     "cookie-parser": "^1.4.7",
@@ -20,7 +19,8 @@
     "jsonwebtoken": "^9.0.3",
     "pg": "8.18",
     "pg-hstore": "2.3",
-    "sequelize": "6.37"
+    "sequelize": "6.37",
+    "vue-awesome-paginate": "^1.2.0"
   },
   "devDependencies": {
     "@types/cors": "2.8",
@@ -35,5 +35,4 @@
     "typescript": "5.9",
     "vitest": "3.2"
   }
-  
 }

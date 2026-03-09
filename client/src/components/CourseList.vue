@@ -10,13 +10,23 @@ export default {
 
     data() {
         return {
-            courses: [] as Course[] | null
+            courses: [] as Course[] | null,
+            currentPage: 1,
+            coursesPerPage: 9
         }
     },
 
     async mounted() {
         await this.loadCourses()
     },
+
+    computed: {
+            paginatedCourse() {
+              const start = (this.currentPage - 1) * this.coursesPerPage
+              const end = start + this.coursesPerPage
+              return (this.courses ?? []).slice(start, end)
+            }
+        },
 
     methods: {
         async loadCourses() {
@@ -35,7 +45,7 @@ export default {
             } catch (err) {
                 console.log(err)
             }
-        }
+        },
     }
 }
 </script>
@@ -44,14 +54,20 @@ export default {
     <div class="container py-1" style="max-width: 1200px;">
       <div class="row g-4 justify-content-center">
         <div
-          v-for="course in courses" :key="course.courseCode" class="col-12 col-md-6 col-lg-4">
+          v-for="course in paginatedCourse" :key="course.courseCode" class="col-12 col-md-6 col-lg-4">
           <CourseCard
             :course="course"
             @click="handleGetCourse(course.courseCode)"
           />
         </div>
-  
       </div>
+
+      <vue-awesome-paginate
+          :total-items="(courses ?? []).length"
+          :items-per-page="coursesPerPage"
+          :max-pages-shown="5"
+          v-model="currentPage"
+        />
     </div>
   </template>
 
