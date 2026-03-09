@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import { type Review } from '@/service/CourseService'
 import { saveReview, deleteReview } from '@/service/ReviewService'
 import { AuthService } from '@/service/AuthUsers';
-import router from '@/router';
+
 
 
 const props = defineProps<{ ReviewArray: Review[], CourseCode: string }>()
@@ -41,7 +41,7 @@ const delRev = async (review: Review) => {
     You must be logged in to search courses.
     <router-link to="/login">Log in now</router-link>
     <button @click="showAlert = false" class="btn-close"></button>
-</div>
+  </div>
 
     <div class="container">
       <div class="row">

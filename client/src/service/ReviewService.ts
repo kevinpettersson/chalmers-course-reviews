@@ -11,6 +11,11 @@ export interface Message{
     profile_name: string
     token? : string  
 }
+/**
+ * Adds two numbers together
+ * @param {Review} review - review object 
+ * @returns {number} The sum of a and b
+ */
 
 export async function saveReview(review: Review): Promise<string | null> {
       const userToken = AuthService.getInstance()
