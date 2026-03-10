@@ -281,15 +281,10 @@ and the important aspects of the event handling of the model are:
 
 
 ## Sequence Diagrams
-
+### Save Review
+![saveReview-sequence-diagram](./docs/img/saveReview-sequence-diagram.png)
 
 ### Login
-
-
-
-### Save Review
-
-
 
 # Testing
 
