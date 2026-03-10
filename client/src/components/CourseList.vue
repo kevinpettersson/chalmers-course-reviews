@@ -1,7 +1,6 @@
 <script lang="ts">
 import { fetchCourses, getCourse, type Course } from '../service/CourseService'
 import CourseCard from './CourseCard.vue'
-import CourseDescription from './CourseDescription.vue';
 
 
 export default {
