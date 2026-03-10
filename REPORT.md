@@ -109,6 +109,97 @@ The frontend structure:
 - **Views** Here is the views the website has
 - **Components** here is the components parts that builds the views.
 
+### Component list
+
+**1. CourseCard.vue**
+- **Purpose**: Displays a summary card for a single course with basic information (code, name, average grade)
+- **Props**: 
+  - `course` (Course, required): Course object containing courseCode, courseName, and averageGrade
+- **State**: None
+- **Backend Calls**: None (receives data via props)
+
+**2. CourseList.vue**
+- **Purpose**: Main component for displaying a paginated grid of course cards and handling course navigation
+- **Props**: None
+- **State**:
+  - `courses`: Array of Course objects (initially null)
+  - `currentPage`: Current pagination page number (default: 1)
+  - `coursesPerPage`: Number of courses to display per page (default: 9)
+- **Backend Calls**:
+  - `fetchCourses()`: GET `/course/all` - Fetches all courses on component mount
+- **Child Components**: CourseCard
+
+**3. Login.vue**
+- **Purpose**: User authentication form for logging into the system
+- **Props**: 
+  None
+- **Emits**: 
+  - `change` (defined but not used)
+- **State**:
+  - `showError`: Boolean flag for error display
+  - `errorInformation`: String containing error message
+  - `loginSucc`: Boolean/string for success state
+  - `email`: User email input
+  - `password`: User password input
+- **Backend Calls**:
+  - `UserService.Login(email, password)`: POST `/auth/login` - Authenticates user and receives JWT token
+
+**4. Register.vue**
+- **Purpose**: User registration form for creating new accounts
+- **Props**: None
+- **Emits**: None
+- **State**:
+  - `registeredSucc`: Boolean indicating successful registration
+  - `showError`: Boolean flag for error display
+  - `errorInformation`: String containing error message
+  - `name`: User name input
+  - `email`: User email input
+  - `password`: User password input
+- **Backend Calls**:
+  - `UserService.Register(email, password, name)`: POST `/auth/register` - Creates new user account
+
+**5. Navbar.vue**
+- **Purpose**: Navigation bar with search functionality and login link
+- **Props**: None
+- **State**:
+  - `searchQuery`: String for search input
+  - `courses`: Array of search results
+  - `isSearching`: Boolean indicating search in progress
+  - `showResults`: Boolean controlling search results dropdown visibility
+- **Backend Calls**:
+  - `getCourseByName(searchQuery)`: GET `/course/search?q={query}` - Searches courses by name
+
+#### CoursePage Subcomponents
+
+**6. CoursePage/CourseNotFound.vue**
+- **Purpose**: 404 error page shown when a course doesn't exist
+- **Props**: None
+- **State**: None
+- **Backend Calls**: None
+
+**7. CoursePage/Description.vue**
+- **Purpose**: Displays detailed course information (code, name, program, pass rate, average grade, rating)
+- **Props**:
+  - `course` (CourseWithReviews, required): Course object with associated reviews
+- **State**: None
+- **Backend Calls**: None (receives data via props)
+
+**8. CoursePage/Review.vue**
+- **Purpose**: Displays course reviews and provides interface for adding/deleting reviews
+- **Props**:
+  - `ReviewArray` (Review[], required): Array of review objects
+  - `CourseCode` (string, required): Course code for the review
+- **Emits**:
+  - `refresh`: Emitted after adding or deleting a review to trigger parent refresh
+- **State**:
+  - `loginAlert`: Boolean for showing login warning
+  - `failAlert`: Boolean for showing error alert
+- **Backend Calls**:
+  - `saveReview(newReview)`: POST `/course/saveReview` - Saves a new review (requires JWT authentication)
+  - `deleteReview(review)`: DELETE `/course/deleteReview` - Deletes a review (requires JWT authentication)
+
+
+
 For more detail, a representation of the model is shown below:
 
 ![model](.png)
