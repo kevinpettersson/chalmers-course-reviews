@@ -7,6 +7,8 @@ export class AuthService {
     // reactive state
     private token = ref<string | null>(null);
     public isAuthenticated = ref(false);
+    
+    public id = ref<string | null>("");
 
     private constructor() {}
 
@@ -21,6 +23,10 @@ export class AuthService {
     public setToken(newToken: string) {
         this.token.value = newToken;
         this.isAuthenticated.value = true;
+    }
+    public setId(id: string) {
+        this.id.value = id;
+        
     }
 
     // GET TOKEN

@@ -97,8 +97,8 @@ export class CourseDBService implements ICourseService {
 
         if (!course) return undefined;
 
-
         const reviews: Array<{
+            //userId : string 
             name: string;
             courseCode: string;
             rating: number;
@@ -108,8 +108,10 @@ export class CourseDBService implements ICourseService {
 
         for (const r of course.reviews ?? []) {
             const name = await UserDBService.getInstance().getNameById(r.user_id);
+            const userId = r.user_id ?? "";
 
             reviews.push({
+                userId: userId, 
                 name,
                 courseCode: course.courseCode,
                 rating: r.rating,

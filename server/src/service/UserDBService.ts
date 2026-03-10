@@ -52,22 +52,21 @@ export class UserDBService implements IUserService {
     }
   }
 
+
   /**
     * Authenticate a user and return a token string on success.
     *
     * @param userBody - object with { email, password }
     * @returns LOGIN_USER_RESULT enum on validation/error, or an auth token string on success.
     */
-  async loginUser(userBody: UserBody): Promise<LOGIN_USER_RESULT | string> {
+  async loginUser(userBody: UserBody): Promise<LOGIN_USER_RESULT | string > {
     const { email, password, } = userBody
 
     try {
       const user = await UserModel.findOne({ where: { email: email } })
-
-       if (!user) {
+      if (!user) {
         return LOGIN_USER_RESULT.NO_SUCH_USER
       }
-
       if (!this.emailVerifier(email)) {
         return LOGIN_USER_RESULT.INVALID_INPUT
       }
@@ -79,12 +78,12 @@ export class UserDBService implements IUserService {
         return LOGIN_USER_RESULT.NO_SUCH_USER
       }
 
-       return generateToken({ payload: user.id, });
+      console.log("sds")
+
+      return generateToken({ payload: user.id, });
     }
-    catch (e) {
-
+    catch (e: any) {
       return LOGIN_USER_RESULT.DB_FAIL
-
     }
 
   }

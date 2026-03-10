@@ -9,15 +9,18 @@ import { AuthService } from '@/service/AuthUsers';
 const props = defineProps<{ ReviewArray: Review[], CourseCode: string }>()
 const emit = defineEmits(['refresh'])
 const newReview = ref<Review>({
+    id : "",
     name : "",
     courseCode : props.CourseCode,
     rating : 0,
     comment : ""
 })
 
+const auth = AuthService.getInstance()
+
 const showAlert = ref(false)
 const submit = async () => {
-  if (!AuthService.getInstance().isAuthenticated.value) {
+  if (!auth.isAuthenticated.value) {
     // User not logged in → redirect to login page
     showAlert.value = true
     //router.push('/login')
@@ -38,7 +41,7 @@ const delRev = async (review: Review) => {
 <template>
   <div>
     <div v-if="showAlert" class="alert alert-warning alert-dismissible fade show" role="alert">
-    You must be logged in to search courses.
+    You must be logged in to add a review.
     <router-link to="/login">Log in now</router-link>
     <button @click="showAlert = false" class="btn-close"></button>
   </div>
@@ -63,7 +66,9 @@ const delRev = async (review: Review) => {
             </div>
             <div class="d-flex justify-content-between align-items-center">
               {{ review.comment }}
-              <button class="btn btn-danger" @click="delRev(review)" >Delete</button>
+               <div v-if="review.id === auth.id.value">
+                <button class="btn btn-danger" @click="delRev(review)" >Delete</button>
+               </div>
             </div>
           </div>
         </div>

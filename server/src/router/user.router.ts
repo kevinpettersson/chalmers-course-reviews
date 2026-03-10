@@ -4,9 +4,9 @@ import { Message, RegisterBody, UserBody } from "../model/users.interface";
 import { LOGIN_USER_RESULT } from "../service/user.enum";
 import { IUserService } from "../service/interfaces/IUserService";
 import { UserDBService } from "../service/UserDBService";
+import { getUserIdFromToken } from "../service/auth.service";
 
-
-const usersService:IUserService = UserDBService.getInstance();
+const usersService: IUserService = UserDBService.getInstance();
 export const userRouter = express.Router();
 
 
@@ -27,14 +27,14 @@ userRouter.post("/register", async (
         if (servicRegisterResponse === REGISTER_USER_RESULT.DB_UNABLE_TO_REGISTER) {
             res.status(409).send({
                 message: "CREDENTIALS_ARE_TAKEN",
-               
+
             })
         }
 
         if (servicRegisterResponse == REGISTER_USER_RESULT.SUCC) {
             res.status(201).send({
                 message: "succ",
-               
+
             })
         }
 
@@ -57,7 +57,6 @@ userRouter.post("/login", async (
         if (servicLoginResponse === LOGIN_USER_RESULT.INVALID_INPUT) {
             res.status(403).send({
                 message: "INVALID_INPUT",
-
             })
         }
         // 404 Not Found In an API, this can also mean that the endpoint is valid but the resource itself does not exist. 
@@ -67,19 +66,20 @@ userRouter.post("/login", async (
             })
         }
 
-        if(servicLoginResponse === LOGIN_USER_RESULT.DB_FAIL){
-        res.status(500).send({
-            message: "DB_FAIL",
-        })
-
-    }
+        if (servicLoginResponse === LOGIN_USER_RESULT.DB_FAIL) {
+            res.status(500).send({
+                message: "DB_FAIL",
+            })
+        }
 
         if (typeof servicLoginResponse === "string") {
             res.status(200).send({
                 message: "succ",
+                id: getUserIdFromToken(servicLoginResponse),
                 token: servicLoginResponse
             })
         }
+        
     }
     catch (e: any) {
         res.status(500).send({

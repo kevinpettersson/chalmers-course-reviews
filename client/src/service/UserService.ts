@@ -53,6 +53,7 @@ export class UserService {
             const message = response.data.message;
            
             const token = response.data.token;
+            const id = response.data.id;
 
             if (message !== "succ" || token === "") {
                 //error with the server
@@ -60,6 +61,7 @@ export class UserService {
             }
 
             this.authUsers.setToken(token)
+            this.authUsers.setId(id)
 
             return ResponseType.SUCC
 

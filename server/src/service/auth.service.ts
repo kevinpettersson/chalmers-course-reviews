@@ -22,6 +22,16 @@ export function verifyToken(token: string): Record<string, any> {
   return jwt.verify(token, secret) as Record<string, any>;
 }
 
+export function getUserIdFromToken(token: string): string | null {
+  try {
+    const decoded = jwt.verify(token, secret) as { payload: string };
+    return decoded.payload;
+
+  } catch (err) {
+    return null;
+  }
+}
+
 export function authenticateToken(req: Request, res: Response, next: NextFunction) {
   const authHeader = req.headers['authorization'];
   const token = authHeader && authHeader.split(' ')[1];
