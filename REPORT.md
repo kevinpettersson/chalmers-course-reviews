@@ -12,6 +12,9 @@ Yousef Noufal - @yousefn
 2. [Scope](#scope)
 3. [Definitions](#definitions)
 4. [References](#references)
+
+5. [User manual](#user-manual)
+
 5. [Overview](#overview)
 6. [Design](#design)
 7. [Sequence Diagrams](#sequence-diagrams)
@@ -33,6 +36,15 @@ Our idea is essentially a forum where students can post reviews about courses of
 
 - [Bootstrap CSS](https://getbootstrap.com/docs/5.3/getting-started/introduction/)
 
+## User manual
+This are the steps you need to take to install the project
+### frontend
+npm install 
+### backend 
+npm install 
+.env with JWT token and db string 
+### database  
+
 ## Overview
 
 *NAME* is built using a MVC architecture and is divided into three main components: the backend server, the frontend client, and the database.
@@ -43,15 +55,16 @@ Our idea is essentially a forum where students can post reviews about courses of
 
 The backend server is built using TypeScript, with the following dependencies:
 - Express.js, which is a web framwork in Node.js for building API and web applications. This make it easier for us to handle HTTP requests/respones 
-- jsonwebtoken, we have implemented a secuirty layer that are based on tokens. This library helps with generating the token and verification of it aslo. 
-- sequelize, to establish the connection to the db and run querys 
+- Jsonwebtoken, we have implemented a secuirty layer that are based on tokens. This library helps with generating the token and verification of it aslo. 
+- Sequelize, to establish the connection to the db and run querys 
 
 ### Frontend Client 
 
-The frontend client is built using Vue.js, with the following dependencies:
-- Bootstrap CSS: for styling the components.
--axios
--router
+The frontend client is developed using Vue.js and relies on the following dependencies:
+
+- Bootstrap CSS – used for styling and designing the user interface components.
+- Axios – used to send HTTP requests to the backend.
+- Vue Router – used to define application routes and manage navigation history within the website.
 
 ### Database 
 
