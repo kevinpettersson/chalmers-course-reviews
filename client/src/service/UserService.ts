@@ -63,6 +63,8 @@ export class UserService {
             this.authUsers.setToken(token)
             this.authUsers.setId(id)
 
+            console.log(id)
+
             return ResponseType.SUCC
 
         }

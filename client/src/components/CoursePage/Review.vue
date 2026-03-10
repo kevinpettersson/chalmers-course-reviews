@@ -9,7 +9,7 @@ import { AuthService } from '@/service/AuthUsers';
 const props = defineProps<{ ReviewArray: Review[], CourseCode: string }>()
 const emit = defineEmits(['refresh'])
 const newReview = ref<Review>({
-    id : "",
+    userId : "",
     name : "",
     courseCode : props.CourseCode,
     rating : 0,
@@ -66,7 +66,8 @@ const delRev = async (review: Review) => {
             </div>
             <div class="d-flex justify-content-between align-items-center">
               {{ review.comment }}
-               <div v-if="review.id === auth.id.value">
+             here: {{ review.userId }}
+               <div v-if="review.userId === auth.id.value">
                 <button class="btn btn-danger" @click="delRev(review)" >Delete</button>
                </div>
             </div>

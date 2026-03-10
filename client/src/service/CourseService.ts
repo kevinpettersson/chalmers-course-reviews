@@ -2,8 +2,7 @@ import axios from "axios";
 const URL : string = import.meta.env.VITE_BASE_URL;
 const API_URL : string = URL + '/course';
 export interface Review{
-    id? : string 
-    
+    userId : string 
     name : string;
     courseCode : string;
     rating : number;
