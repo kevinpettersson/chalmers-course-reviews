@@ -9,10 +9,9 @@ Yousef Noufal - @yousefn
 ## Table of Contents 
 
 1. [Introduction](#introduction)
-2. [Scope](#scope)
-3. [Definitions](#definitions)
-4. [References](#references)
-5. [User manual](#user-manual)
+2. [Definitions](#definitions)
+3. [References](#references)
+4. [User manual](#user-manual)
 5. [Overview](#overview)
 6. [Design](#design)
 7. [Sequence Diagrams](#sequence-diagrams)
@@ -23,9 +22,6 @@ Students are constantly searching for courses to take, and many of us look up in
 
 Our idea is essentially a forum where students can post reviews about courses offered on campus. These reviews would be connected to specific courses, allowing other students to read about previous experiences before deciding whether to take the course.
 
-## Scope
-
-
 ## Definitions
 
 - **API**: Application Programming Interface, a set of rules and protocols for building and interacting with software applications.
@@ -34,40 +30,44 @@ Our idea is essentially a forum where students can post reviews about courses of
 
 - [Bootstrap CSS](https://getbootstrap.com/docs/5.3/getting-started/introduction/)
 - [Axios](https://v2.vuejs.org/v2/cookbook/using-axios-to-consume-apis.html?redirect=true) 
+- [Sequelize](https://sequelize.org/docs/v6/getting-started/)
+- [Vitest](https://vitest.dev/guide/)
+- [Express](https://expressjs.com/en/guide/routing.html)
 
 
 ## User manual
-This are the steps you need to take to install the project
-### database 
-Is running in a contain with a databse 
-### frontend
-- cd frontend 
-- npm install 
-- npm run dev 
-### backend 
-add .env with JWT token and db string with this format, 
-DB_URL=postgres://postgres@localhost:5432/mydb
-JWT_SECRET=674a103e12371fb38bc90a91e2e0e229
-- npm install 
-- npm run dev 
+This are the steps you need to take to install and run the project.
+### Database 
+Is running in a container with a database 
+### Running the frontend client
+```bash
+cd project-group-4/client
+npm install 
+npm run dev 
+```
 
-Its possible to run the project in a docker contain, to do that follow the guider here ...-> link 
-[Guide](./README.md)
+### Running the backend server
+Add a .env file to the server folder and add the following secrets with this format: 
+`DB_URL=postgres://postgres@localhost:5432/mydb`
+`JWT_SECRET=674a103e12371fb38bc90a91e2e0e229` 
+
+```bash
+cd project-group-4/server
+npm install 
+npm run dev 
+```
  
-
-
 ## Responsibilities 
-We have worked on deferent parts of the code, but some people had more focus on some topic more than other and here is some repsonbile part 
-Simon Johansson - 
-Kevin Petterson - 
-Felix Tan - 
-Yousef Noufal - was reposnbile login and register part, worked on both api endpoint on the backend, database model refactor and even on the frontend part   
+We have worked on different parts of the code, but some people had more focus on some topic more than other and here is some responsible part 
+* Simon Johansson - 
+* Kevin Petterson - 
+* Felix Tan - 
+* Yousef Noufal - was reposnbile login and register part, worked on both api endpoint on the backend, database model refactor and even on the frontend part   
 
 ## Overview
 
-*NAME* is built using a MVC architecture and is divided into three main components: the backend server, the frontend client, and the database.
+The web application is built using a MVC architecture and is divided into three main components: backend server, frontend client, and the database.
 
-![overview](.png)
 
 ### Backend Server
 
@@ -86,16 +86,18 @@ The frontend client is developed using Vue.js and relies on the following depend
 
 ### Database 
 
-PostgreSQL is used as the database to store user data, including 
+PostgreSQL is used as the database to store user data, including ... sequelize....
 
 ### Deployment
 
-We dockerize the backend and frontend, then use Docker Compose to combine the two services. This allows us to deploy the application as a single unit, making it easier to manage and scale.
+We dockerize the backend and frontend....
 
-The image is stored on GitLab Container Registry, and we use GitLab CI/CD to automate the deployment on render.com, a cloud platform for hosting applications.
+# Design
 
-## Design
+The system follows a Model–View–Controller (MVC) inspired architecture.
+The Vue frontend acts as the View, the Express route handlers act as Controllers, and the Sequelize models represent the Model layer interacting with the PostgreSQL database.
 
+<<<<<<< HEAD
 The backend structure:
 
 - **Router**: Handles incoming HTTP requests and delegates the processing to the service layer.
@@ -207,30 +209,23 @@ For more detail, a representation of the model is shown below:
 and the important aspects of the event handling of the model are:
 
 ![event](.png)
+=======
+## Component Diagram
+![component-diagram](./docs/img/component-diagram.png)
+>>>>>>> a0cad1f (ADD component diagram and fixing some text in the report.)
 
 
-# Sequence Diagrams
+## Sequence Diagrams
 
-The MVP of TB is the ability to .... The sequence diagrams below illustrates this process.
 
-## Register
+### Login
 
-The user ...
 
-![upload-calendar](.png)
 
-## Login
+### Save Review
 
-The user ...
 
-![edit-calendar](.png)
-
-## Save Review
-
-The user ...
-
-![export-calendar](.png)
 
 # Testing
 
-We use vitest for unit testing, and Postman for manual testing. You can find the test cases in the `test` directory of the backend application.
+We use vitest for unit testing, and Postman for manual testing. You can find the test cases in the `test` folder at `./server/test`. The frontend tests can be found at `./client/src/__tests__`
