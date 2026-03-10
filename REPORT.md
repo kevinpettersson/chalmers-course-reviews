@@ -264,28 +264,20 @@ Request body: `{ token, courseCode }`
 External API we’ll use can be found here:  
 https://github.com/Fysikteknologsektionen/chalmers-course-stats/blob/main/API.md  
 
-We will use this API to fill our database with courses later and maybe have an auto fetch every 2 months or so.
+We will use this API to initially fill our database with courses later and maybe have an auto fetch every 2 months or so.
 
 ---
-
-
-For more detail, a representation of the model is shown below:
-
-![model](.png)
-
-and the important aspects of the event handling of the model are:
-
-![event](.png)
 ## Component Diagram
 ![component-diagram](./docs/img/component-diagram.png)
 
 
 ## Sequence Diagrams
+The sequence diagrams illustrate the flow of interactions between the user, frontend, and backend. They provide an intuitive overview of how the system handles key operations such as saving a review and logging in, including authentication and data persistence.
 ### Save Review
 ![saveReview-sequence-diagram](./docs/img/saveReview-sequence-diagram.png)
 
 ### Login
-
+![login-sequence-diagram](./docs/img/login-sequence-diagram.png)
 # Testing
 
-We use vitest for unit testing, and Postman for manual testing. You can find the test cases in the `test` folder at `./server/test`. The frontend tests can be found at `./client/src/__tests__`
+We use vitest for unit testing, and Postman for manual testing. The test cases for the backend can be found at `./server/test`. The frontend tests can be found at `./client/src/__tests__`.
