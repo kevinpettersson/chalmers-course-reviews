@@ -289,3 +289,9 @@ and the important aspects of the event handling of the model are:
 # Testing
 
 We use vitest for unit testing, and Postman for manual testing. You can find the test cases in the `test` folder at `./server/test`. The frontend tests can be found at `./client/src/__tests__`
+
+# Responsibilities
+Yousef -
+Felix -
+Kevin -
+Simon -
