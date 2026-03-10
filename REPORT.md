@@ -18,7 +18,9 @@ Yousef Noufal - @yousefn
 8. [Testing](#testing)
 
 ## Introduction
+Students are constantly searching for courses to take, and many of us look up information about courses before enrolling in them. However, it can sometimes be difficult to find feedback from students who have previously taken a course. Another related issue is that students often want to know how many students have passed a course in the past. Although this information already exists, we have integrated it into our solution to make it easier to access and use.
 
+Our idea is essentially a forum where students can post reviews about courses offered on campus. These reviews would be connected to specific courses, allowing other students to read about previous experiences before deciding whether to take the course.
 
 ## Scope
 
@@ -40,14 +42,16 @@ Yousef Noufal - @yousefn
 ### Backend Server
 
 The backend server is built using TypeScript, with the following dependencies:
-- Spring Web: for building RESTful web services.
-- Spring Data MongoDB: for interacting with MongoDB.
-- Jackson: for JSON serialization and deserialization.
+- Express.js, which is a web framwork in Node.js for building API and web applications. This make it easier for us to handle HTTP requests/respones 
+- jsonwebtoken, we have implemented a secuirty layer that are based on tokens. This library helps with generating the token and verification of it aslo. 
+- sequelize, to establish the connection to the db and run querys 
 
 ### Frontend Client 
 
 The frontend client is built using Vue.js, with the following dependencies:
 - Bootstrap CSS: for styling the components.
+-axios
+-router
 
 ### Database 
 

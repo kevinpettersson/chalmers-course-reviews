@@ -1,5 +1,5 @@
 import axios from "axios";
-import { type Review, type Course } from '../service/CourseService'
+import { type Review, } from '../service/CourseService'
 import { AuthService } from "./AuthUsers";
 const URL : string = import.meta.env.VITE_BASE_URL;
 const API_URL : string= URL + '/course';
