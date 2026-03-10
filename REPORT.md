@@ -199,7 +199,75 @@ The frontend structure:
 - **Backend Calls**:
   - `saveReview(newReview)`: POST `/course/saveReview` - Saves a new review (requires JWT authentication)
   - `deleteReview(review)`: DELETE `/course/deleteReview` - Deletes a review (requires JWT authentication)
+### API specification
 
+#### Users
+
+**POST** `/auth/register` – register a user  
+Request body: `{ email, password, name }`
+
+- `200 OK` – Response body `{ msg }`
+- `400 Unauthorized` – Response body `{ msg }` // wrong format
+- `400 Unauthorized` – Response body `{ msg }` // wrong format
+- `400 Unauthorized` – Response body `{ msg }` // wrong format
+- `409 Unauthorized` – Response body `{ msg }` // conflict
+- `500 Unauthorized` – Response body `{ msg }` // server error
+
+**POST** `/auth/login` – login a user  
+Request body: `{ email, password }`
+
+- `200 OK` – Response body `{ token, msg }`
+- `403 Unauthorized` – Response body `{ msg }` // wrong format
+- `403 Unauthorized` – Response body `{ msg }` // wrong format
+- `401 Unauthorized` – Response body `{ msg }` // login failed
+- `500 Unauthorized` – Response body `{ msg }` // server error
+
+---
+
+#### Without login
+
+##### Courses
+
+**GET** `/course/all` – get all courses  
+Request body: `{}` // no login needed
+
+- `200 OK` – Response body `{ course: id, info: {} }`
+- `Error` – Response body `{ msg }`
+
+---
+
+#### With login
+
+##### Course
+
+**GET** `/course/[courseCode]` – get reviews for a course
+
+- `200 OK` – Response body `{ msg }`
+
+**POST** `/course/[courseCode]/review` – submit or edit a review  
+Request body: `{ token, reviewBody }`
+
+- `200 OK` – Response body `{ msg }`
+- `404 Not Found` – Response body `{ msg }` // course not found
+- `500 Internal Server Error` – Response body `{ msg }` // server error
+
+**DELETE** `/course/[courseCode]/review` – delete a review  
+Request body: `{ token, courseCode }`
+
+- `200 OK` – Response body `{ msg }`
+- `404 Not Found` – Response body `{ msg }` // course not found
+- `404 Not Found` – Response body `{ msg }` // existing review not found
+- `500 Internal Server Error` – Response body `{ msg }` // server error
+
+---
+
+
+External API we’ll use can be found here:  
+https://github.com/Fysikteknologsektionen/chalmers-course-stats/blob/main/API.md  
+
+We will use this API to fill our database with courses later and maybe have an auto fetch every 2 months or so.
+
+---
 
 
 For more detail, a representation of the model is shown below:
