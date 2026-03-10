@@ -12,9 +12,7 @@ Yousef Noufal - @yousefn
 2. [Scope](#scope)
 3. [Definitions](#definitions)
 4. [References](#references)
-
 5. [User manual](#user-manual)
-
 5. [Overview](#overview)
 6. [Design](#design)
 7. [Sequence Diagrams](#sequence-diagrams)
@@ -35,15 +33,35 @@ Our idea is essentially a forum where students can post reviews about courses of
 ## References
 
 - [Bootstrap CSS](https://getbootstrap.com/docs/5.3/getting-started/introduction/)
+- [Axios](https://v2.vuejs.org/v2/cookbook/using-axios-to-consume-apis.html?redirect=true) 
+
 
 ## User manual
 This are the steps you need to take to install the project
+### database 
+Is running in a contain with a databse 
 ### frontend
-npm install 
+- cd frontend 
+- npm install 
+- npm run dev 
 ### backend 
-npm install 
-.env with JWT token and db string 
-### database  
+add .env with JWT token and db string with this format, 
+DB_URL=postgres://postgres@localhost:5432/mydb
+JWT_SECRET=674a103e12371fb38bc90a91e2e0e229
+- npm install 
+- npm run dev 
+
+Its possible to run the project in a docker contain, to do that follow the guider here ...-> link 
+[Guide](./README.md)
+ 
+
+
+## Responsibilities 
+We have worked on deferent parts of the code, but some people had more focus on some topic more than other and here is some repsonbile part 
+Simon Johansson - 
+Kevin Petterson - 
+Felix Tan - 
+Yousef Noufal - was reposnbile login and register part, worked on both api endpoint on the backend, database model refactor and even on the frontend part   
 
 ## Overview
 
