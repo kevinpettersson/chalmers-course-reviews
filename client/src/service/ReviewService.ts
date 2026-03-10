@@ -19,10 +19,8 @@ export interface Message{
 
 export async function saveReview(review: Review): Promise<string | null> {
       const userToken = AuthService.getInstance()
-
       const token = userToken.getToken()
 
-      //const token = localStorage.getItem("token");
         if (!token) {
         throw new Error("No authentication token found.");
     }
@@ -33,11 +31,14 @@ try {
             }
         });
         return response.data.message;
+        
     } catch (err: any) {
           if (err.response) {
             console.error('Server error:', err.response.data);
+            return err.response.data 
         } else if (err.request) {
             console.error('No response received', err.request);
+            return err.request.data
         } else {
             console.error('Error', err.message);
         }
