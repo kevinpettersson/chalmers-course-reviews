@@ -96,11 +96,18 @@ The image is stored on GitLab Container Registry, and we use GitLab CI/CD to aut
 
 ## Design
 
-The dasdasd backend revoles around the following components:
+The backend structure:
 
 - **Router**: Handles incoming HTTP requests and delegates the processing to the service layer.
 - **Model**: Represents the data structure of the application. Here we add features like etc.
 - **Repository**: Interacts with the MongoDB database to store and retrieve calendar data.
+
+The frontend structure:
+
+- **Service**: Handelse communication between backend and frontend.
+- **Router**: Handles vue routing on the frontend.
+- **Views** Here is the views the website has
+- **Components** here is the components parts that builds the views.
 
 For more detail, a representation of the model is shown below:
 
