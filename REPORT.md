@@ -97,7 +97,6 @@ We dockerize the backend and frontend....
 The system follows a Model–View–Controller (MVC) inspired architecture.
 The Vue frontend acts as the View, the Express route handlers act as Controllers, and the Sequelize models represent the Model layer interacting with the PostgreSQL database.
 
-<<<<<<< HEAD
 The backend structure:
 
 - **Router**: Handles incoming HTTP requests and delegates the processing to the service layer.
@@ -277,10 +276,8 @@ For more detail, a representation of the model is shown below:
 and the important aspects of the event handling of the model are:
 
 ![event](.png)
-=======
 ## Component Diagram
 ![component-diagram](./docs/img/component-diagram.png)
->>>>>>> a0cad1f (ADD component diagram and fixing some text in the report.)
 
 
 ## Sequence Diagrams
