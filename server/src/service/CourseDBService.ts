@@ -98,7 +98,7 @@ export class CourseDBService implements ICourseService {
         if (!course) return undefined;
 
         const reviews: Array<{
-            //userId : string 
+            userId : string 
             name: string;
             courseCode: string;
             rating: number;
