@@ -274,8 +274,7 @@ We will use this API to initially fill our database with courses later and maybe
 ![component-diagram](./img/db-schema.png)
 
 ## Component Diagram
-![component-diagram](./img/component-diagram.png)
-
+![component-diagram](./docs/img/component-diagram.png)
 
 
 ## Sequence Diagrams
