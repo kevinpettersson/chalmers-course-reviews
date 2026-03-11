@@ -269,16 +269,16 @@ We will use this API to initially fill our database with courses later and maybe
 
 ---
 ## Component Diagram
-![component-diagram](./docs/img/component-diagram.png)
+![component-diagram](./img/component-diagram.png)
 
 
 ## Sequence Diagrams
 The sequence diagrams illustrate the flow of interactions between the user, frontend, and backend. They provide an intuitive overview of how the system handles key operations such as saving a review and logging in, including authentication and data persistence.
 ### Save Review
-![saveReview-sequence-diagram](./docs/img/saveReview-sequence-diagram.png)
+![saveReview-sequence-diagram](./img/saveReview-sequence-diagram.png)
 
 ### Login
-![login-sequence-diagram](./docs/img/login-sequence-diagram.png)
+![login-sequence-diagram](./img/login-sequence-diagram.png)
 # Testing
 
 We use vitest for unit testing, and Postman for manual testing. The test cases for the backend can be found at `./server/test`. The frontend tests can be found at `./client/src/__tests__`.
