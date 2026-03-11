@@ -52,18 +52,9 @@ export default {
           }, 3000);
           break;
 
-        case ResponseType.SERVER_ERROR:
-        case ResponseType.INVALID_EMAIL:
-        case ResponseType.INVALID_PASSWORD:
-        case ResponseType.CREDENTIALS_ARE_TAKEN:
-        case ResponseType.INVALID_INPUT:
-          this.showError = true;
-          this.errorInformation = errorMap[resp];
-          break;
-
         default:
           this.showError = true;
-          this.errorInformation = "Unexpected error";
+          this.errorInformation = errorMap[resp] || "Unexpected error";
       }
     },
     resetForm() {

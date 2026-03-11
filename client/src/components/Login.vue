@@ -1,5 +1,3 @@
-
-
 <script>
 import router from '@/router';
 import { UserService } from '../service/UserService';
@@ -30,38 +28,28 @@ export default {
       
       const userService = UserService.getUserServiceInstance()
       const resp = await userService.Login(this.email, this.password)
+      
+      const errorMap = {
+        [ResponseType.INVALID_INPUT]: "INVALID_INPUT",
+        [ResponseType.BAD_CREDENTIALS]:  "Wrong username or password",
+        [ResponseType.SERVER_ERROR]: "SERVER_ERROR"
+      };
 
-       if (resp === ResponseType.SUCC) {
-        this.loginSucc = "LoginSucc"
+      switch (resp) {
+        case ResponseType.SUCC:
+          this.loginSucc = "LoginSucc"
 
-        setTimeout(() => {
-          router.push('/');
-        }, 3000);
+          setTimeout(() => {
+            router.push('/');
+          }, 3000);
+          this.email = "" 
+          this.password = ""
+          break;
 
-        this.email = "" 
-        this.password = ""
-       
-        return
-       }
-
-       if(resp === ResponseType.BAD_CREDENTIALS){
-        this.showError = true
-        this.errorInformation = "Wrong password or username"
-        return
-       }
-        if (resp === ResponseType.INVALID_INPUT) {
-        //show error
-        this.showError = true;
-        this.errorInformation = "INVALID_INPUT"
-        return
-      }
-
-      if(resp === ResponseType.SERVER_ERROR){
-        this.showError = true
-        this.errorInformation = "SERVER_ERROR"
-        return
-       }
-
+        default:
+          this.showError = true;
+          this.errorInformation = errorMap[resp] || "Unexpected error";
+      };
     },
     resetForm(){
     this.showError = false
@@ -73,15 +61,14 @@ export default {
   },
 }
 
-
 </script>
 
 <template>
 
   <div v-if="showError">
-
-    <h1>Error: {{ errorInformation }}</h1>
-
+    <div class="d-flex flex-column justify-content-center align-items-center vh-100 text-center">
+      <h1>Error: {{ errorInformation }}</h1>
+    </div>
   </div>
 
   <div v-if="loginSucc">
