@@ -15,12 +15,10 @@ defineProps<{ course: CourseWithReviews }>()
         <h4 class="card-subtitle text-body-secondary mb-1">{{ course.program }}</h4>
       </div>
       
-      <!-- Top row: avgRating on left, courseCode on right -->
       <div class="d-flex ">
         <h4 class="card-subtitle text-body-secondary mb-0">{{ course.courseCode }}</h4>
       </div>
 
-      <!-- Pass rate and program side by side -->
       <div class="mt-3 d-flex justify-content-between border-top pt-2">
         <p class="mt-3">Pass rate: {{ course.passRate }}</p>
         <p class="mt-3">Average grade: {{ course.averageGrade }}</p>
