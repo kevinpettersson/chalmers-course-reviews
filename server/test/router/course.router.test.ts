@@ -10,16 +10,17 @@ import { CourseModel } from "../../src/db/course.db.ts";
 const courseService: ICourseService = CourseDBService.getInstance();
 
 let token = "";
+let userId = "";
 
 const review: Review = {
   courseCode: "TEST123",
-  user: "user1@email.com",
+  userId: "user1@email.com",
   rating: 0,
   comment: "Bad"
 };
 const reviewWrong: Review = {
   courseCode: "BAD123",       // course dosen't exist in db
-  user: "user1@gmail.com",
+  userId: "user1@gmail.com",
   rating: 1,
   comment: "Bad"
 };
@@ -48,6 +49,7 @@ beforeEach(async () => {
 
   expect(loginRequest.statusCode).toBe(200);
   token = loginRequest.body.token;
+  userId = loginRequest.body.id;
 });
 
 // GET COURSE/COURSES API TEST
@@ -109,6 +111,8 @@ test("Delete a review for a course that exists", async () => {
       passRate: 75,
       averageGrade: 3.5
   });
+
+  const review: Review = { courseCode: "TEST123", userId, rating: 0, comment: "Bad" };
 
   const saveRes = await request(app)
     .post("/course/saveReview")
