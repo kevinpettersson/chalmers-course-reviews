@@ -47,6 +47,13 @@ export class CourseDBService implements ICourseService {
 
     }
 
+    /**
+     * Searches the database for courses whose name or course code 
+     * partially matches the search string.
+     * 
+     * @param searchInput The search string used to match course names and course codes.
+     * @returns An array of courses that matches the search string.
+     */
     async searchCourseByName(searchInput: string): Promise<CourseForFrontend[]> {
         // this is needed for the tests to work
         // SQLite (in-memory) dosen't have PostgreSQL specifik operator 'iLike'
@@ -81,6 +88,12 @@ export class CourseDBService implements ICourseService {
         }));
     }
 
+    /**
+     * Retrieves a course by its course code.
+     * 
+     * @param courseCode - The course code string used to identify a course.
+     * @returns A course object togheter with its associated reviews.
+     */
     async getCourseByCode(courseCode: string): Promise<CourseForFrontend | undefined> {
         const course = await CourseModel.findOne({
             where: { courseCode: `${courseCode}` },
@@ -131,6 +144,11 @@ export class CourseDBService implements ICourseService {
         };
     }
 
+    /**
+     * Retrieves all available courses.
+     * 
+     * @returns An array of all available courses togheter with its associated reviews.
+     */
     async getAvailableCourses(): Promise<CourseForFrontend[]> {
         const courses = await CourseModel.findAll({
             include: [{ model: ReviewModel, as: 'reviews' }]
@@ -147,6 +165,15 @@ export class CourseDBService implements ICourseService {
         }));
     }
 
+    /**
+     * Saves a review for a course.
+     * 
+     * If the user has already submitted a review for the course, the existing
+     * review is updated. Otherwise, a new review is created.
+     * 
+     * @param review - The review object to be stored or updated in the database.
+     * @returns A COURSERESPONSE enum if the course or user was not found, otherwise returns nothing.
+     */
     async saveReview(review: Review): Promise<COURSERESPONSE | void> {
         // check if the course exists
 
@@ -188,7 +215,14 @@ export class CourseDBService implements ICourseService {
             });
         }
     }
-    async deleteReview(review: Review): Promise<COURSERESPONSE | void> {
+
+    /**
+     * Deletes a review for a course only if the requesting user is the owner of that review
+     * 
+     * @param review - The review object representing the review to be deleted from the database.
+     * @returns A COURSERESPONE enum if the course or review was not found, otherwise a COURSERESPONSE.SUCC.
+     */
+    async deleteReview(review: Review): Promise<COURSERESPONSE> {
         // check if the course exists
         const course = await CourseModel.findOne({
             where: { courseCode: review.courseCode }
@@ -205,8 +239,7 @@ export class CourseDBService implements ICourseService {
         });
 
         if (!existingReview) return COURSERESPONSE.REVIEW_NOT_FOUND;
-
-        // otherwise delete the review
+        
         await existingReview.destroy();
 
         return COURSERESPONSE.SUCC;
