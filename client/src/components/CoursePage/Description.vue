@@ -7,28 +7,28 @@ defineProps<{ course: CourseWithReviews }>()
 
 
 <template>
-    <div v-if="course" class="container card shadow-sm rounded-4 p-4">
-      <div class="card-body">
-          <div class="row">
-                <div class="d-flex justify-content-between align-items-center px-4">
-                    <h5 class="card-subtitle text-body-secondary">{{ course.courseCode }}</h5>
-                    <h3 class="fw-bold" style="color:blue;">{{ course.avgRating }}</h3>
-                </div>
-            <div class="row">
-                <div class="d-flex justify-content-between align-items-center">
-                    <h3>{{ course.courseName }}</h3>
-                    <p class="small">Average Rating</p>                        
-                </div> 
-            </div>   
-            <div class="row">
-                <div class="col-6"><h6>Pass rate: {{ course.passRate }}</h6></div>
-                <div class="col-6"><h6 class="card-subtitle text-body-secondary">{{ course.program }}</h6></div>
-            </div>
-                <h6>Average grade: {{ course.averageGrade }}</h6>
-          </div>
+  <div v-if="course" class="container card shadow-sm rounded-4 p-4">
+    <div class="card-body">
+
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h3 class="fw-bold mb-1">{{ course.courseName }}</h3>
+        <h4 class="card-subtitle text-body-secondary mb-1">{{ course.program }}</h4>
+      </div>
+      
+      <!-- Top row: avgRating on left, courseCode on right -->
+      <div class="d-flex ">
+        <h4 class="card-subtitle text-body-secondary mb-0">{{ course.courseCode }}</h4>
+      </div>
+
+      <!-- Pass rate and program side by side -->
+      <div class="mt-3 d-flex justify-content-between border-top pt-2">
+        <p class="mt-3">Pass rate: {{ course.passRate }}</p>
+        <p class="mt-3">Average grade: {{ course.averageGrade }}</p>
+        <p class="mt-3">Average Rating: {{ course.avgRating }}</p>
       </div>
     </div>
-  </template>
+  </div>
+</template>
   <style scoped>
   
   </style>
