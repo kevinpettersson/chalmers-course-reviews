@@ -34,47 +34,36 @@ export default {
       const userService = UserService.getUserServiceInstance()
       const resp = await userService.Register(this.email, this.password, this.name,)
 
-      if (resp === ResponseType.SUCC) {
-        //reroute to login page
-        this.registeredSucc = true;
-        this.showError = false;
+      const errorMap = {
+        [ResponseType.SERVER_ERROR]: "SERVER_ERROR",
+        [ResponseType.INVALID_EMAIL]: "INVALID_EMAIL",
+        [ResponseType.INVALID_PASSWORD]: "INVALID_PASSWORD",
+        [ResponseType.CREDENTIALS_ARE_TAKEN]: "CREDENTIALS_ARE_TAKEN",
+        [ResponseType.INVALID_INPUT]: "INVALID_INPUT"
+      };
 
-        setTimeout(() => {
-          router.push('/login');
-        }, 3000);
-        return
-      }
-      if (resp === ResponseType.SERVER_ERROR) {
-        //show error
-        this.showError = true;
-        this.errorInformation = "SERVER_ERROR"
-        return
-      }
+      switch (resp) {
+        case ResponseType.SUCC:
+          this.registeredSucc = true;
+          this.showError = false;
 
-      if (resp === ResponseType.INVALID_EMAIL) {
-        //show error
-        this.showError = true;
-        this.errorInformation = "INVALID_EMAIL"
-        return
+          setTimeout(() => {
+            router.push('/login');
+          }, 3000);
+          break;
 
-      }
-      if (resp === ResponseType.INVALID_PASSWORD) {
-        //show error
-        this.showError = true;
-        this.errorInformation = "INVALID_PASSWORD"
-        return
-      }
-      if (resp === ResponseType.CREDENTIALS_ARE_TAKEN) {
-        //show error
-        this.showError = true;
-        this.errorInformation = "CREDENTIALS_ARE_TAKEN"
-        return
-      }
+        case ResponseType.SERVER_ERROR:
+        case ResponseType.INVALID_EMAIL:
+        case ResponseType.INVALID_PASSWORD:
+        case ResponseType.CREDENTIALS_ARE_TAKEN:
+        case ResponseType.INVALID_INPUT:
+          this.showError = true;
+          this.errorInformation = errorMap[resp];
+          break;
 
-      else {
-        this.showError = true;
-        this.errorInformation = "Something bad";
-
+        default:
+          this.showError = true;
+          this.errorInformation = "Unexpected error";
       }
     },
     resetForm() {
@@ -91,9 +80,9 @@ export default {
 <template>
 
   <div v-if="showError">
-
-    <h1>Error: {{ errorInformation }}</h1>
-
+    <div class="d-flex flex-column justify-content-center align-items-center vh-100 text-center">
+      <h1>Error: {{ errorInformation }}</h1>
+    </div>
   </div>
 
   <div v-if="!registeredSucc" id="app" class="container d-flex justify-content-center align-items-center vh-100">
