@@ -174,7 +174,7 @@ export class CourseDBService implements ICourseService {
      * @param review - The review object to be stored or updated in the database.
      * @returns A COURSERESPONSE enum if the course or user was not found, otherwise returns nothing.
      */
-    async saveReview(review: Review): Promise<COURSERESPONSE | void> {
+    async saveReview(review: Review): Promise<COURSERESPONSE> {
         // check if the course exists
 
         const course = await CourseModel.findOne({ where: { courseCode: review.courseCode } });
@@ -214,6 +214,8 @@ export class CourseDBService implements ICourseService {
                 rating: review.rating
             });
         }
+
+        return COURSERESPONSE.SUCC;
     }
 
     /**
@@ -239,7 +241,7 @@ export class CourseDBService implements ICourseService {
         });
 
         if (!existingReview) return COURSERESPONSE.REVIEW_NOT_FOUND;
-        
+
         await existingReview.destroy();
 
         return COURSERESPONSE.SUCC;
