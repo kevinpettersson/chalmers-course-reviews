@@ -60,7 +60,7 @@ npm run dev
  
 ## Responsibilities 
 We have worked on different parts of the code, but some people had more focus on some topic more than other and here is some responsible part 
-* Simon Johansson - 
+* Simon Johansson - Frontend review component, External API, Fill db, backend course(model, router, service), Frontend service (review and course), user part of db, Depoy enviroments and other changes, test for respective parts, overall structure, USER DB integration.
 * Kevin Petterson - 
 * Felix Tan - 
 * Yousef Noufal - was reposnbile login and register part, worked on both api endpoint on the backend, database model refactor and even on the frontend part   
