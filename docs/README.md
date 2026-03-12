@@ -218,7 +218,6 @@ Request body: `{ email, password }`
 
 - `200 OK` – Response body `{ token, msg }`
 - `403 Unauthorized` – Response body `{ msg }` // wrong format
-- `403 Unauthorized` – Response body `{ msg }` // wrong format
 - `401 Unauthorized` – Response body `{ msg }` // login failed
 - `500 Unauthorized` – Response body `{ msg }` // server error
 
