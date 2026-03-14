@@ -32,23 +32,26 @@ Our idea is essentially a forum where students can post reviews about courses of
 
 
 ## User manual
-This are the steps you need to take to install and run the project.
+These are the steps needed to run the application locally.
 ### Database 
-Is running in a container with a database 
+The database needs to be running as a docker container locally. Add the url so the application can communicate with the database in the ``.env`` file at ``project-group-4/server/.env``. For example:
+```bash
+DB_URL=postgres://postgres@localhost:5432/mydb
+```
+
 ### Running the frontend client
 ```bash
-cd project-group-4/client
+cd path/to/project-group-4/client
 npm install 
 npm run dev 
 ```
 
 ### Running the backend server
-Add a .env file to the server folder and add the following secrets with this format: 
-`DB_URL=postgres://postgres@localhost:5432/mydb`
+Also add the following secret to your ``.env`` folder you created earlier:
 `JWT_SECRET=674a103e12371fb38bc90a91e2e0e229` 
 
 ```bash
-cd project-group-4/server
+cd path/to/project-group-4/server
 npm install 
 npm run dev 
 ```
