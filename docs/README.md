@@ -26,15 +26,17 @@ Our idea is essentially a forum where students can post reviews about courses of
 
 - [Bootstrap CSS](https://getbootstrap.com/docs/5.3/getting-started/introduction/)
 - [Axios](https://v2.vuejs.org/v2/cookbook/using-axios-to-consume-apis.html?redirect=true) 
+- [Vue](https://vuejs.org/guide/introduction.html)
 - [Sequelize](https://sequelize.org/docs/v6/getting-started/)
 - [Vitest](https://vitest.dev/guide/)
 - [Express](https://expressjs.com/en/guide/routing.html)
+- [TypeScript](https://www.typescriptlang.org/docs/)
 
 
 ## User manual
 These are the steps needed to run the application locally.
 ### Database 
-The database needs to be running as a docker container locally. Add the url so the application can communicate with the database in the ``.env`` file at ``project-group-4/server/.env``. For example:
+The database needs to be running as a docker container locally. Add the url so the application can communicate with the database in the ``.env`` file at ``path/to/project-group-4/server/.env``. For example:
 ```bash
 DB_URL=postgres://postgres@localhost:5432/mydb
 ```
@@ -55,59 +57,54 @@ cd path/to/project-group-4/server
 npm install 
 npm run dev 
 ```
+
+## Running the deployed application
+Alternatively, the application can be accessed through the deployed version at: http://dat076.cse.chalmers.se:5004/
  
 ## Responsibilities 
-We have worked on different parts of the code, but some people had more focus on some topic more than other and here is some responsible part 
-* Simon Johansson - Frontend review component, External API, Fill db, backend course(model, router, service), Frontend service (review and course), user part of db, Depoy enviroments and other changes, test for respective parts, overall structure, USER DB integration.
-* Kevin Petterson - 
-* Felix Tan - 
-* Yousef Noufal - was reposnbile login and register part, worked on both api endpoint on the backend, database model refactor and even on the frontend part   
+All team members have contributed to different parts of the codebase. While some individuals focused more on specific areas, the work has generally been shared and team members have contributed across multiple parts of the project.
+* **Simon Johansson** - Frontend review component, External API, Fill db, backend course(model, router, service), Frontend service (review and course), user part of db, Depoy enviroments and other changes, test for respective parts, overall structure, USER DB integration.
+
+* **Kevin Petterson** - Responsible for building frontend components such as CourseList and CourseCard. Building api endpoints in the backend and logic for data retrieval from the database as well as writing tests. 
+
+* **Felix Tan** -
+
+* **Yousef Noufal** - Repsponsible for login and register part, worked on both api endpoint on the backend, database model refactor and even on the frontend part   
 
 ## Overview
 
-The web application is built using a MVC architecture and is divided into three main components: backend server, frontend client, and the database.
+The web application is divided into three main components: backend server, frontend client, and the database.
 
 
 ### Backend Server
 
 The backend server is built using TypeScript, with the following dependencies:
-- Express.js, which is a web framwork in Node.js for building API and web applications. This make it easier for us to handle HTTP requests/respones 
-- Jsonwebtoken, we have implemented a secuirty layer that are based on tokens. This library helps with generating the token and verification of it aslo. 
-- Sequelize, to establish the connection to the db and run querys 
+- **Express.js**, which is a web framwork for Node.js used to build APIs and web applications. This make it easier for us to handle HTTP requests/respones 
+- **JSON Web Token (jsonwebtoken)**, we have implemented a secuirty layer that are based on tokens. This library helps with generating the token and verification of it aslo. 
+- **Sequelize**, to establish the connection to the db and run querys 
 
 ### Frontend Client 
 
 The frontend client is developed using Vue.js and relies on the following dependencies:
 
-- Bootstrap CSS – used for styling and designing the user interface components.
-- Axios – used to send HTTP requests to the backend.
-- Vue Router – used to define application routes and manage navigation history within the website.
+- **Bootstrap CSS** – used for styling and designing the user interface components.
+- **Axios** – used to send HTTP requests to the backend.
+- **Vue Router** – used to define application routes and manage navigation history within the website.
 
 ### Database 
 
-PostgreSQL is used as the database to store user data, including ... sequelize....
+**PostgreSQL** is used as the database to store application data, including user accounts, courses, and reviews. The backend communicates with the database through Sequelize, which provides an abstraction layer for defining models and executing database queries.
 
 ### Deployment
 
-We dockerize the backend and frontend....
+The application is deployed using Docker. We build and image for the backend and frontend using a multi-stage dockerfile. The resulting Docker image is pushed to the Chalmers Container Registry on GitLab, from where it is deployed and run as a container. The application is hosted at: http://dat076.cse.chalmers.se:5004/
 
 # Design
 
 The system follows a Model–View–Controller (MVC) inspired architecture.
-The Vue frontend acts as the View, the Express route handlers act as Controllers, and the Sequelize models represent the Model layer interacting with the PostgreSQL database.
-
-The backend structure:
-
-- **Router**: Handles incoming HTTP requests and delegates the processing to the service layer.
-- **Model**: Represents the data structure of the application. Here we add features like etc.
-- **Repository**: Interacts with the MongoDB database to store and retrieve calendar data.
-
-The frontend structure:
-
-- **Service**: Handelse communication between backend and frontend.
-- **Router**: Handles vue routing on the frontend.
-- **Views** Here is the views the website has
-- **Components** here is the components parts that builds the views.
+The Vue frontend is responsible for presenting the user interface and therefore represents the View layer.
+The Express backend handles incoming requests and business logic, acting as the Controller layer.
+The Sequelize models represent the Model layer and interact with the PostgreSQL database to store and retrieve application data.
 
 ### Component list
 
@@ -205,8 +202,6 @@ The frontend structure:
 Request body: `{ email, password, name }`
 
 - `200 OK` – Response body `{ msg }`
-- `400 Unauthorized` – Response body `{ msg }` // wrong format
-- `400 Unauthorized` – Response body `{ msg }` // wrong format
 - `400 Unauthorized` – Response body `{ msg }` // wrong format
 - `409 Unauthorized` – Response body `{ msg }` // conflict
 - `500 Unauthorized` – Response body `{ msg }` // server error
