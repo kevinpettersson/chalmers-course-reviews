@@ -9,23 +9,18 @@ Yousef Noufal - @yousefn
 ## Table of Contents 
 
 1. [Introduction](#introduction)
-2. [Definitions](#definitions)
-3. [References](#references)
-4. [User manual](#user-manual)
-5. [Responsibilities](#responsibilities)
-6. [Overview](#overview)
-7. [Design](#design)
-8. [Sequence Diagrams](#sequence-diagrams)
-9. [Testing](#testing)
+2. [References](#references)
+3. [User manual](#user-manual)
+4. [Responsibilities](#responsibilities)
+5. [Overview](#overview)
+6. [Design](#design)
+7. [Sequence Diagrams](#sequence-diagrams)
+8. [Testing](#testing)
 
 ## Introduction
 Students are constantly searching for courses to take, and many of us look up information about courses before enrolling in them. However, it can sometimes be difficult to find feedback from students who have previously taken a course. Another related issue is that students often want to know how many students have passed a course in the past. Although this information already exists, we have integrated it into our solution to make it easier to access and use.
 
 Our idea is essentially a forum where students can post reviews about courses offered on campus. These reviews would be connected to specific courses, allowing other students to read about previous experiences before deciding whether to take the course.
-
-## Definitions
-
-- **API**: Application Programming Interface, a set of rules and protocols for building and interacting with software applications.
 
 ## References
 
