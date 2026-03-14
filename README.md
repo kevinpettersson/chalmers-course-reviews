@@ -1,9 +1,6 @@
 # Project Group 4 – Web Application
 This repository contains the source code and report for the  DIT127/DAT076 course project.
 ## Directory Structure
-
-
-## File structure
 ```bash
 project-group-4/
 │
