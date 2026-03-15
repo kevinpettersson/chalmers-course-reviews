@@ -10,6 +10,12 @@ const courseService: ICourseService = CourseDBService.getInstance();
 
 export const courseRouter = express.Router();
 
+/**
+ * POST /saveReview
+ * Saves or updates a review for a course from the authenticated user.
+ * Returns 200 on success, 404 if the course or review context is missing,
+ * or 500 on an unexpected server error.
+ */
 courseRouter.post("/saveReview", authenticateToken, async (
     req: Request<{}, {}, ReviewForFrontend>,
     res: Response<Message>
@@ -41,6 +47,12 @@ courseRouter.post("/saveReview", authenticateToken, async (
     }
 });
 
+/**
+ * DELETE /deleteReview
+ * Deletes an existing review for a course.
+ * Returns 200 on success, 404 if the course or review does not exist,
+ * or 500 on an unexpected server error.
+ */
 courseRouter.delete("/deleteReview", authenticateToken, async (
     req: Request<{}, {}, Review>,
     res: Response<Message>
@@ -63,6 +75,11 @@ courseRouter.delete("/deleteReview", authenticateToken, async (
 });
 
 
+/**
+ * GET /all
+ * Fetches all available courses.
+ * Returns 200 with courses, or 400 if the request cannot be processed.
+ */
 courseRouter.get("/all", async (req: Request, res: Response) => {
     try {
         const courses = await courseService.getAvailableCourses();
@@ -73,6 +90,12 @@ courseRouter.get("/all", async (req: Request, res: Response) => {
     }
 });
 
+/**
+ * GET /search
+ * Searches courses by the query parameter `q`.
+ * Returns 200 with matches, 400 if the query is missing,
+ * 404 if no courses are found, or 500 on server errors.
+ */
 courseRouter.get("/search", async (req: Request, res: Response) => {
 
     const searchQuery = req.query.q as string;
@@ -97,6 +120,12 @@ courseRouter.get("/search", async (req: Request, res: Response) => {
 });
 
 
+/**
+ * GET /:code
+ * Fetches a course by its course code.
+ * Returns 200 with the course, 400 for missing or invalid code,
+ * 404 if the course is not found, or 500 on server errors.
+ */
 courseRouter.get("/:code", async (req: Request, res: Response) => {
     const courseCode = req.params.code;
     try {
