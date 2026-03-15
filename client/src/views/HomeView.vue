@@ -2,6 +2,11 @@
 import Navbar from '@/components/Navbar.vue';
 import CourseList from '../components/CourseList.vue'
 
+/**
+ * HomeView
+ * Renders the main course catalog page.
+ * Displays the shared navigation and a list of available courses.
+ */
 
 export default {
     name: 'HomeView',

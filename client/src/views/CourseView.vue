@@ -5,6 +5,13 @@ import Description from '../components/CoursePage/Description.vue';
 import CourseNotFound from '../components/CoursePage/CourseNotFound.vue'
 
 import { ref, onMounted } from 'vue'
+
+/**
+ * CourseView
+ * Loads and renders a single course page by course code.
+ * Shows loading state, course description/reviews, or a not-found fallback.
+ */
+
 const props = defineProps<{ courseCode: string }>()
 
 const course = ref<CourseWithReviews | null>(null)
