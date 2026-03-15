@@ -1,6 +1,6 @@
 # Final Report 
 
-## Group 4
+## Group Members
 Simon Johansson - @josi \
 Kevin Petterson - @kevinpet \
 Felix Tan - @felixta \
