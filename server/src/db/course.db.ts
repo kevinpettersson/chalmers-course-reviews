@@ -13,7 +13,7 @@ export class CourseModel extends Model<InferAttributes<CourseModel>, InferCreati
   // not db columns
   declare reviews?     : ReviewModel[]; // optional, will we loaded by assosication
   declare avgRating?   : number;        // optional, will be computed dynamically
-}                                       // not sure if this is how we want to do it in the end but its a start.
+}                                
 
 
 CourseModel.init(
