@@ -76,7 +76,7 @@ All team members have contributed to different parts of the codebase. While some
 
 * **Kevin Petterson** - Responsible for building frontend components such as CourseList and CourseCard. Building api endpoints in the backend and logic for data retrieval from the database as well as writing tests. 
 
-* **Felix Tan** -
+* **Felix Tan** - Responsible for backend API calls, delete review feature, Description compnenet in frontned, wrote frontend and backend tests, and designing the Course Page and Home Page
 
 * **Yousef Noufal** - Repsponsible for login and register part, worked on both api endpoint on the backend, database model refactor and even on the frontend part   
 
