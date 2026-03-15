@@ -60,9 +60,11 @@ npm run dev
 ```
 
 ### UI screenshots
-
+#### Home
 ![UIscreenshot](./img/UIscreenshot.png)
+#### Login
 ![UIscreenshot](./img/UIHome.png)
+#### Course
 ![UIscreenshot](./img/UIcourse.png)
 
 ## Running the deployed application
