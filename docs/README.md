@@ -34,6 +34,7 @@ Our idea is essentially a forum where students can post reviews about courses of
 
 
 ## User manual
+
 These are the steps needed to run the application locally.
 ### Database 
 The database needs to be running as a docker container locally. Add the url so the application can communicate with the database in the ``.env`` file at ``path/to/project-group-4/server/.env``. For example:
@@ -58,10 +59,16 @@ npm install
 npm run dev 
 ```
 
+### UI screenshots
+
+![UIscreenshot](./img/UIscreenshot.png)
+![UIscreenshot](./img/UIHome.png)
+![UIscreenshot](./img/UIcourse.png)
+
 ## Running the deployed application
 Alternatively, the application can be accessed through the deployed version at: http://dat076.cse.chalmers.se:5004/
  
-## Responsibilities 
+### Responsibilities 
 All team members have contributed to different parts of the codebase. While some individuals focused more on specific areas, the work has generally been shared and team members have contributed across multiple parts of the project.
 * **Simon Johansson** - Frontend review component, External API, Fill db, backend course(model, router, service), Frontend service (review and course), user part of db, Depoy enviroments and other changes, test for respective parts, overall structure, USER DB integration.
 
