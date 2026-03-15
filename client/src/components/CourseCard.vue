@@ -1,5 +1,6 @@
 <script lang="ts">
-import { type Course } from '@/service/CourseService'
+import type { Course } from '@/model/course.model';
+
 
 export default {
   name: 'CourseCard',

@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { getCourse,type CourseWithReviews } from '@/service/CourseService'
+import { getCourse} from '@/service/CourseService'
 import Review_Component from '../components/CoursePage/Review.vue'
 import Description from '../components/CoursePage/Description.vue';  
 import CourseNotFound from '../components/CoursePage/CourseNotFound.vue'
 
 import { ref, onMounted } from 'vue'
+import type { CourseWithReviews } from '@/model/course.model';
 
 /**
  * CourseView

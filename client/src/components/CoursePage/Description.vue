@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import {type CourseWithReviews } from '@/service/CourseService'
+import type { CourseWithReviews } from '@/model/course.model';
+
 
 defineProps<{ course: CourseWithReviews }>()
 

@@ -1,6 +1,7 @@
 <script lang="ts">
 
-import { type Course, getCourseByName } from '../service/CourseService'
+import type { Course } from '@/model/course.model';
+import {getCourseByName } from '../service/CourseService'
 import router from '@/router';
 
 import { onBeforeRouteUpdate } from "vue-router";

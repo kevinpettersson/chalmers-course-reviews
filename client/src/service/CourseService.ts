@@ -1,27 +1,13 @@
+import type { CourseWithReviews, Course } from "@/model/course.model";
 import axios from "axios";
 const URL : string = import.meta.env.VITE_BASE_URL;
 const API_URL : string = URL + '/course';
-export interface Review{
-    userId : string 
-    name : string;
-    courseCode : string;
-    rating : number;
-    comment : string;
-}
 
-export interface Course {
-    courseCode : string;
-    courseName : string;
-    program    : string;
-    passRate   : number;
-    averageGrade: number;
-}
 
-export interface CourseWithReviews extends Course{
-    reviews: Review[];
-    avgRating: number;
-}
-
+/**
+ * Fetches all available courses including review metadata.
+ * @returns Array of courses, or null if the request fails.
+ */
 export async function fetchCourses(): Promise<CourseWithReviews[] | null> {
     try {
         const response = await axios.get(API_URL + `/all`);
@@ -38,6 +24,11 @@ export async function fetchCourses(): Promise<CourseWithReviews[] | null> {
     }
 }
 
+/**
+ * Fetches a single course by course code.
+ * @param code Course code used to identify the course.
+ * @returns Course data with reviews, or null if not found/request fails.
+ */
 export async function getCourse(code: string): Promise<CourseWithReviews | null> {
     try {
         const response = await axios.get(API_URL + `/${code}`);
@@ -55,6 +46,11 @@ export async function getCourse(code: string): Promise<CourseWithReviews | null>
     }
 }
 
+/**
+ * Searches courses by name.
+ * @param userInput Search text entered by the user.
+ * @returns Matching courses, or null if the request fails.
+ */
 export async function getCourseByName(userInput:string):Promise<Course[]| null> {
 
     try {

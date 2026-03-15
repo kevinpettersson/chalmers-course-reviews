@@ -27,6 +27,9 @@ export class UserService {
 
 
     //we need a singloton method for 
+    /**
+     * Returns the singleton instance of UserService.
+     */
     public static getUserServiceInstance() {
         if (UserService.instance == null) {
             return new UserService();
@@ -44,6 +47,10 @@ export class UserService {
     }
 
 
+    /**
+     * Logs in a user and stores token/id in AuthService on success.
+     * Returns a ResponseType describing the outcome.
+     */
     public async Login(email: string, password: string): Promise<ResponseType> {
         try {
             const response = await axios.post(this.addr + '/auth/login', {
@@ -93,6 +100,10 @@ export class UserService {
 
     }
 
+    /**
+     * Registers a new user account.
+     * Returns a ResponseType describing success or failure reason.
+     */
     public async Register(email: string, password: string, name: string): Promise<ResponseType> {
 
         try {

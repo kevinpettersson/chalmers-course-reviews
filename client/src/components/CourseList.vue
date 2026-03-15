@@ -1,5 +1,6 @@
 <script lang="ts">
-import { fetchCourses, getCourse, type Course } from '../service/CourseService'
+import type { Course } from '@/model/course.model';
+import { fetchCourses, getCourse} from '../service/CourseService'
 import CourseCard from './CourseCard.vue'
 
 

@@ -1,6 +1,6 @@
 import axios from "axios";
-import { type Review, } from '../service/CourseService'
 import { AuthService } from "./AuthUsers";
+import type { Review } from "@/model/course.model";
 const URL : string = import.meta.env.VITE_BASE_URL;
 const API_URL : string= URL + '/course';
 const save_URL: string = API_URL+ "/saveReview";
@@ -12,9 +12,9 @@ export interface Message{
     token? : string  
 }
 /**
- * Adds two numbers together
- * @param {Review} review - review object 
- * @returns {number} The sum of a and b
+ * Saves a review for the authenticated user.
+ * @param review Review data to create or update.
+ * @returns Success/error message from the API, or null on unknown failure.
  */
 
 export async function saveReview(review: Review): Promise<string | null> {
@@ -48,6 +48,11 @@ try {
     
 }
 
+/**
+ * Deletes a review for the authenticated user.
+ * @param review Review identity data used for deletion.
+ * @returns API success message, or undefined if the request fails.
+ */
 export async function deleteReview (review: Review): Promise<String|void> {
     const userToken = AuthService.getInstance();
     const token = userToken.getToken();

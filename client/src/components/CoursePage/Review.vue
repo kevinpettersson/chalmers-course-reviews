@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { type Review } from '@/service/CourseService'
 import { saveReview, deleteReview } from '@/service/ReviewService'
 import { AuthService } from '@/service/AuthUsers';
 import type { an } from 'vue-router/dist/index-Cu9B0wDz.mjs';
+import type { Review } from '@/model/course.model';
 
 
 
