@@ -19,11 +19,12 @@ project-group-4/
 ├── Dockerfile              # Multi-stage Dockerfile for building the app
 └── README.md               # This file
 ```
-## Group Members
-Simon Johansson - @josi \
-Kevin Petterson - @kevinpet \
-Felix Tan - @felixta \
-Yousef Noufal - @yousefn
+## Contributors
+
+- Simon Johansson ([@jsimonsimme](https://github.com/simonsimme))  
+- Kevin Petterson ([@kevinpettersson](https://github.com/kevinpettersson))  
+- Felix Tan ([@SuperTan1](https://github.com/SuperTan1))  
+- Yousef Noufal ([@yusnof](https://github.com/yusnof))
 
 ## Table of Contents 
 
