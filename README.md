@@ -14,7 +14,7 @@ project-group-4/
 │   └── package.json
 │
 ├── docs/                   # Project documentation
-|   |__ REPORT.md           # Final report as .md
+|   |__ README.md           # Final report as .md
 │   ├── report.pdf          # Final report as .pdf
 │   └── img/                # Images used in report
 │
@@ -23,5 +23,5 @@ project-group-4/
 ```
 
 ## Report 
-The final report for the project can be found in: ``project-group-4/docs/report.pdf``
+The final report for the project can be found in: ``project-group-4/docs/report.pdf`` and ``project-group-4/docs/README.md``
 
