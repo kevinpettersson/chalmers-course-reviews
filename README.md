@@ -80,11 +80,11 @@ npm run dev
 
 ### UI screenshots
 #### Home
-![UIscreenshot](./img/UIscreenshot.png)
+![UIscreenshot](./docs/img/UIscreenshot.png)
 #### Login
-![UIscreenshot](./img/UIHome.png)
+![UIscreenshot](./docs/img/UIHome.png)
 #### Course
-![UIscreenshot](./img/UIcourse.png)
+![UIscreenshot](./docs/img/UIcourse.png)
 
 ## Running the deployed application
 Alternatively, the application can be accessed through the deployed version at: http://dat076.cse.chalmers.se:5004/
@@ -291,20 +291,20 @@ We will use this API to initially fill our database with courses later and maybe
 
 ### Database schema 
 
-![component-diagram](./img/db-schema.png)
+![component-diagram](./docs/img/db-schema.png)
 
 ## Component Diagram
-![component-diagram](./img/component-diagram.png)
+![component-diagram](./docs/img/component-diagram.png)
 
 
 
 ## Sequence Diagrams
 The sequence diagrams illustrate the flow of interactions between the user, frontend, and backend. They provide an intuitive overview of how the system handles key operations such as saving a review and logging in, including authentication and data persistence.
 ### Save Review
-![saveReview-sequence-diagram](./img/saveReview-sequence-diagram.png)
+![saveReview-sequence-diagram](./docs/img/saveReview-sequence-diagram.png)
 
 ### Login
-![login-sequence-diagram](./img/login-sequence-diagram.png)
+![login-sequence-diagram](./docs/img/login-sequence-diagram.png)
 # Testing
 
 We use vitest for unit testing, and Postman for manual testing. The test cases for the backend can be found at `./server/test`. The frontend tests can be found at `./client/src/__tests__`.
