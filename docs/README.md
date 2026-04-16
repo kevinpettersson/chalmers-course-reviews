@@ -39,7 +39,7 @@ These are the steps needed to run the application locally.
 ### Database 
 The database needs to be running as a docker container locally. Add the url so the application can communicate with the database in the ``.env`` file at ``path/to/project-group-4/server/.env``. For example:
 ```bash
-DB_URL=postgres://postgres@localhost:5432/mydb
+DB_URL=your_database_url_here
 ```
 
 ### Running the frontend client
@@ -50,8 +50,8 @@ npm run dev
 ```
 
 ### Running the backend server
-Also add the following secret to your ``.env`` folder you created earlier:
-`JWT_SECRET=674a103e12371fb38bc90a91e2e0e229` 
+Also add a secret to your ``.env`` folder you created earlier:
+`JWT_SECRET=your_jwt_secret_here`
 
 ```bash
 cd path/to/project-group-4/server
